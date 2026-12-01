@@ -65,6 +65,12 @@ const DENSITY_STORAGE_KEY = 'apex-dashboard-material-density';
 const CARD_STYLE_STORAGE_KEY = 'apex-dashboard-material-card-style';
 export type MaterialCardStyle = 'plain' | 'polaroid';
 const PAGE_SIZE_OPTIONS = [20, 50, 100];
+/** localStorage keys for the toolbar sort/group picks. Sort used to be a
+ *  render-closure local, so closing and reopening the view silently reset it
+ *  to modified-desc (Rae, 2026-12-01: "调整排序后，离开页面，再回来排序又被
+ *  初始化"). Per-device like density — same family of view preference. */
+const SORT_STORAGE_KEY = 'apex-dashboard-material-sort';
+const GROUP_STORAGE_KEY = 'apex-dashboard-material-group';
 
 /** Tag-store surface the renderer needs (satisfied by MediaTagService). */
 export interface MaterialTagStore {
@@ -156,6 +162,20 @@ function readStoredCardStyle(app: App): MaterialCardStyle {
 	return stored === 'plain' ? 'plain' : 'polaroid';
 }
 
+/** Read the persisted sort key + direction, defaulting to modified-desc. */
+function readStoredSort(app: App): { by: MaterialSortBy; desc: boolean } {
+	const byStored = app.loadLocalStorage(SORT_STORAGE_KEY) as string | null;
+	const descStored = app.loadLocalStorage(`${SORT_STORAGE_KEY}-desc`) as string | null;
+	const by: MaterialSortBy = byStored === 'created' || byStored === 'name' || byStored === 'size' ? byStored : 'modified';
+	return { by, desc: descStored !== 'asc' };
+}
+
+/** Read the persisted group mode, defaulting to 'none'. */
+function readStoredGroup(app: App): MaterialGroupMode {
+	const stored = app.loadLocalStorage(GROUP_STORAGE_KEY) as string | null;
+	return stored === 'folder' || stored === 'tag' || stored === 'type' ? stored : 'none';
+}
+
 /** Mount a themed popup at the BODY anchored under a toolbar button. Body-level
  *  chrome must not read as an OS sheet, so the active theme's --db-* tokens
  *  are copied onto it; `align: 'right'` anchors the RIGHT edges (buttons in
@@ -197,9 +217,10 @@ export function renderMaterialLibrary(
 	const content = host.createDiv({ cls: 'dashboard-material-content' });
 
 	// ---- toolbar state --------------------------------------------------
-	let sortBy: MaterialSortBy = 'modified';
-	let sortDesc = true;
-	let groupBy: MaterialGroupMode = 'none';
+	const storedSort = readStoredSort(app);
+	let sortBy: MaterialSortBy = storedSort.by;
+	let sortDesc = storedSort.desc;
+	let groupBy: MaterialGroupMode = readStoredGroup(app);
 	let kindFilter: MaterialKindFilter = 'all';
 	let filterTags: string[] = [];
 	let selectMode = false;
@@ -275,10 +296,17 @@ export function renderMaterialLibrary(
 	] as const) {
 		sortSelect.createEl('option', { text: opt.label, attr: { value: opt.value } });
 	}
+	sortSelect.value = sortBy;
 	const sortDirBtn = toolbar.createDiv({ cls: 'dashboard-library-sort-dir' });
 	const updateSortIcon = (): void => setIcon(sortDirBtn, sortDesc ? 'arrow-down-wide-narrow' : 'arrow-up-wide-narrow');
 	updateSortIcon();
-	sortDirBtn.addEventListener('click', () => { sortDesc = !sortDesc; updateSortIcon(); currentPage = 1; render(); });
+	sortDirBtn.addEventListener('click', () => {
+		sortDesc = !sortDesc;
+		app.saveLocalStorage(`${SORT_STORAGE_KEY}-desc`, sortDesc ? 'desc' : 'asc');
+		updateSortIcon();
+		currentPage = 1;
+		render();
+	});
 
 	const groupSelect = toolbar.createEl('select', {
 		cls: 'dashboard-library-sort dashboard-media-group-select',
@@ -292,7 +320,13 @@ export function renderMaterialLibrary(
 	] as const) {
 		groupSelect.createEl('option', { text: opt.label, attr: { value: opt.value } });
 	}
-	groupSelect.addEventListener('change', () => { groupBy = groupSelect.value as MaterialGroupMode; currentPage = 1; render(); });
+	groupSelect.value = groupBy;
+	groupSelect.addEventListener('change', () => {
+		groupBy = groupSelect.value as MaterialGroupMode;
+		app.saveLocalStorage(GROUP_STORAGE_KEY, groupBy);
+		currentPage = 1;
+		render();
+	});
 
 	const densityToggle = toolbar.createDiv({ cls: 'dashboard-library-view-toggle' });
 	const sizeShort: Record<MaterialDensity, string> = { small: 'S', medium: 'M', large: 'L' };
@@ -1801,7 +1835,12 @@ export function renderMaterialLibrary(
 	}
 
 	searchInput.addEventListener('input', () => { currentPage = 1; render(); });
-	sortSelect.addEventListener('change', () => { sortBy = sortSelect.value as MaterialSortBy; currentPage = 1; render(); });
+	sortSelect.addEventListener('change', () => {
+		sortBy = sortSelect.value as MaterialSortBy;
+		app.saveLocalStorage(SORT_STORAGE_KEY, sortBy);
+		currentPage = 1;
+		render();
+	});
 
 	render();
 	// Warm the aspect cache in the background (Rae): quietly probe every

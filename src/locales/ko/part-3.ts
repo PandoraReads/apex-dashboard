@@ -228,6 +228,8 @@ export const part3: Record<string, string> = {
 	"music.importSuccess": "{count}개의 트랙을 추가했습니다.",
 	"music.importFailed": "가져오기 실패: {message}",
 	"music.clear": "재생목록 지우기",
+	"music.clearVip": "VIP 곡 삭제",
+	"music.vipCleared": "VIP 곡 {count}곡을 삭제했습니다",
 	"music.added": "재생목록에 추가됨",
 	"music.play": "플레이",
 	"music.pause": "잠시 멈춤",

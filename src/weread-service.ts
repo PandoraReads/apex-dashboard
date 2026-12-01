@@ -26,6 +26,71 @@ const GATEWAY_URL = 'https://i.weread.qq.com/api/agent/gateway';
 const SKILL_VERSION = '1.0.5';
 const MAX_RETRIES = 3;
 
+/**
+ * Session-scoped skill version learned from a gateway UPGRADE_REQUIRED reply.
+ *
+ * The gateway enforces a minimum `skill_version` and has bumped it twice
+ * already (1.0.3→1.0.4 in 2026-07, 1.0.4→1.0.5 in 2026-10), each time
+ * breaking every weread widget with a "skill needs upgrade" hint until a
+ * plugin release shipped. When the reply itself declares the required
+ * version we adopt it for the app session and retry, so the section heals
+ * itself instead of waiting for the next release. Never persisted: a learned
+ * value from a past session may no longer be what the gateway wants.
+ */
+let learnedSkillVersion: string | null = null;
+
+function effectiveSkillVersion(): string {
+	return learnedSkillVersion ?? SKILL_VERSION;
+}
+
+const SEMVER = /^\d{1,3}\.\d{1,3}(\.\d{1,3})?$/;
+
+/**
+ * Extract the version the gateway wants out of an `upgrade_info` hint.
+ * Accepts a version-shaped field on the object (`version`, `skill_version`,
+ * `latest_version`, `target_version`) or the first semver-looking token in
+ * the message text ("请升级至 1.0.6 及以上版本"). Strict pattern match only —
+ * free text is remote data and must never flow into a request verbatim.
+ */
+export function parseSkillVersionHint(upgradeInfo: unknown): string | null {
+	/** Exact-semver candidates (version-shaped fields) and minable prose. */
+	const exact: string[] = [];
+	const prose: string[] = [];
+	if (typeof upgradeInfo === 'string') {
+		prose.push(upgradeInfo);
+	} else if (upgradeInfo && typeof upgradeInfo === 'object') {
+		const obj = upgradeInfo as Record<string, unknown>;
+		for (const key of ['version', 'skill_version', 'latest_version', 'target_version']) {
+			if (typeof obj[key] === 'string') exact.push(obj[key] as string);
+		}
+		const msg = obj['message'];
+		if (typeof msg === 'string') prose.push(msg);
+	}
+	// Version-shaped fields must BE a version — trailing junk means the shape
+	// changed and we do not guess. Prose gets mined for a semver token, but
+	// only one fenced by non-digits: a date like "2026.10.15" must not yield
+	// the substring "026.10.15".
+	for (const candidate of exact) {
+		if (SEMVER.test(candidate.trim())) return candidate.trim();
+	}
+	for (const candidate of prose) {
+		const tokens = candidate.match(/\d{1,3}\.\d{1,3}(?:\.\d{1,3})?/g) ?? [];
+		for (const token of tokens) {
+			if (!SEMVER.test(token)) continue;
+			const at = candidate.indexOf(token);
+			const before = at > 0 ? candidate[at - 1] ?? '' : '';
+			const after = at + token.length < candidate.length ? candidate[at + token.length] ?? '' : '';
+			if (!/\d/.test(before) && !/\d/.test(after)) return token;
+		}
+	}
+	return null;
+}
+
+/** Test seam: reset the session-learned version between cases. */
+export function resetLearnedSkillVersionForTests(): void {
+	learnedSkillVersion = null;
+}
+
 /** Per-endpoint rate-limit cooldowns (circuit breaker state, app-session scope). */
 const cooldowns = new Map<string, number>();
 const RATE_LIMIT_COOLDOWN_MS = 5 * 60_000;
@@ -171,9 +236,11 @@ export class WereadClient {
 			return cached.data as T;
 		}
 
-		const body = JSON.stringify({ api_name: apiName, skill_version: SKILL_VERSION, ...params });
 		let lastErr: unknown = null;
 		for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+			// Built per attempt: a version adopted from a UPGRADE_REQUIRED reply
+			// must change the retry's body, not reuse the rejected one.
+			const body = JSON.stringify({ api_name: apiName, skill_version: effectiveSkillVersion(), ...params });
 			let res;
 			try {
 				res = await requestUrl({
@@ -214,7 +281,7 @@ export class WereadClient {
 			const obj = parsed as Record<string, unknown> | null;
 			if (obj && obj['ok'] === false) {
 				const okErr = obj['errmsg'] ?? obj['errcode'];
-			throw new Error(`API:${typeof okErr === 'string' || typeof okErr === 'number' ? okErr : 'rejected'}`);
+				throw new Error(`API:${typeof okErr === 'string' || typeof okErr === 'number' ? okErr : 'rejected'}`);
 			}
 			const data = (obj && obj['data'] && typeof obj['data'] === 'object')
 				? obj['data'] as Record<string, unknown>
@@ -222,12 +289,21 @@ export class WereadClient {
 			// The gateway may signal errors via a non-zero `errcode` even on HTTP 200.
 			if (data && typeof data['errcode'] === 'number' && data['errcode'] !== 0) {
 				const errPart = data['errmsg'] ?? data['errcode'];
-			throw new Error(`API:${typeof errPart === 'string' || typeof errPart === 'number' ? errPart : 'rejected'}`);
+				throw new Error(`API:${typeof errPart === 'string' || typeof errPart === 'number' ? errPart : 'rejected'}`);
 			}
-			// Skill version too old: carry the official upgrade hint forward so the
-			// UI can show it instead of a bare "upgrade required".
+			// Skill version too old. When the hint declares the required version,
+			// adopt it for the session and retry with the corrected body (the
+			// loop's attempt budget still applies); the section then heals itself
+			// instead of showing "skill needs upgrade" until the next plugin
+			// release. Otherwise carry the official message forward so the UI can
+			// show it instead of a bare "upgrade required".
 			const upgrade = data ? data['upgrade_info'] : undefined;
 			if (upgrade) {
+				const hint = parseSkillVersionHint(upgrade);
+				if (hint && hint !== effectiveSkillVersion() && attempt < MAX_RETRIES) {
+					learnedSkillVersion = hint;
+					continue;
+				}
 				const msg = typeof upgrade === 'object' && upgrade !== null
 					? (upgrade as Record<string, unknown>)['message']
 					: upgrade;

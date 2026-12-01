@@ -3,7 +3,22 @@
 // paths are never exercised by these checks.
 import { El } from './mini-dom';
 
-export const requestUrl = async (): Promise<{ json: unknown }> => ({ json: {} });
+export interface StubRequestUrlResponse {
+	json?: unknown;
+	status?: number;
+	text?: string;
+}
+type RequestUrlLike = (opts: unknown) => Promise<StubRequestUrlResponse>;
+
+let requestUrlImpl: RequestUrlLike = async () => ({ json: {} });
+
+export const requestUrl: RequestUrlLike = (opts) => requestUrlImpl(opts);
+
+/** Test seam: swap the network function for a verification script. Pass null
+ *  to restore the default no-op response. */
+export function __stubRequestUrl(impl: RequestUrlLike | null): void {
+	requestUrlImpl = impl ?? (async () => ({ json: {} }));
+}
 
 // Modal base for config-modal tests: wire contentEl/containerEl to mini-DOM
 // nodes, with `parentElement` staying null so optional-chained parent calls

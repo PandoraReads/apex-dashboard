@@ -228,6 +228,8 @@ export const part3: Record<string, string> = {
 	"music.importSuccess": "{count} pistes ajoutées",
 	"music.importFailed": "Échec de l'importation : {message}",
 	"music.clear": "Effacer la liste de lecture",
+	"music.clearVip": "Retirer les titres VIP",
+	"music.vipCleared": "{count} titres VIP retirés",
 	"music.added": "Ajouté à la liste de lecture",
 	"music.play": "Jouer",
 	"music.pause": "Pause",

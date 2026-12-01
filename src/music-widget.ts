@@ -383,11 +383,16 @@ function renderPlaylistRows(refs: MusicWidgetRefs, state: MusicPlayerState | nul
 	if (sig === refs.listSignature) return;
 	refs.listSignature = sig;
 	host.empty();
+	// Rows live in their own flex child with overflow-y: the panel clamps to
+	// the viewport (max-height), so a long list scrolls instead of clipping —
+	// the old layout stacked rows straight into the body and silently dropped
+	// everything past ~10 rows.
+	const list = host.createDiv({ cls: 'dashboard-sidebar-music-list' });
 	if (state.playlist.length === 0) {
-		host.createDiv({ cls: 'dashboard-sidebar-music-empty', text: t('music.emptyPlaylist') });
+		list.createDiv({ cls: 'dashboard-sidebar-music-empty', text: t('music.emptyPlaylist') });
 	}
 	state.playlist.forEach((track, i) => {
-		const row = host.createDiv({
+		const row = list.createDiv({
 			cls: 'dashboard-sidebar-music-row' + (i === state.currentIndex ? ' dashboard-sidebar-music-row--active' : '')
 				+ (isPlayableByFee(track.fee, service.account.loggedIn) ? '' : ' dashboard-sidebar-music-row--vip'),
 		});
@@ -410,6 +415,18 @@ function renderPlaylistRows(refs: MusicWidgetRefs, state: MusicPlayerState | nul
 		row.addEventListener('click', () => service.play(i));
 	});
 	const footRow = host.createDiv({ cls: 'dashboard-sidebar-music-panel-foot' });
+	// One-click removal of tracks this session can never play (VIP-only while
+	// signed out). Offered only when such tracks exist, so a signed-in VIP
+	// account never sees it.
+	const vipCount = state.playlist.filter(track => !isPlayableByFee(track.fee, service.account.loggedIn)).length;
+	if (vipCount > 0) {
+		const cleanBtn = footRow.createDiv({ cls: 'dashboard-sidebar-music-text-btn', text: t('music.clearVip') });
+		cleanBtn.addEventListener('click', (e) => {
+			e.stopPropagation();
+			const removed = service.removeUnplayable();
+			if (removed > 0) new Notice(t('music.vipCleared', { count: removed }));
+		});
+	}
 	const clearBtn = footRow.createDiv({ cls: 'dashboard-sidebar-music-text-btn', text: t('music.clear') });
 	clearBtn.addEventListener('click', (e) => { e.stopPropagation(); service.clearPlaylist(); });
 }

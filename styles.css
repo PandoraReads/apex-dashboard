@@ -14442,6 +14442,14 @@ button.dashboard-skillsec-import:hover {
 		opacity: 1;
 	}
 
+	/* The pipeline view toggle rides the same hover-reveal contract as the
+	   add buttons; on touch-sized layouts there is no hover, so pin it
+	   visible alongside them (a ≤640px desktop window would otherwise render
+	   an invisible control). */
+	.dashboard-pipeline-view-toggle {
+		opacity: 1;
+	}
+
 	/* Modal: full width on mobile */
 	.dashboard-modal {
 		border-radius: var(--db-radius-md);
@@ -23161,6 +23169,18 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 	min-height: 0;
 	max-height: none;
 }
+/* Playlist rows scroll the same way as search results: the list is the flex
+   child that gives way inside the viewport-clamped panel, so a long playlist
+   scrolls instead of being clipped at ~10 rows. The footer stays outside the
+   scroller. */
+.dashboard-sidebar-music-list {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
 .dashboard-sidebar-music-icon-btn--active {
 	color: var(--db-accent);
 	background: color-mix(in srgb, var(--db-accent) 14%, transparent);
@@ -24003,6 +24023,18 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 		color: var(--db-text-faint);
 		opacity: 0.35;
 		transition: opacity 0.15s ease, color 0.15s ease;
+	}
+	/* The pipeline view toggle is a DIV (its own pill), so the button rules
+	   above never reach it — give it the same ghost-at-rest contract here or
+	   the regular-layout opacity:0 base rule would leave it invisible in
+	   immersive cards (hover could not bring it back). */
+	[data-layout="immersive"] .dashboard-pipeline-view-toggle {
+		opacity: 0.35;
+	}
+	[data-layout="immersive"] .dashboard-kanban > [data-imm-id]:hover .dashboard-pipeline-view-toggle,
+	[data-layout="immersive"] .dashboard-section-header:hover .dashboard-pipeline-view-toggle,
+	[data-layout="immersive"] .dashboard-pipeline-view-toggle:focus-within {
+		opacity: 1;
 	}
 	[data-layout="immersive"] .dashboard-kanban > [data-imm-id]:hover .dashboard-section-header-actions button {
 		opacity: 1;
@@ -30400,7 +30432,25 @@ button.dashboard-capturebar-glyph:hover {
 	background: color-mix(in srgb, var(--db-text-muted, var(--text-muted)) 14%, transparent);
 }
 /* Config modal: add-stage + five-stage preset sit on one action row. */
-.dashboard-pmsec-cfg-stage-actions { display: flex; gap: 8px; margin-top: 8px; }
+.dashboard-pmsec-cfg-stage-actions { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+.dashboard-pmsec-cfg-stage-actions .dashboard-pipeline-cfg-input { flex: 0 1 160px; min-width: 120px; }
+
+/* PM config: metadata-field editor rows (Rae, 2026-12-01). Same shape as the
+   stage rows — [toggle][key][label input][slot] — with the key as a quiet
+   fixed-width caption (its `title` carries the raw frontmatter key) so only
+   the DISPLAY label is an input. */
+.dashboard-pmsec-cfg-fields { display: flex; flex-direction: column; gap: 6px; }
+.dashboard-pmsec-cfg-field-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dashboard-pmsec-cfg-field-key {
+	flex: 0 0 96px;
+	min-width: 0;
+	font-size: 0.72em;
+	color: var(--db-text-muted, var(--text-muted));
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.dashboard-pmsec-cfg-field-fixed { flex: 0 0 26px; }
 
 .dashboard-gantt-marker.is-done { opacity: .4; }
 
@@ -32061,6 +32111,17 @@ input.dashboard-pipeline-search:focus {
 	border-radius: 8px;
 	background: color-mix(in srgb, var(--db-text-muted, #888888) 12%, transparent);
 	flex-shrink: 0;
+	/* Regular workbench: the same hover-reveal contract as the neighboring
+	   icon buttons (dashboard-section-add-btn) — rest hidden, materialize on
+	   section-header hover (Rae, 2026-12-01: it alone stayed always-lit).
+	   Immersive already ghosts it through the header-actions button rules. */
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.dashboard-section-header:hover .dashboard-pipeline-view-toggle,
+.dashboard-pipeline-view-toggle:focus-within {
+	opacity: 1;
 }
 
 button.dashboard-pipeline-view-tab {

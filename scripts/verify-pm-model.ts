@@ -24,6 +24,8 @@ import {
 	sumIncome, parseProjectBody, insertProjectTask, removeProjectTask, renameProjectTask, reorderProjectTasks, projectBodyTemplate,
 	projectFolder, keyDateCountdown, pmCustomFields,
 	orderPmProjects,
+	resolvePmFields, enabledPmFields, pmFieldEnabled, pmFieldLabelOr, pmFieldDefaultLabel, pmRawField, pmFaceFields,
+	isValidPmCustomFieldKey, isPmBuiltInField, PM_DEFAULT_FIELD_ORDER,
 } from '../src/pm-model';
 import { parse, serialize, defaultPmStages } from '../src/parser';
 import { parseTasks } from '../src/pipeline-model';
@@ -289,6 +291,93 @@ assert.ok(!serialize(bareData).includes('stages:'), 'default-equal stages omitte
 	assert.equal(tasks[0]!.text, '发素材', 'scheduled marker stripped from text');
 	assert.equal(tasks[0]!.due, '2026-12-01 09:30', 'scheduled value feeds the chip');
 	assert.equal(tasks[1]!.due, '2026-12-02', 'start marker parses too');
+}
+
+// ── 6. Field schema (Rae, 2026-12-01): resolution, gating, parser round-trip ─
+{
+	// Default schema: every built-in enabled, localized labels, no customs.
+	assert.deepEqual(resolvePmFields(undefined).map(f => f.key), [...PM_DEFAULT_FIELD_ORDER], 'absent schema = default order');
+	assert.ok(resolvePmFields(undefined).every(f => f.enabled && !f.custom), 'defaults all enabled, none custom');
+	assert.equal(resolvePmFields([]).length, PM_DEFAULT_FIELD_ORDER.length, 'empty list degrades to defaults');
+
+	// Configured schema: overrides, disabled entries, customs, garbage drops.
+	const schema = [
+		{ key: 'client', label: '甲方', enabled: false },
+		{ key: 'budget' },
+		{ key: 'stage', label: '当前阶段' },
+		{ key: '', label: 'junk' },
+		{ key: 'budget' },
+	];
+	const resolved = resolvePmFields(schema);
+	assert.deepEqual(resolved.map(f => f.key), ['client', 'budget', 'stage'], 'order follows config; empty + duplicate keys drop');
+	assert.equal(resolved[0]!.label, '甲方', 'label override wins');
+	assert.equal(resolved[0]!.enabled, false, 'disabled flag survives');
+	assert.equal(resolved[1]!.custom, true, 'free-form key is custom');
+	assert.equal(resolved[1]!.label, 'budget', 'custom default label = the key');
+	assert.equal(resolved[2]!.label, '当前阶段', 'stage label override');
+	assert.deepEqual(enabledPmFields(schema).map(f => f.key), ['budget', 'stage'], 'enabled view filters disabled entries');
+
+	// Built-in predicates + labels + raw reads.
+	assert.ok(isPmBuiltInField('stage') && isPmBuiltInField('payment'), 'built-ins recognized');
+	assert.ok(!isPmBuiltInField('budget') && !isPmBuiltInField('cycleStart'), 'custom and pair-half keys are NOT schema built-ins');
+	assert.equal(pmFieldEnabled(undefined, 'client'), true, 'default schema: everything enabled');
+	assert.equal(pmFieldEnabled(schema, 'client'), false, 'configured off');
+	assert.equal(pmFieldEnabled(schema, 'stage'), true, 'configured on');
+	assert.equal(pmFieldEnabled([{ key: 'stage' }], 'intro'), false, 'built-in MISSING from a configured list is disabled (same rule as enabledPmFields)');
+	assert.equal(pmFieldLabelOr(undefined, 'client'), pmFieldDefaultLabel('client'), 'default label without override');
+	assert.equal(pmFieldLabelOr(schema, 'client'), '甲方', 'override label');
+	assert.equal(pmFieldLabelOr(schema, 'status'), pmFieldDefaultLabel('status'), 'unlisted built-in falls back to localized label');
+	assert.equal(pmRawField({ budget: 3000, empty: '  ' }, 'budget'), '3000', 'raw read stringifies numbers');
+	assert.equal(pmRawField({}, 'budget'), '', 'raw read missing = empty');
+	assert.ok(isValidPmCustomFieldKey('budget-2_x'), 'safe custom key accepted');
+	assert.ok(!isValidPmCustomFieldKey('a b'), 'spaces rejected');
+	assert.ok(!isValidPmCustomFieldKey('金额'), 'non-ascii rejected');
+	assert.ok(!isValidPmCustomFieldKey(''), 'empty rejected');
+	// Reserved keys: a custom field claiming one could blank `type` (projects
+	// vanish from the board) or flatten the per-note `custom` map.
+	for (const reserved of ['type', 'group', 'remind', 'custom', 'files', 'cycleStart', 'cycleEnd']) {
+		assert.ok(!isValidPmCustomFieldKey(reserved), `reserved key rejected: ${reserved}`);
+	}
+
+	// Per-face plans: face order is a design constant; the schema gates +
+	// relabels, customs append in schema order. A configured list is the
+	// whole truth — built-ins missing from it are disabled everywhere.
+	const faceSchema = [
+		{ key: 'intro' }, { key: 'stage', label: '当前阶段' }, { key: 'client', label: '甲方' },
+		{ key: 'cycle', enabled: false }, { key: 'keyDate' }, { key: 'nextStep' }, { key: 'deliverables' },
+		{ key: 'budget' },
+	];
+	const cardFace = pmFaceFields(faceSchema, ['client', 'status', 'cycle', 'keyDate', 'deliverables', 'nextStep']);
+	assert.deepEqual(cardFace.map(f => f.key), ['client', 'keyDate', 'deliverables', 'nextStep', 'budget'],
+		'face order fixed by the caller; disabled/missing built-ins drop; customs append in schema order');
+	assert.equal(cardFace[0]!.label, '甲方', 'built-in label override survives into the face plan');
+	assert.equal(cardFace[4]!.custom, true, 'the custom entry is flagged');
+	assert.deepEqual(pmFaceFields(undefined, ['client', 'status']).map(f => f.key), ['client', 'status'], 'default schema = face order verbatim');
+
+	// Parser round-trip: customs + overrides + disabled persist; a
+	// default-equal schema stays out of the file (idempotency).
+	const base = bareData.columns[0]!;
+	const withFields = parse(serialize({ ...bareData, columns: [{ ...base, pmConfig: { ...base.pmConfig!, fields: [
+		{ key: 'intro' }, { key: 'stage' }, { key: 'status' }, { key: 'client', label: '甲方' }, { key: 'income' },
+		{ key: 'cycle' }, { key: 'keyDate' }, { key: 'nextStep' }, { key: 'deliverables' },
+		{ key: 'payment', enabled: false }, { key: 'budget' },
+	] } }] }));
+	const rt = withFields.columns[0]!.pmConfig!.fields!;
+	assert.equal(rt.length, 11, 'schema round-trips');
+	assert.deepEqual(rt[3], { key: 'client', label: '甲方' }, 'label override round-trips');
+	assert.deepEqual(rt[9], { key: 'payment', enabled: false }, 'disabled flag round-trips');
+	assert.equal(rt[10]!.key, 'budget', 'custom key round-trips');
+	assert.ok(serialize(withFields).includes('fields:'), 'schema serialized');
+	const defaultSchema = parse(serialize({ ...bareData, columns: [{ ...base, pmConfig: { ...base.pmConfig!, fields: [
+		...PM_DEFAULT_FIELD_ORDER.map(key => ({ key })),
+	] } }] }));
+	assert.equal(defaultSchema.columns[0]!.pmConfig!.fields, undefined, 'default-equal schema parses back to absent');
+	assert.ok(!serialize(defaultSchema).includes('fields:'), 'default schema omitted from the file');
+	// Malformed entries (bad custom key shape, reserved key, dup) drop at parse.
+	const dirty = parse(serialize({ ...bareData, columns: [{ ...base, pmConfig: { ...base.pmConfig!, fields: [
+		{ key: 'stage' }, { key: 'bad key!' }, { key: 'stage' }, { key: 'type' }, { key: 'custom' },
+	] } }] }));
+	assert.deepEqual(dirty.columns[0]!.pmConfig!.fields, [{ key: 'stage' }], 'unsafe/duplicate/reserved keys drop at parse');
 }
 
 console.log('verify-pm-model: all assertions passed');

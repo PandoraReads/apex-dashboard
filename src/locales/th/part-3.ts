@@ -228,6 +228,8 @@ export const part3: Record<string, string> = {
 	"music.importSuccess": "เพิ่มแล้ว {count} แทร็ก",
 	"music.importFailed": "การนำเข้าล้มเหลว: {message}",
 	"music.clear": "ล้างเพลย์ลิสต์",
+	"music.clearVip": "ลบเพลง VIP",
+	"music.vipCleared": "ลบเพลง VIP แล้ว {count} เพลง",
 	"music.added": "เพิ่มไปยังเพลย์ลิสต์แล้ว",
 	"music.play": "เล่น",
 	"music.pause": "หยุดชั่วคราว",

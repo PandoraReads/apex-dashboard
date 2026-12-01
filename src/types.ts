@@ -1189,6 +1189,25 @@ export interface PmStage {
 	color?: string;
 }
 
+/** One entry of the PM metadata-field schema (Rae, 2026-12-01): which fields
+ *  render on project cards / the board dossier / the edit + new forms, under
+ *  what display label. Built-in keys keep their specialized renderers and
+ *  editors (stage select, cycle date pair, key-date alarm…); any other key is
+ *  a section-level custom field stored under that exact frontmatter key.
+ *  Absent list = the default schema. Hiding or removing a field never
+ *  deletes data from notes. */
+export interface PmFieldSetting {
+	/** Built-in key ('intro' | 'stage' | 'status' | 'client' | 'income' |
+	 *  'cycle' | 'keyDate' | 'nextStep' | 'deliverables' | 'payment') or a
+	 *  free-form frontmatter key. */
+	key: string;
+	/** Display label override. Empty = the localized default for built-ins,
+	 *  the key itself for custom fields. */
+	label?: string;
+	/** false hides the field from cards, dossier and forms. Default true. */
+	enabled?: boolean;
+}
+
 /** A skill button on a PM project card/board (e.g. project retrospective).
  *  Dispatch vars: {skill} {path} {title} {folder} {input}. */
 export interface PmSkill {
@@ -1242,6 +1261,10 @@ export interface PmConfig {
 	showMoney?: boolean;
 	/** Selectable stages for the `stage` frontmatter field. */
 	stages: PmStage[];
+	/** Metadata-field schema: which fields render and their labels. Absent =
+	 *  the default schema (all built-ins, localized labels). See
+	 *  PmFieldSetting. */
+	fields?: PmFieldSetting[];
 	/** Template note seeded by the "+ work note" button (vault path; empty =
 	 *  bare note). */
 	workNoteTemplate?: string;

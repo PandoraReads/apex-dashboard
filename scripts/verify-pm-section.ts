@@ -338,4 +338,63 @@ const app = makeApp([
 	})();
 }
 
+// --- 8. Field schema (Rae, 2026-12-01): gating, label overrides, customs ----
+{
+	// Budget on the note for the custom field; rename 客户; hide 状态 and
+	// both money fields; stage badge + intro stay schema-controlled.
+	const appF = makeApp([
+		{
+			file: fakeFile('项目/A官网.md'),
+			cache: cacheFor({
+				type: 'project', intro: '官网改版，11月交付', stage: '执行中', status: '等客户素材',
+				client: 'Acme', income: 12000, keyDate: '2020-01-01', budget: '30000',
+				cycleStart: '2026-09-01', cycleEnd: '2026-11-30', nextStep: '发初稿', deliverables: '5 页官网', payment: '尾款 30% 未收',
+			}, BODY),
+		},
+	]);
+	const fields = [
+		{ key: 'intro' }, { key: 'stage' }, { key: 'client', label: '甲方' }, { key: 'cycle' },
+		{ key: 'keyDate' }, { key: 'nextStep' }, { key: 'deliverables' },
+		{ key: 'status', enabled: false }, { key: 'income', enabled: false }, { key: 'payment', enabled: false },
+		{ key: 'budget' },
+	];
+	const elF = new El('div');
+	renderPmSection(elF as unknown as HTMLElement, column({ ...config, fields }), appF);
+	// status dropped from the grid; client renamed; budget appended.
+	assert.equal(findByClass(elF, 'dashboard-pmsec-field').length, 6, 'disabled status drops out; custom budget joins');
+	// The card grid keeps its pre-schema row order (the schema gates and
+	// relabels; it does not reorder) — review 2026-12-01: per-face order.
+	assert.deepEqual(
+		findByClass(elF, 'dashboard-pmsec-field-label').map(el => el.textContent),
+		['甲方', '项目周期', '关键日期', '交付物摘要', '下一步', 'budget'],
+		'card rows keep the legacy order with customs last',
+	);
+	assert.ok(hasText(elF, '甲方'), 'label override renders');
+	assert.ok(!hasText(elF, '客户'), 'default client label replaced');
+	assert.ok(!hasText(elF, '等客户素材'), 'disabled status value never renders');
+	assert.ok(hasText(elF, '30000'), 'custom field value renders');
+	// Both money fields disabled → strip gone entirely (showMoney default).
+	assert.equal(findByClass(elF, 'dashboard-pmsec-money').length, 0, 'fully-disabled money fields drop the strip');
+
+	// Only payment disabled: income block alone survives.
+	const paymentOff = fields.map(f => f.key === 'payment' ? { key: 'payment', enabled: false } : f)
+		.map(f => f.key === 'income' ? { key: 'income' } : f);
+	const elP = new El('div');
+	renderPmSection(elP as unknown as HTMLElement, column({ ...config, fields: paymentOff }), appF);
+	assert.equal(findByClass(elP, 'dashboard-pmsec-money').length, 1, 'strip survives with income enabled');
+	assert.ok(hasText(elP, '¥12,000'), 'income block present');
+	assert.ok(!hasText(elP, '尾款'), 'payment block hidden alone');
+
+	// Stage + intro disabled: badge gone (board machinery untouched), intro
+	// text hidden while the reserved box keeps layout height.
+	const stageOff = fields.map(f => f.key === 'stage' ? { key: 'stage', enabled: false } : f)
+		.map(f => f.key === 'intro' ? { key: 'intro', enabled: false } : f);
+	const elS = new El('div');
+	renderPmSection(elS as unknown as HTMLElement, column({ ...config, fields: stageOff }), appF);
+	assert.equal(findByClass(elS, 'dashboard-pmsec-badge').length, 0, 'stage badge gated by schema');
+	const introEls = findByClass(elS, 'dashboard-pmsec-intro');
+	assert.equal(introEls.length, 1, 'intro box reserved even when disabled');
+	assert.equal(introEls[0]!.textContent, '', 'disabled intro shows no text');
+}
+
 console.log('verify-pm-section: all assertions passed');

@@ -123,6 +123,9 @@ function drawShelf(content: HTMLElement, w: WereadWidget, books: WereadBookLike[
 	pageState[w.id] = pageState[w.id] ?? 1;
 	const totalPages = Math.max(1, Math.ceil(orderedBooks.length / pageSize));
 	const page = Math.min(pageState[w.id] ?? 1, totalPages);
+	// Write the clamped page back: a shrunk capacity must not leave a stale
+	// beyond-last page in state that the pager then re-applies on the next draw.
+	pageState[w.id] = page;
 
 	renderShelfGroups(content, orderedBooks.slice((page - 1) * pageSize, page * pageSize), groupBy);
 

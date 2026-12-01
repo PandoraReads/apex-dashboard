@@ -1659,6 +1659,85 @@ async function main(): Promise<void> {
 	);
 	docController.destroy();
 
+	// --- 14. Sort + direction + group persist across a view close/reopen -----
+	// Regression (Rae, 2026-12-01): sortBy/sortDesc/groupBy were render-closure
+	// locals, so leaving the material view and coming back reset the toolbar to
+	// modified-desc. They now persist per-device via localStorage, exactly the
+	// density/cardStyle pattern.
+	{
+		const sortEnv = makeApp();
+		const sortHost = new El('div');
+		bodyHost.appendChild(sortHost);
+		const liveSortConfig: MaterialLibraryConfig = { ...CONFIG };
+		const noopTagStore = { getTags: () => [] as string[], getAllTags: () => [] as string[], setTags: () => true };
+		const renderSortView = () => renderMaterialLibrary(sortHost as unknown as HTMLElement, {
+			app: sortEnv.app,
+			getConfig: () => liveSortConfig,
+			onConfigChange: () => { /* not exercised here */ },
+			onOpenSettings: () => { /* not exercised here */ },
+			tagStore: noopTagStore,
+			favorites: { has: () => false, toggle: () => false },
+		});
+		const sortSelOf = (h: El): El => findByClass(h, 'dashboard-library-sort').find(el => !el.hasClass('dashboard-media-group-select'))!;
+		const c1 = renderSortView();
+		// Fresh device defaults: modified, descending. (Tile DOM order is
+		// waterfall column-major, so the SORT state is asserted through the
+		// select faces + storage; the sort math itself is verify-material.)
+		assert.equal(sortSelOf(sortHost).value, 'modified', 'fresh device starts at modified');
+		const sortSel = sortSelOf(sortHost);
+		sortSel.value = 'name';
+		sortSel.dispatchEvent({ type: 'change' });
+		assert.equal(sortEnv.storage['apex-dashboard-material-sort'], 'name', 'the sort pick persists to localStorage');
+		findByClass(sortHost, 'dashboard-library-sort-dir')[0]!.click();
+		assert.equal(sortEnv.storage['apex-dashboard-material-sort-desc'], 'asc', 'the direction persists');
+		const grpSel = findByClass(sortHost, 'dashboard-media-group-select')[0]!;
+		grpSel.value = 'folder';
+		grpSel.dispatchEvent({ type: 'change' });
+		assert.equal(sortEnv.storage['apex-dashboard-material-group'], 'folder', 'the group mode persists');
+		assert.equal(findByClass(sortHost, 'dashboard-media-group-header').length, 1, 'grouped view applied the stored-ish pick');
+		c1.destroy();
+
+		// Reopen on the same device (same storage): the view comes back exactly
+		// as it was left, not reset to defaults.
+		sortHost.remove();
+		const reopenHost = new El('div');
+		bodyHost.appendChild(reopenHost);
+		const renderReopen = () => renderMaterialLibrary(reopenHost as unknown as HTMLElement, {
+			app: sortEnv.app,
+			getConfig: () => liveSortConfig,
+			onConfigChange: () => { /* not exercised here */ },
+			onOpenSettings: () => { /* not exercised here */ },
+			tagStore: noopTagStore,
+			favorites: { has: () => false, toggle: () => false },
+		});
+		const c2 = renderReopen();
+		assert.equal(sortSelOf(reopenHost).value, 'name', 'a reopened view restores the stored sort (was reset to modified before the fix)');
+		assert.equal(findByClass(reopenHost, 'dashboard-media-group-select')[0]!.value, 'folder', 'the group select face mirrors the stored mode');
+		assert.equal(findByClass(reopenHost, 'dashboard-media-group-header').length, 1, 'the reopened view renders grouped');
+		c2.destroy();
+
+		// Garbage storage degrades to defaults instead of crashing.
+		const garbageEnv = makeApp(VAULT, FRONTMATTER, {
+			'apex-dashboard-material-sort': 'bogus',
+			'apex-dashboard-material-sort-desc': 'nonsense',
+			'apex-dashboard-material-group': 'wat',
+		});
+		const garbageHost = new El('div');
+		bodyHost.appendChild(garbageHost);
+		const c3 = renderMaterialLibrary(garbageHost as unknown as HTMLElement, {
+			app: garbageEnv.app,
+			getConfig: () => ({ ...CONFIG }),
+			onConfigChange: () => { /* not exercised here */ },
+			onOpenSettings: () => { /* not exercised here */ },
+			tagStore: noopTagStore,
+			favorites: { has: () => false, toggle: () => false },
+		});
+		assert.equal(tilePaths(garbageHost).length, 4, 'garbage storage still renders every tile');
+		assert.equal(findByClass(garbageHost, 'dashboard-library-sort').find(el => !el.hasClass('dashboard-media-group-select'))!.value, 'modified', 'garbage sort storage degrades to modified');
+		assert.equal(findByClass(garbageHost, 'dashboard-media-group-select')[0]!.value, 'none', 'garbage group storage degrades to none');
+		c3.destroy();
+	}
+
 	console.log('verify-material-render: all assertions passed');
 }
 

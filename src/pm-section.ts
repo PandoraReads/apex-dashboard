@@ -5,7 +5,8 @@ import { t } from './i18n';
 import { captureScrollStates, restoreScrollStates } from './scroll-preserve';
 import {
 	collectPmProjects, orderPmProjects, pmField, pmGroupName, pmIncome, pmCycleText, pmKeyDate, isKeyDateOverdue,
-	pmStageColor, sortPmProjects, type PmProject,
+	pmStageColor, sortPmProjects, pmFieldEnabled, pmFieldLabelOr, pmFaceFields, pmRawField,
+	type PmBuiltInField, type PmProject,
 } from './pm-model';
 import { createToolbarDropdown, type ToolbarDropdownItem } from './toolbar-dropdown';
 import {
@@ -403,10 +404,11 @@ function renderProjectCard(
 	});
 
 	// Stage eyebrow: the badge sits at the card's top-LEFT, above the title
-	// (an editorial kicker — gives the layout breathing room).
+	// (an editorial kicker — gives the layout breathing room). Hidden when the
+	// schema disabled `stage` (the board's stage machinery keeps working).
 	const eyebrow = card.createDiv({ cls: 'dashboard-pmsec-eyebrow' });
 	const stage = pmField(fm, 'stage');
-	if (stage) {
+	if (stage && pmFieldEnabled(cfg.fields, 'stage')) {
 		const badge = eyebrow.createSpan({ cls: 'dashboard-pmsec-badge' });
 		badge.createSpan({ cls: 'dashboard-pmsec-badge-dot' });
 		badge.createSpan({ cls: 'dashboard-pmsec-badge-text', text: stage });
@@ -458,9 +460,10 @@ function renderProjectCard(
 
 	// Intro: the one-line pitch — a proper lede under the title. ALWAYS
 	// rendered (empty keeps the reserved 2-line box) so every card's title
-	// block and fields start at the same height.
+	// block and fields start at the same height; a schema-disabled intro
+	// keeps the box but never shows text.
 	const intro = pmField(fm, 'intro');
-	card.createDiv({ cls: 'dashboard-pmsec-intro', text: intro });
+	card.createDiv({ cls: 'dashboard-pmsec-intro', text: pmFieldEnabled(cfg.fields, 'intro') ? intro : '' });
 
 	// Delivery progress — the number a PM reads first: big percentage
 	// numeral, then a NODE PER MILESTONE (dots + hairline connectors), then
@@ -539,10 +542,17 @@ function renderProjectCard(
 	deleteBtn.addEventListener('click', () => { void deletePmProject(app, project.file); });
 }
 
+/** The card grid's fixed row order — the exact pre-schema layout, so a
+ *  configured section renders like the default one minus hidden fields. */
+const CARD_FIELD_ORDER: readonly PmBuiltInField[] = ['client', 'status', 'cycle', 'keyDate', 'deliverables', 'nextStep'];
+
 /** The card's mid+money body: labeled field grid (with the armed alarm on
  *  the key date) and the money strip. Unfilled values show N/A (Rae) so the
  *  layout never shifts up when data is missing; sections whose projects carry
- *  no money at all can hide the strip via showMoney: false. */
+ *  no money at all can hide the strip via showMoney: false. Rows follow the
+ *  section's field schema (Rae, 2026-12-01): disabled fields drop out,
+ *  labels can be overridden, custom frontmatter-key fields render as plain
+ *  rows. */
 function renderPmCardBody(
 	card: HTMLElement,
 	fm: Record<string, unknown>,
@@ -556,36 +566,62 @@ function renderPmCardBody(
 		row.createSpan({ cls: 'dashboard-pmsec-field-label', text: label });
 		row.createSpan({ cls: 'dashboard-pmsec-field-value', text: value });
 	};
-	field('user', t('pm.f.client'), pmField(fm, 'client'));
-	field('clipboard-list', t('pm.f.status'), pmField(fm, 'status'));
-	field('calendar-range', t('pm.f.cycle'), pmCycleText(fm));
-	const keyDate = pmKeyDate(fm);
-	if (keyDate) {
-		field('target', t('pm.f.keyDate'), keyDate.date, isKeyDateOverdue(keyDate) ? 'dashboard-pmsec-field--overdue' : '');
-		// Reminder armed → the same bare red alarm-clock rides the value.
-		if (fm['remind'] === true) {
-			const row = fields.lastElementChild as HTMLElement | null;
-			const bell = row?.createSpan({ cls: 'dashboard-pmsec-remind is-armed', attr: { 'aria-label': t('pm.remindToggle') } });
-			if (bell) setIcon(bell, 'alarm-clock');
+	for (const view of pmFaceFields(cfg.fields, CARD_FIELD_ORDER)) {
+		switch (view.key) {
+			case 'client':
+				field('user', view.label, pmField(fm, 'client'));
+				break;
+			case 'status':
+				field('clipboard-list', view.label, pmField(fm, 'status'));
+				break;
+			case 'cycle':
+				field('calendar-range', view.label, pmCycleText(fm));
+				break;
+			case 'keyDate': {
+				const keyDate = pmKeyDate(fm);
+				if (keyDate) {
+					field('target', view.label, keyDate.date, isKeyDateOverdue(keyDate) ? 'dashboard-pmsec-field--overdue' : '');
+					// Reminder armed → the same bare red alarm-clock rides the value.
+					if (fm['remind'] === true) {
+						const row = fields.lastElementChild as HTMLElement | null;
+						const bell = row?.createSpan({ cls: 'dashboard-pmsec-remind is-armed', attr: { 'aria-label': t('pm.remindToggle') } });
+						if (bell) setIcon(bell, 'alarm-clock');
+					}
+				}
+				break;
+			}
+			case 'deliverables':
+				field('package', view.label, pmField(fm, 'deliverables'));
+				break;
+			case 'nextStep':
+				field('footprints', view.label, pmField(fm, 'nextStep'));
+				break;
+			default:
+				field('tag', view.label, pmRawField(fm, view.key));
+				break;
 		}
 	}
-	field('package', t('pm.f.deliverables'), pmField(fm, 'deliverables'));
-	field('footprints', t('pm.f.nextStep'), pmField(fm, 'nextStep'));
 
-	if (cfg.showMoney === false) return;
+	const showIncome = pmFieldEnabled(cfg.fields, 'income');
+	const showPayment = pmFieldEnabled(cfg.fields, 'payment');
+	if (cfg.showMoney === false || (!showIncome && !showPayment)) return;
 	const income = pmIncome(fm);
 	const payment = pmField(fm, 'payment');
 	const strip = card.createDiv({ cls: 'dashboard-pmsec-money' });
-	const left = strip.createDiv({ cls: 'dashboard-pmsec-money-block' });
-	left.createSpan({ cls: 'dashboard-pmsec-money-label', text: t('pm.f.income') });
-	left.createSpan({
-		cls: `dashboard-pmsec-money-value${income > 0 ? '' : ' dashboard-pmsec-money-value--na'}`,
-		text: income > 0 ? `¥${Math.round(income).toLocaleString()}` : 'N/A',
-	});
-	const right = strip.createDiv({ cls: 'dashboard-pmsec-money-block dashboard-pmsec-money-block--right' });
-	right.createSpan({ cls: 'dashboard-pmsec-money-label', text: t('pm.f.payment') });
-	right.createSpan({
-		cls: `dashboard-pmsec-money-value dashboard-pmsec-money-value--muted${payment ? '' : ' dashboard-pmsec-money-value--na'}`,
-		text: payment || 'N/A',
-	});
+	if (showIncome) {
+		const left = strip.createDiv({ cls: 'dashboard-pmsec-money-block' });
+		left.createSpan({ cls: 'dashboard-pmsec-money-label', text: pmFieldLabelOr(cfg.fields, 'income') });
+		left.createSpan({
+			cls: `dashboard-pmsec-money-value${income > 0 ? '' : ' dashboard-pmsec-money-value--na'}`,
+			text: income > 0 ? `¥${Math.round(income).toLocaleString()}` : 'N/A',
+		});
+	}
+	if (showPayment) {
+		const right = strip.createDiv({ cls: 'dashboard-pmsec-money-block dashboard-pmsec-money-block--right' });
+		right.createSpan({ cls: 'dashboard-pmsec-money-label', text: pmFieldLabelOr(cfg.fields, 'payment') });
+		right.createSpan({
+			cls: `dashboard-pmsec-money-value dashboard-pmsec-money-value--muted${payment ? '' : ' dashboard-pmsec-money-value--na'}`,
+			text: payment || 'N/A',
+		});
+	}
 }

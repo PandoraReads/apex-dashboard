@@ -30,6 +30,7 @@ import type {
 	SkillsSectionConfig,
 	PmConfig,
 	PmStage,
+	PmFieldSetting,
 	PmSkill,
 	SkillCreateConfig,
 	SkillSectionGroup,
@@ -40,6 +41,7 @@ import type {
 } from './types';
 import { parse as parseYaml } from 'yaml';
 import { t } from './i18n';
+import { PM_DEFAULT_FIELD_ORDER, isPmBuiltInField, isValidPmCustomFieldKey } from './pm-model';
 import { parseFocalPoint, formatFocalPoint, isCenterFocal } from './focal-point-picker';
 import { normalizeColumnPairs } from './column-pairs';
 import { clampSpanW, clampSpanH, migrateLegacyHeight } from './immersive-grid';
@@ -722,6 +724,17 @@ export function serialize(data: DashboardData): string {
 				for (const stage of mc.stages) {
 					lines.push(`        - label: ${JSON.stringify(stage.label)}`);
 					if (stage.color) lines.push(`          color: ${JSON.stringify(stage.color)}`);
+				}
+			}
+			// Field schema: omit while it equals the default (all built-ins
+			// enabled, no label overrides, no custom fields) so round-trips
+			// stay idempotent.
+			if (mc.fields && !isDefaultPmFields(mc.fields)) {
+				lines.push('      fields:');
+				for (const field of mc.fields) {
+					lines.push(`        - key: ${JSON.stringify(field.key)}`);
+					if (field.label) lines.push(`          label: ${JSON.stringify(field.label)}`);
+					if (field.enabled === false) lines.push('          enabled: false');
 				}
 			}
 			if (mc.workNoteTemplate) {
@@ -1900,6 +1913,49 @@ export function defaultPmStages(): PmStage[] {
 	].map(label => ({ label }));
 }
 
+/** Default PM field schema: every built-in enabled, no label overrides, no
+ *  customs. Serialize omits a schema equal to this (round-trip
+ *  idempotency); parse falls back to it on a malformed block. */
+export function defaultPmFields(): PmFieldSetting[] {
+	return PM_DEFAULT_FIELD_ORDER.map(key => ({ key }));
+}
+
+/** True when the schema equals defaultPmFields() after normalization. */
+function isDefaultPmFields(fields: readonly PmFieldSetting[]): boolean {
+	const defaults = defaultPmFields();
+	if (fields.length !== defaults.length) return false;
+	return fields.every((field, index) =>
+		field.key === defaults[index]!.key && !field.label && field.enabled !== false);
+}
+
+const PM_FIELD_KEY_RE = /^[A-Za-z0-9_\-]{1,40}$/;
+
+/** Parse the `fields` schema block: built-in keys as-is, other keys gated by
+ *  the safe single-line key shape and the reserved-key blacklist (a hand-
+ *  authored `type`/`custom` entry could blank the project's membership flag
+ *  or flatten its custom map); duplicates drop out (first wins). Returns
+ *  undefined for absent/empty/malformed blocks (the default schema). */
+function parsePmFields(raw: unknown): PmFieldSetting[] | undefined {
+	if (!Array.isArray(raw) || raw.length === 0) return undefined;
+	const seen = new Set<string>();
+	const out: PmFieldSetting[] = [];
+	for (const item of raw) {
+		if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+		const rec = item as Record<string, unknown>;
+		const key = str(rec.key ?? '').trim();
+		if (!key || seen.has(key)) continue;
+		if (!isPmBuiltInField(key) && !isValidPmCustomFieldKey(key)) continue;
+		seen.add(key);
+		const label = str(rec.label ?? '').trim();
+		out.push({
+			key,
+			...(label ? { label } : {}),
+			...(rec.enabled === false ? { enabled: false as const } : {}),
+		});
+	}
+	return out.length > 0 ? out : undefined;
+}
+
 const PM_AGENTS = new Set(['claudian', 'copilot', 'codex', 'zcode', 'workbuddy', 'grokbot', 'deepseek', 'kimi', 'hermes']);
 
 function parsePmConfig(raw: Record<string, unknown>): PmConfig {
@@ -1955,6 +2011,7 @@ function parsePmConfig(raw: Record<string, unknown>): PmConfig {
 				...(source.kind === 'project' || source.kind === 'chart' ? { kind: source.kind } : {}) });
 		}
 	}
+	const fields = parsePmFields(raw.fields);
 	return {
 		rootFolder: str(raw.rootFolder ?? '').trim(),
 		...(raw.viewMode === 'gantt' ? { viewMode: 'gantt' as const } : {}),
@@ -1964,6 +2021,7 @@ function parsePmConfig(raw: Record<string, unknown>): PmConfig {
 		...(Array.isArray(raw.ganttCollapsed) ? { ganttCollapsed: raw.ganttCollapsed.filter((v): v is string => typeof v === 'string') } : {}),
 		...(Array.isArray(raw.ganttSources) ? { ganttSources } : {}),
 		stages: stages.length > 0 ? stages : defaultPmStages(),
+		...(fields ? { fields } : {}),
 		...(str(raw.workNoteTemplate ?? '').trim() ? { workNoteTemplate: str(raw.workNoteTemplate).trim() } : {}),
 		...(str(raw.archiveFolder ?? '').trim() ? { archiveFolder: str(raw.archiveFolder).trim() } : {}),
 		...(skills.length > 0 ? { skills } : {}),

@@ -347,6 +347,25 @@ export class MusicService {
 		this.notify();
 	}
 
+	/** Drop every track the current session cannot play (VIP-only / album-only
+	    while signed out). Keeps the current track when it survives the cut.
+	    Returns the number removed; 0 leaves everything untouched. */
+	removeUnplayable(): number {
+		const keep = this.playlist.filter(track => isPlayableByFee(track.fee, this.account.loggedIn));
+		const removed = this.playlist.length - keep.length;
+		if (removed === 0) return 0;
+		const currentId = this.playlist[this.index]?.id;
+		this.playlist = keep;
+		const nextIndex = currentId === undefined ? -1 : keep.findIndex(track => track.id === currentId);
+		if (nextIndex !== this.index) {
+			this.index = nextIndex;
+			if (nextIndex < 0) this.stopPlayback();
+		}
+		this.persist();
+		this.notify();
+		return removed;
+	}
+
 	/** Import a NetEase playlist from a pasted link/id; returns added count.
 	    Throws on an unrecognized link or an unreachable playlist. */
 	async importPlaylist(input: string): Promise<number> {

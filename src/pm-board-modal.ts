@@ -13,6 +13,7 @@ import { attachNoteHover } from './hover-preview';
 import { iconForExtension } from './file-types';
 import {
 	parseProjectBody, parseNoteFrontmatter, pmField, pmGroupName, pmIncome, pmKeyDate, keyDateCountdown, pmStageColor, projectFolder,
+	pmFaceFields, pmFieldEnabled, pmRawField, type PmBuiltInField,
 	insertProjectTask, removeProjectTask, renameProjectTask, reorderProjectTasks, pmLinkedFiles, pmCustomFields,
 } from './pm-model';
 import { toggleTaskLine, type PipelineTask } from './pipeline-model';
@@ -158,7 +159,7 @@ export class PmBoardModal extends Modal {
 		const title = titleRow.createDiv({ cls: 'dashboard-modal-title dashboard-pmsec-hero-title', text: this.projectFile.basename });
 		title.addEventListener('dblclick', () => { void this.renameProject(); });
 		const stage = pmField(frontmatter, 'stage');
-		if (stage) {
+		if (stage && pmFieldEnabled(this.cfg.fields, 'stage')) {
 			const badge = titleRow.createSpan({ cls: 'dashboard-pmsec-badge' });
 			badge.createSpan({ cls: 'dashboard-pmsec-badge-dot' });
 			badge.createSpan({ cls: 'dashboard-pmsec-badge-text', text: stage });
@@ -183,7 +184,7 @@ export class PmBoardModal extends Modal {
 		}
 
 		const intro = pmField(frontmatter, 'intro');
-		if (intro) header.createDiv({ cls: 'dashboard-pmsec-hero-intro', text: intro });
+		if (intro && pmFieldEnabled(this.cfg.fields, 'intro')) header.createDiv({ cls: 'dashboard-pmsec-hero-intro', text: intro });
 
 		// Two panes: the dossier on the left, the working lists on the right
 		// (single column under 900px — see CSS).
@@ -247,35 +248,66 @@ export class PmBoardModal extends Modal {
 			if (opts?.sub) tileBody.createDiv({ cls: 'dashboard-pmsec-tile-sub', text: opts.sub });
 		};
 
-		tile('arrow-up-right', t('pm.nextUp'), pmField(frontmatter, 'nextStep'), { full: true, big: true, tone: 'accent' });
-		const keyDate = pmKeyDate(frontmatter);
-		if (keyDate) {
-			const countdown = keyDateCountdown(keyDate);
-			tile('target', t('pm.f.keyDate'), keyDate.date, {
-				big: true,
-				sub: countdown?.text,
-				tone: countdown?.overdue ? 'danger' : undefined,
-			});
+		// Schema-driven tiles (Rae, 2026-12-01): disabled fields drop out,
+		// labels honor overrides, custom frontmatter-key fields render as
+		// plain tiles. Order is the dossier's pre-schema layout (next-step
+		// hero first, then the countdown/cycle/money tiles, closing cards).
+		const DOSSIER_FIELD_ORDER: readonly PmBuiltInField[] = ['nextStep', 'keyDate', 'cycle', 'income', 'payment', 'client', 'status', 'deliverables'];
+		for (const view of pmFaceFields(this.cfg.fields, DOSSIER_FIELD_ORDER)) {
+			switch (view.key) {
+				case 'nextStep':
+					tile('arrow-up-right', t('pm.nextUp'), pmField(frontmatter, 'nextStep'), { full: true, big: true, tone: 'accent' });
+					break;
+				case 'keyDate': {
+					const keyDate = pmKeyDate(frontmatter);
+					if (keyDate) {
+						const countdown = keyDateCountdown(keyDate);
+						tile('target', view.label, keyDate.date, {
+							big: true,
+							sub: countdown?.text,
+							tone: countdown?.overdue ? 'danger' : undefined,
+						});
+					}
+					break;
+				}
+				case 'cycle': {
+					const cycleStart = pmField(frontmatter, 'cycleStart').slice(0, 10);
+					const cycleEnd = pmField(frontmatter, 'cycleEnd').slice(0, 10);
+					if (cycleStart || cycleEnd) {
+						const days = (cycleStart && cycleEnd)
+							? Math.round((new Date(`${cycleEnd}T00:00:00`).getTime() - new Date(`${cycleStart}T00:00:00`).getTime()) / 86_400_000) + 1
+							: null;
+						tile('calendar-range', view.label, `${cycleStart || '…'} → ${cycleEnd || '…'}`, {
+							big: true,
+							sub: days !== null && Number.isFinite(days) ? t('pm.cycleDuration', { n: days }) : undefined,
+						});
+					}
+					break;
+				}
+				case 'income': {
+					const income = pmIncome(frontmatter);
+					if (income > 0) {
+						tile('wallet', view.label, `¥${Math.round(income).toLocaleString()}`, { big: true, tone: 'accent' });
+					}
+					break;
+				}
+				case 'payment':
+					tile('receipt', view.label, pmField(frontmatter, 'payment'));
+					break;
+				case 'client':
+					tile('user', view.label, pmField(frontmatter, 'client'));
+					break;
+				case 'status':
+					tile('clipboard-list', view.label, pmField(frontmatter, 'status'));
+					break;
+				case 'deliverables':
+					tile('package', view.label, pmField(frontmatter, 'deliverables'), { full: true });
+					break;
+				default:
+					tile('tag', view.label, pmRawField(frontmatter, view.key));
+					break;
+			}
 		}
-		const cycleStart = pmField(frontmatter, 'cycleStart').slice(0, 10);
-		const cycleEnd = pmField(frontmatter, 'cycleEnd').slice(0, 10);
-		if (cycleStart || cycleEnd) {
-			const days = (cycleStart && cycleEnd)
-				? Math.round((new Date(`${cycleEnd}T00:00:00`).getTime() - new Date(`${cycleStart}T00:00:00`).getTime()) / 86_400_000) + 1
-				: null;
-			tile('calendar-range', t('pm.f.cycle'), `${cycleStart || '…'} → ${cycleEnd || '…'}`, {
-				big: true,
-				sub: days !== null && Number.isFinite(days) ? t('pm.cycleDuration', { n: days }) : undefined,
-			});
-		}
-		const income = pmIncome(frontmatter);
-		if (income > 0) {
-			tile('wallet', t('pm.f.income'), `¥${Math.round(income).toLocaleString()}`, { big: true, tone: 'accent' });
-		}
-		tile('receipt', t('pm.f.payment'), pmField(frontmatter, 'payment'));
-		tile('user', t('pm.f.client'), pmField(frontmatter, 'client'));
-		tile('clipboard-list', t('pm.f.status'), pmField(frontmatter, 'status'));
-		tile('package', t('pm.f.deliverables'), pmField(frontmatter, 'deliverables'), { full: true });
 
 		// User-added custom entries: tag tiles with a hover × to remove.
 		for (const field of pmCustomFields(frontmatter)) {
@@ -333,16 +365,48 @@ export class PmBoardModal extends Modal {
 		doneBtn.addEventListener('click', () => { this.editingOverview = false; void this.renderBody(); });
 
 		this.textField(sec, t('pm.f.group'), pmGroupName(frontmatter), 'pm.f.groupPh', v => ['group', v]);
-		this.textField(sec, t('pm.f.intro'), pmField(frontmatter, 'intro'), 'pm.f.introPh', v => ['intro', v]);
-		this.stageSelect(sec, frontmatter);
-		this.textField(sec, t('pm.f.status'), pmField(frontmatter, 'status'), 'pm.f.statusPh', v => ['status', v]);
-		this.textField(sec, t('pm.f.client'), pmField(frontmatter, 'client'), 'pm.f.client', v => ['client', v]);
-		this.textField(sec, t('pm.f.income'), pmField(frontmatter, 'income'), 'pm.f.income', v => ['income', v], 'text');
-		this.datePair(sec, t('pm.f.cycle'), pmField(frontmatter, 'cycleStart').slice(0, 10), pmField(frontmatter, 'cycleEnd').slice(0, 10));
-		this.keyDateRow(sec, frontmatter);
-		this.textField(sec, t('pm.f.nextStep'), pmField(frontmatter, 'nextStep'), 'pm.f.nextStepPh', v => ['nextStep', v]);
-		this.textField(sec, t('pm.f.deliverables'), pmField(frontmatter, 'deliverables'), 'pm.f.deliverablesPh', v => ['deliverables', v]);
-		this.textField(sec, t('pm.f.payment'), pmField(frontmatter, 'payment'), 'pm.f.paymentPh', v => ['payment', v]);
+		// Schema-driven rows (Rae, 2026-12-01): labels follow the section's
+		// field schema; built-ins keep their specialized editors, custom keys
+		// get plain text rows writing that exact frontmatter key. Order is the
+		// edit form's pre-schema layout.
+		const FORM_FIELD_ORDER: readonly PmBuiltInField[] = ['intro', 'stage', 'status', 'client', 'income', 'cycle', 'keyDate', 'nextStep', 'deliverables', 'payment'];
+		for (const view of pmFaceFields(this.cfg.fields, FORM_FIELD_ORDER)) {
+			switch (view.key) {
+				case 'intro':
+					this.textField(sec, view.label, pmField(frontmatter, 'intro'), 'pm.f.introPh', v => ['intro', v]);
+					break;
+				case 'stage':
+					this.stageSelect(sec, frontmatter, view.label);
+					break;
+				case 'status':
+					this.textField(sec, view.label, pmField(frontmatter, 'status'), 'pm.f.statusPh', v => ['status', v]);
+					break;
+				case 'client':
+					this.textField(sec, view.label, pmField(frontmatter, 'client'), 'pm.f.client', v => ['client', v]);
+					break;
+				case 'income':
+					this.textField(sec, view.label, pmField(frontmatter, 'income'), 'pm.f.income', v => ['income', v], 'text');
+					break;
+				case 'cycle':
+					this.datePair(sec, view.label, pmField(frontmatter, 'cycleStart').slice(0, 10), pmField(frontmatter, 'cycleEnd').slice(0, 10));
+					break;
+				case 'keyDate':
+					this.keyDateRow(sec, frontmatter, view.label);
+					break;
+				case 'nextStep':
+					this.textField(sec, view.label, pmField(frontmatter, 'nextStep'), 'pm.f.nextStepPh', v => ['nextStep', v]);
+					break;
+				case 'deliverables':
+					this.textField(sec, view.label, pmField(frontmatter, 'deliverables'), 'pm.f.deliverablesPh', v => ['deliverables', v]);
+					break;
+				case 'payment':
+					this.textField(sec, view.label, pmField(frontmatter, 'payment'), 'pm.f.paymentPh', v => ['payment', v]);
+					break;
+				default:
+					this.textField(sec, view.label, pmRawField(frontmatter, view.key), 'pm.customFieldPh', v => [view.key, v]);
+					break;
+			}
+		}
 
 		// Custom-field adder: an inline name+value row revealed by the header
 		// button (commit writes frontmatter.custom[key], stays in edit mode).
@@ -396,8 +460,8 @@ export class PmBoardModal extends Modal {
 		});
 	}
 
-	private stageSelect(host: HTMLElement, frontmatter: Record<string, unknown>): void {
-		const controls = this.formRow(host, t('pm.f.stage'));
+	private stageSelect(host: HTMLElement, frontmatter: Record<string, unknown>, label = t('pm.f.stage')): void {
+		const controls = this.formRow(host, label);
 		const select = controls.createEl('select', { cls: 'dashboard-pipeline-cfg-select' });
 		const current = pmField(frontmatter, 'stage');
 		if (!current) select.createEl('option', { text: '—', attr: { value: '' } });
@@ -418,8 +482,8 @@ export class PmBoardModal extends Modal {
 		endInput.addEventListener('change', () => void this.writeField('cycleEnd', endInput.value));
 	}
 
-	private keyDateRow(host: HTMLElement, frontmatter: Record<string, unknown>): void {
-		const controls = this.formRow(host, t('pm.f.keyDate'));
+	private keyDateRow(host: HTMLElement, frontmatter: Record<string, unknown>, label = t('pm.f.keyDate')): void {
+		const controls = this.formRow(host, label);
 		const raw = pmField(frontmatter, 'keyDate');
 		const [date, time] = raw.split(/\s+/);
 		const dateInput = controls.createEl('input', { cls: 'dashboard-modal-input dashboard-pmsec-date', attr: { type: 'date' } });

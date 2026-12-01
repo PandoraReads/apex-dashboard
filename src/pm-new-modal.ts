@@ -3,7 +3,7 @@ import type { PmConfig } from './types';
 import { t } from './i18n';
 import { applyModalTheme } from './modal-theme';
 import { createNoteWithProps } from './library-new-note';
-import { projectBodyTemplate } from './pm-model';
+import { pmFaceFields, projectBodyTemplate, type PmBuiltInField } from './pm-model';
 import { PmBoardModal, notifyPmChanged } from './pm-board-modal';
 
 /**
@@ -25,22 +25,26 @@ export class PmNewModal extends Modal {
 	private nameInput!: HTMLInputElement;
 	private folderInput!: HTMLInputElement;
 	private groupInput!: HTMLInputElement;
-	private introInput!: HTMLInputElement;
-	private clientInput!: HTMLInputElement;
-	private incomeInput!: HTMLInputElement;
 	private milestonesHost: HTMLElement | null = null;
 	/** Milestone row texts (index-keyed; empty rows dropped on save). */
 	private milestoneValues: string[] = [''];
-	private stageSelect!: HTMLSelectElement;
-	private statusInput!: HTMLInputElement;
-	private keyDateInput!: HTMLInputElement;
-	private keyTimeInput!: HTMLInputElement;
-	private remindInput!: HTMLInputElement;
-	private cycleStartInput!: HTMLInputElement;
-	private cycleEndInput!: HTMLInputElement;
-	private nextStepInput!: HTMLInputElement;
-	private deliverablesInput!: HTMLInputElement;
-	private paymentInput!: HTMLInputElement;
+	/** Schema-driven inputs, all optional: a field disabled in the section's
+	 *  schema (Rae, 2026-12-01) simply never mounts, and save() skips it. */
+	private introInput: HTMLInputElement | null = null;
+	private clientInput: HTMLInputElement | null = null;
+	private incomeInput: HTMLInputElement | null = null;
+	private stageSelect: HTMLSelectElement | null = null;
+	private statusInput: HTMLInputElement | null = null;
+	private keyDateInput: HTMLInputElement | null = null;
+	private keyTimeInput: HTMLInputElement | null = null;
+	private remindInput: HTMLInputElement | null = null;
+	private cycleStartInput: HTMLInputElement | null = null;
+	private cycleEndInput: HTMLInputElement | null = null;
+	private nextStepInput: HTMLInputElement | null = null;
+	private deliverablesInput: HTMLInputElement | null = null;
+	private paymentInput: HTMLInputElement | null = null;
+	/** Custom schema fields: frontmatter key → its text input. */
+	private customInputs = new Map<string, HTMLInputElement>();
 
 	constructor(app: App, cfg: PmConfig, onSave?: () => void) {
 		super(app);
@@ -64,17 +68,19 @@ export class PmNewModal extends Modal {
 
 		// Fixed label column + a controls wrapper (same scaffold as the
 		// board's edit form) so multi-control rows stay on one line.
-		const formRow = (labelKey: string): HTMLElement => {
+		// `label` is the FINAL display text (schema labels may override the
+		// localized defaults).
+		const formRow = (label: string): HTMLElement => {
 			const row = body.createDiv({ cls: 'dashboard-library-config-inline-row' });
-			row.createDiv({ cls: 'dashboard-library-config-inline-label', text: t(labelKey) });
+			row.createDiv({ cls: 'dashboard-library-config-inline-label', text: label });
 			return row.createDiv({ cls: 'dashboard-pmsec-edit-controls' });
 		};
-		const textRow = (labelKey: string, placeholderKey: string, type = 'text'): HTMLInputElement => {
-			const controls = formRow(labelKey);
+		const textRow = (label: string, placeholderKey: string, type = 'text'): HTMLInputElement => {
+			const controls = formRow(label);
 			return controls.createEl('input', { cls: 'dashboard-modal-input', attr: { type, placeholder: t(placeholderKey) } });
 		};
 
-		this.nameInput = textRow('pm.f.name', 'pm.f.name');
+		this.nameInput = textRow(t('pm.f.name'), 'pm.f.name');
 
 		// Subfolder (Rae): project notes live in their own folder — default the
 		// project's name, and the chevron lists the root's EXISTING subfolders
@@ -103,38 +109,74 @@ export class PmNewModal extends Modal {
 			}
 			menu.showAtMouseEvent(ev);
 		});
-		this.groupInput = textRow('pm.f.group', 'pm.f.groupPh');
-		this.introInput = textRow('pm.f.intro', 'pm.f.introPh');
-		this.clientInput = textRow('pm.f.client', 'pm.f.client');
-		this.incomeInput = textRow('pm.f.income', 'pm.f.income');
+		this.groupInput = textRow(t('pm.f.group'), 'pm.f.groupPh');
 
-		// Stage select from the section's configured stages.
-		const stageControls = formRow('pm.f.stage');
-		this.stageSelect = stageControls.createEl('select', { cls: 'dashboard-pipeline-cfg-select' });
-		for (const stage of this.cfg.stages) {
-			this.stageSelect.createEl('option', { text: stage.label, attr: { value: stage.label } });
+		// Schema-driven metadata rows (Rae, 2026-12-01): labels follow the
+		// section's field schema; disabled fields never mount, custom
+		// frontmatter-key fields get plain text rows. Order is the creation
+		// form's pre-schema layout, with the milestone rows back in their
+		// historical slot right after 状态.
+		const NEW_FIELD_ORDER: readonly PmBuiltInField[] = ['intro', 'client', 'income', 'stage', 'status', 'keyDate', 'cycle', 'nextStep', 'deliverables', 'payment'];
+		const buildMilestoneRows = (): void => {
+			const msControls = formRow(t('pm.f.milestones'));
+			this.milestonesHost = msControls.createDiv({ cls: 'dashboard-pmsec-ms-list' });
+			this.renderMilestoneRows();
+		};
+		for (const view of pmFaceFields(this.cfg.fields, NEW_FIELD_ORDER)) {
+			switch (view.key) {
+				case 'intro':
+					this.introInput = textRow(view.label, 'pm.f.introPh');
+					break;
+				case 'stage': {
+					const stageControls = formRow(view.label);
+					this.stageSelect = stageControls.createEl('select', { cls: 'dashboard-pipeline-cfg-select' });
+					for (const stage of this.cfg.stages) {
+						this.stageSelect.createEl('option', { text: stage.label, attr: { value: stage.label } });
+					}
+					break;
+				}
+				case 'status':
+					this.statusInput = textRow(view.label, 'pm.f.statusPh');
+					// Milestones keep their slot between the status row and the
+					// dates (the pre-schema creation-form layout).
+					buildMilestoneRows();
+					break;
+				case 'client':
+					this.clientInput = textRow(view.label, 'pm.f.client');
+					break;
+				case 'income':
+					this.incomeInput = textRow(view.label, 'pm.f.income');
+					break;
+				case 'keyDate': {
+					const keyControls = formRow(view.label);
+					this.keyDateInput = keyControls.createEl('input', { cls: 'dashboard-modal-input dashboard-pmsec-date', attr: { type: 'date' } });
+					this.keyTimeInput = keyControls.createEl('input', { cls: 'dashboard-modal-input dashboard-pmsec-time', attr: { type: 'time' } });
+					this.remindInput = keyControls.createEl('input', { attr: { type: 'checkbox' } });
+					break;
+				}
+				case 'cycle': {
+					const cycleControls = formRow(view.label);
+					this.cycleStartInput = cycleControls.createEl('input', { cls: 'dashboard-modal-input dashboard-pmsec-date', attr: { type: 'date' } });
+					this.cycleEndInput = cycleControls.createEl('input', { cls: 'dashboard-modal-input dashboard-pmsec-date', attr: { type: 'date' } });
+					break;
+				}
+				case 'nextStep':
+					this.nextStepInput = textRow(view.label, 'pm.f.nextStepPh');
+					break;
+				case 'deliverables':
+					this.deliverablesInput = textRow(view.label, 'pm.f.deliverablesPh');
+					break;
+				case 'payment':
+					this.paymentInput = textRow(view.label, 'pm.f.paymentPh');
+					break;
+				default:
+					this.customInputs.set(view.key, textRow(view.label, 'pm.customFieldPh'));
+					break;
+			}
 		}
-
-		this.statusInput = textRow('pm.f.status', 'pm.f.statusPh');
-
-		// Milestones: dynamic rows — one input per milestone, + appends a
-		// row, each row removable. Replaces the one-big-textarea.
-		const msControls = formRow('pm.f.milestones');
-		this.milestonesHost = msControls.createDiv({ cls: 'dashboard-pmsec-ms-list' });
-		this.renderMilestoneRows();
-
-		const keyControls = formRow('pm.f.keyDate');
-		this.keyDateInput = keyControls.createEl('input', { cls: 'dashboard-modal-input dashboard-pmsec-date', attr: { type: 'date' } });
-		this.keyTimeInput = keyControls.createEl('input', { cls: 'dashboard-modal-input dashboard-pmsec-time', attr: { type: 'time' } });
-		this.remindInput = keyControls.createEl('input', { attr: { type: 'checkbox' } });
-
-		const cycleControls = formRow('pm.f.cycle');
-		this.cycleStartInput = cycleControls.createEl('input', { cls: 'dashboard-modal-input dashboard-pmsec-date', attr: { type: 'date' } });
-		this.cycleEndInput = cycleControls.createEl('input', { cls: 'dashboard-modal-input dashboard-pmsec-date', attr: { type: 'date' } });
-
-		this.nextStepInput = textRow('pm.f.nextStep', 'pm.f.nextStepPh');
-		this.deliverablesInput = textRow('pm.f.deliverables', 'pm.f.deliverablesPh');
-		this.paymentInput = textRow('pm.f.payment', 'pm.f.paymentPh');
+		// Milestones stand alone when 状态 is disabled by the schema (or the
+		// schema hides every pre-milestone field) — never lose the rows.
+		if (!this.milestonesHost) buildMilestoneRows();
 
 		const footer = container.createDiv({ cls: 'dashboard-modal-footer' });
 		footer.createEl('button', { cls: 'dashboard-modal-btn dashboard-modal-btn--cancel', text: t('common.cancel') })
@@ -189,30 +231,34 @@ export class PmNewModal extends Modal {
 			this.nameInput.focus();
 			return;
 		}
-		const income = this.incomeInput.value.trim();
+		const income = this.incomeInput?.value.trim() ?? '';
 		if (income && !Number.isFinite(Number(income.replace(/[¥$,，\s]/g, '')))) {
 			new Notice(t('pm.badIncome'));
-			this.incomeInput.focus();
+			this.incomeInput?.focus();
 			return;
 		}
 		const props: Record<string, string> = { type: 'project' };
-		const assign = (key: string, value: string): void => {
+		const assign = (key: string, value: string | undefined | null): void => {
 			if (value) props[key] = value;
 		};
 		assign('group', this.groupInput.value.trim());
-		assign('intro', this.introInput.value.trim());
-		assign('stage', this.stageSelect.value);
-		assign('status', this.statusInput.value.trim());
-		assign('client', this.clientInput.value.trim());
+		assign('intro', this.introInput?.value.trim());
+		assign('stage', this.stageSelect?.value);
+		assign('status', this.statusInput?.value.trim());
+		assign('client', this.clientInput?.value.trim());
 		assign('income', income);
-		const keyDate = [this.keyDateInput.value, this.keyTimeInput.value].filter(Boolean).join(' ');
+		const keyDate = [this.keyDateInput?.value, this.keyTimeInput?.value].filter(Boolean).join(' ');
 		assign('keyDate', keyDate);
-		assign('cycleStart', this.cycleStartInput.value);
-		assign('cycleEnd', this.cycleEndInput.value);
-		assign('nextStep', this.nextStepInput.value.trim());
-		assign('deliverables', this.deliverablesInput.value.trim());
-		assign('payment', this.paymentInput.value.trim());
-		if (this.remindInput.checked && keyDate) props['remind'] = 'true';
+		assign('cycleStart', this.cycleStartInput?.value);
+		assign('cycleEnd', this.cycleEndInput?.value);
+		assign('nextStep', this.nextStepInput?.value.trim());
+		assign('deliverables', this.deliverablesInput?.value.trim());
+		assign('payment', this.paymentInput?.value.trim());
+		if (this.remindInput?.checked && keyDate) props['remind'] = 'true';
+		// Custom schema fields write under their own frontmatter keys.
+		for (const [key, input] of this.customInputs) {
+			assign(key, input.value.trim());
+		}
 
 		const milestones = this.milestoneValues.map(value => value.trim()).filter(Boolean);
 		try {

@@ -28,6 +28,7 @@ import { renderSidebarMusicWidget, refreshMusicWidget } from '../src/music-widge
 import { MusicService, registerMusicService } from '../src/music-service';
 import type { MusicTrack } from '../src/types';
 import { El, findByClass } from './mini-dom';
+import { t } from '../src/i18n';
 import { resetNetwork } from './music-network-stub';
 import { setCookies } from './music-electron-stub';
 
@@ -220,6 +221,60 @@ async function run(): Promise<void> {
 	widget.remove(); // a re-render replaced the widget card
 	pump(); // one anchor tick
 	assert.equal(popoverOf().length, 0, 'host removal closes the popover on the next frame');
+
+	// ---- 7. Playlist list scrolls; one-click VIP cleanup (2026-12-01) ---------
+
+	// Section 6 removed the host card; remount a fresh widget (the service
+	// keeps the playlist) before driving the playlist panel.
+	renderSidebarMusicWidget(container as unknown as HTMLElement);
+	const widget2 = findByClass(container, 'dashboard-sidebar-music')[0]!;
+	const top2 = findByClass(widget2, 'dashboard-sidebar-music-top')[0]!;
+	const listBtn2 = findByClass(top2, 'dashboard-sidebar-music-icon-btn')[1]!;
+	listBtn2.click();
+	pop = popoverOf()[0]!;
+	// Rows live in their own overflow container so a long playlist scrolls
+	// inside the viewport-clamped panel instead of clipping at ~10 rows.
+	assert.ok(findByClass(pop, 'dashboard-sidebar-music-list')[0], 'playlist rows mount inside the scrollable list container');
+	assert.equal(findByClass(findByClass(pop, 'dashboard-sidebar-music-list')[0]!, 'dashboard-sidebar-music-row').length,
+		svc.getState().playlist.length, 'every playlist row lives in the scroller');
+
+	// Signed OUT with VIP tracks on the list: the foot offers one-click
+	// removal; clicking drops exactly the unplayable ones and reports the count.
+	setCookies([]);
+	await svc.account.cookie();
+	assert.equal(svc.account.loggedIn, false, 'signed out for the cleanup pass');
+	svc.addToPlaylist([
+		{ id: 20, name: 'free', artist: 'a', album: '', durationMs: 1000, fee: 0 },
+		{ id: 21, name: 'vip2', artist: 'a', album: '', durationMs: 1000, fee: 1 },
+		{ id: 22, name: 'trial-free', artist: 'a', album: '', durationMs: 1000, fee: 8 },
+	]);
+	// The widget repaints through the view's subscription in the app; drive it
+	// directly here (the test has no view wiring).
+	refreshMusicWidget(container as unknown as HTMLElement);
+	pop = popoverOf()[0]!;
+	const cleanBtn = findByClass(findByClass(pop, 'dashboard-sidebar-music-panel-foot')[0]!, 'dashboard-sidebar-music-text-btn')
+		.find(btn => btn.textContent.includes(t('music.clearVip')));
+	assert.ok(cleanBtn, 'cleanup button offered while signed out with VIP tracks');
+	const beforeNotice = notices().length;
+	cleanBtn.click();
+	const cleaned = svc.getState();
+	assert.deepEqual(cleaned.playlist.map(tr => tr.id), [20, 22], 'VIP-only tracks removed, free + trial kept');
+	assert.equal(cleaned.currentIndex < 0 || cleaned.playlist[cleaned.currentIndex]?.fee !== 1, true, 'current never points at a removed track');
+	assert.equal(notices().length - beforeNotice, 1, 'one notice reports the removed count');
+	refreshMusicWidget(container as unknown as HTMLElement);
+	pop = popoverOf()[0]!;
+	assert.equal(findByClass(pop, 'dashboard-sidebar-music-row--vip').length, 0, 'no dimmed VIP rows remain');
+
+	// Signed IN: the anonymous predicate defers to the server, so the button
+	// never offers (a VIP account would keep those tracks).
+	setCookies([{ name: 'MUSIC_U', value: 'member' }]);
+	await svc.account.cookie();
+	// Feed the refresh through the widget so the panel re-renders.
+	svc.addToPlaylist([{ id: 23, name: 'vip3', artist: 'a', album: '', durationMs: 1000, fee: 1 }]);
+	refreshMusicWidget(container as unknown as HTMLElement);
+	pop = popoverOf()[0]!;
+	assert.equal(findByClass(findByClass(pop, 'dashboard-sidebar-music-panel-foot')[0]!, 'dashboard-sidebar-music-text-btn')
+		.filter(btn => btn.textContent.includes(t('music.clearVip'))).length, 0, 'no cleanup offer while signed in');
 
 	svc.destroy?.();
 	registerMusicService(null);

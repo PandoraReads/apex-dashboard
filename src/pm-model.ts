@@ -1,6 +1,6 @@
 import type { App, CachedMetadata, TFile } from 'obsidian';
 import { parse as parseYaml } from 'yaml';
-import type { PmConfig, PmStage } from './types';
+import type { PmConfig, PmFieldSetting, PmStage } from './types';
 import { isPathInPipelineRoot, normalizeFolderPath, parseTasks, parseNoteDue, chipColorFor, type PipelineTask, type NoteDue } from './pipeline-model';
 import { isUnderExcludedFolder, normalizeExcludeFolders } from './exclude-folders';
 import { t } from './i18n';
@@ -58,6 +58,145 @@ export function pmField(frontmatter: Record<string, unknown>, key: keyof typeof 
 		if (value) return value;
 	}
 	return '';
+}
+
+/** Read a custom (free-form key) field straight from frontmatter. '' when
+ *  unset — the plain read custom schema fields resolve through. */
+export function pmRawField(frontmatter: Record<string, unknown>, key: string): string {
+	const raw = frontmatter[key];
+	if (raw === undefined || raw === null) return '';
+	return String(raw).trim();
+}
+
+// ── Field schema (Rae, 2026-12-01) ─────────────────────────────────────────
+// The metadata fields the section renders are user-editable: labels can be
+// overridden, built-ins hidden, and custom frontmatter-key fields added
+// (config modal → 字段). `cycle` is one schema entry covering the
+// cycleStart/cycleEnd pair; `group` stays structural (it drives the grouped
+// view) and is not part of the schema.
+
+/** Canonical schema order (config-modal rows, resolvePmFields defaults).
+ *  RENDERING order is per-face legacy (see pmFaceFields) — the card grid,
+ *  dossier tiles and forms each kept their pre-schema orders, and the config
+ *  modal has no reorder affordance, so this list is bookkeeping, not layout. */
+export const PM_DEFAULT_FIELD_ORDER = [
+	'intro', 'stage', 'status', 'client', 'income', 'cycle', 'keyDate', 'nextStep', 'deliverables', 'payment',
+] as const;
+
+export type PmBuiltInField = typeof PM_DEFAULT_FIELD_ORDER[number];
+
+const PM_BUILT_IN_FIELDS = new Set<string>(PM_DEFAULT_FIELD_ORDER);
+
+export function isPmBuiltInField(key: string): key is PmBuiltInField {
+	return PM_BUILT_IN_FIELDS.has(key);
+}
+
+/** Frontmatter keys a custom schema field must never claim: they belong to
+ *  the project model itself. `type` is the section's membership filter
+ *  (overwriting it makes the project vanish from the board), `custom` holds
+ *  the per-note custom map (a string write would flatten it), the rest are
+ *  structural fields with dedicated editors. */
+export const PM_RESERVED_FIELD_KEYS = new Set([
+	'type', 'group', 'remind', 'custom', 'files', 'cycleStart', 'cycleEnd',
+]);
+
+/** One resolved schema entry, ready for renderers. */
+export interface PmFieldView {
+	key: string;
+	/** Effective display label (override or localized default or the key). */
+	label: string;
+	/** True when `key` is not a built-in (free-form frontmatter key). */
+	custom: boolean;
+	enabled: boolean;
+}
+
+/** Localized default label for a built-in key ('' for unknown keys). */
+export function pmFieldDefaultLabel(key: string): string {
+	const known: Record<string, string> = {
+		intro: t('pm.f.intro'),
+		stage: t('pm.f.stage'),
+		status: t('pm.f.status'),
+		client: t('pm.f.client'),
+		income: t('pm.f.income'),
+		cycle: t('pm.f.cycle'),
+		keyDate: t('pm.f.keyDate'),
+		nextStep: t('pm.f.nextStep'),
+		deliverables: t('pm.f.deliverables'),
+		payment: t('pm.f.payment'),
+	};
+	return known[key] ?? '';
+}
+
+/** Resolve the section's field schema: the configured list, or the default
+ *  order when absent. Garbage entries (empty/duplicate keys) drop out; the
+ *  config modal is the only writer and validates harder than this. Pure. */
+export function resolvePmFields(fields: readonly PmFieldSetting[] | undefined): PmFieldView[] {
+	if (!fields || fields.length === 0) {
+		return PM_DEFAULT_FIELD_ORDER.map(key => ({
+			key,
+			label: pmFieldDefaultLabel(key),
+			custom: false,
+			enabled: true,
+		}));
+	}
+	const seen = new Set<string>();
+	const out: PmFieldView[] = [];
+	for (const entry of fields) {
+		const key = entry.key.trim();
+		if (!key || seen.has(key)) continue;
+		seen.add(key);
+		const custom = !isPmBuiltInField(key);
+		out.push({
+			key,
+			label: (entry.label ?? '').trim() || (custom ? key : pmFieldDefaultLabel(key)),
+			custom,
+			enabled: entry.enabled !== false,
+		});
+	}
+	return out;
+}
+
+/** Only the enabled schema entries (the renderers' view). */
+export function enabledPmFields(fields: readonly PmFieldSetting[] | undefined): PmFieldView[] {
+	return resolvePmFields(fields).filter(f => f.enabled);
+}
+
+/** Is one built-in field enabled under a schema? Default schema: true.
+ *  A built-in MISSING from a configured list counts as disabled — the same
+ *  rule enabledPmFields applies (the list is the schema's source of truth). */
+export function pmFieldEnabled(fields: readonly PmFieldSetting[] | undefined, key: PmBuiltInField): boolean {
+	return fields === undefined ? true : fields.some(f => f.key === key && f.enabled !== false);
+}
+
+/** Effective label for one built-in field under a schema (the override or
+ *  the localized default). Shared by card, board dossier and forms. */
+export function pmFieldLabelOr(fields: readonly PmFieldSetting[] | undefined, key: PmBuiltInField): string {
+	const entry = fields?.find(f => f.key === key);
+	return (entry?.label ?? '').trim() || pmFieldDefaultLabel(key);
+}
+
+/** One face's render plan: the built-ins IT renders, in ITS pre-schema
+ *  legacy order (gated + relabeled by the schema), then the enabled custom
+ *  fields in schema order. The schema controls ENABLEMENT and LABELS;
+ *  ordering stays a per-face design constant — the config modal exposes no
+ *  reorder, so a configured section renders exactly like the default one
+ *  minus its hidden fields. */
+export function pmFaceFields(
+	fields: readonly PmFieldSetting[] | undefined,
+	faceOrder: readonly PmBuiltInField[],
+): PmFieldView[] {
+	const builtIns = faceOrder
+		.filter(key => pmFieldEnabled(fields, key))
+		.map(key => ({ key, label: pmFieldLabelOr(fields, key), custom: false, enabled: true }));
+	const customs = resolvePmFields(fields).filter(view => view.custom && view.enabled);
+	return [...builtIns, ...customs];
+}
+
+/** Validate a custom field key: a safe single-line frontmatter key that
+ *  claims nothing the project model already owns. */
+export function isValidPmCustomFieldKey(key: string): boolean {
+	const k = key.trim();
+	return /^[A-Za-z0-9_\-]{1,40}$/.test(k) && !PM_RESERVED_FIELD_KEYS.has(k);
 }
 
 /** Numeric income through the alias family (NaN-guarded). */

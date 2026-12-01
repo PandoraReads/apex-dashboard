@@ -228,6 +228,8 @@ export const part3: Record<string, string> = {
 	"music.importSuccess": "{count} トラックを追加しました",
 	"music.importFailed": "インポートに失敗しました: {message}",
 	"music.clear": "プレイリストをクリア",
+	"music.clearVip": "VIP楽曲を削除",
+	"music.vipCleared": "VIP楽曲を{count}曲削除しました",
 	"music.added": "プレイリストに追加されました",
 	"music.play": "遊ぶ",
 	"music.pause": "一時停止",
