@@ -183,6 +183,13 @@ Se o Apex Dashboard torna seu fluxo de trabalho diário no Obsidian mais fluido,
 
 ## Novidades
 
+### 3.9.12
+- **Playlist musical rolável + limpeza VIP em um clique** — além de ~10 faixas o painel rola internamente (antes o excedente era cortado em silêncio); sem login, um botão "Remover somente VIP" remove de um clique o que não dá para tocar e informa a quantidade
+- **A biblioteca de materiais lembra a ordenação** — critério, direção e modo de agrupamento persistem por dispositivo; reabrir a visão não os reseta mais
+- **O seletor de visão do fluxo aparece no hover** — «Quadro | Lista | Cartões» revela-se ao passar sobre o cabeçalho da seção como os botões vizinhos (sempre visível em cartões imersivos e janelas estreitas)
+- **Esquema de campos no gerenciamento de projetos** — novo bloco "Campos de metadados" na configuração: ligue campos internos (etapa, cliente, pagamento final…), renomeie rótulos, adicione campos por chave frontmatter; ocultar nunca apaga dados e cada layout permanece
+- **WeRead se autocura diante de upgrades** — quando o gateway exige uma versão nova do skill, a versão declarada é adotada na sessão e re-tentada, sem esperar release; o paginador da estante também grava a página limitada
+
 ### 3.9.11
 - **Visão de cartões do fluxo de trabalho** — A alternância do cabeçalho passa a três segmentos, "Quadro | Lista | Cartões": cartões de nota imagem-texto no estilo Xiaohongshu; as capas seguem a cadeia "propriedade capa → imagem do corpo → espaço reservado", o título vem da propriedade da nota e abaixo uma linha com data de atualização e etapa
 - **Botões de ação do cartão** — Os botões de ação (arquivar/excluir embutidos) viram uma pilha vertical só de ícones, sem fundo, no canto inferior direito da capa; a linha inferior inteira fica para os botões de habilidade, sejam quantos forem

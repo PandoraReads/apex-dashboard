@@ -183,6 +183,13 @@ Si Apex Dashboard rend votre quotidien Obsidian plus fluide, pensez à m'offrir 
 
 ## Nouveautés
 
+### 3.9.12
+- **Playlist musicale défilante + nettoyage VIP en un clic** — au-delà d'une dizaine de titres, le panneau défile en interne (avant, l'excédent était rogné silencieusement) ; hors connexion, un bouton « Retirer les titres VIP » purge d'un clic l'ineligible et annonce le décompte
+- **La bibliothèque de médias retient le tri** — critère, direction et mode de groupage persistent par appareil ; rouvrir la vue ne les réinitialise plus
+- **Le sélecteur de vue du flux apparaît au survol** — « Tableau | Liste | Cartes » se révèle au survol de l'en-tête de section comme ses voisins (toujours visible en cartes immersives et fenêtres étroites)
+- **Schéma de champs en gestion de projet** — nouveau bloc « Champs de métadonnées » dans la configuration : activez les champs intégrés (étape, client, solde…), renommez les libellés, ajoutez des champs par clé frontmatter ; masquer ne supprime jamais de données et chaque mise en page reste identique
+- **WeRead s'auto-répare face aux montées de version** — quand la passerelle exige une version plus récente du skill, la version déclarée est adoptée pour la session et retentée, sans attendre de release ; le pagineur de l'étagère corrige aussi sa page bornée
+
 ### 3.9.11
 - **Vue cartes du flux de travail** — La bascule d'en-tête passe à trois segments, « Tableau | Liste | Cartes » : des cartes note image-texte façon Xiaohongshu ; les couvertures suivent la chaîne « propriété couverture → image du corps → substitut », le titre vient de la propriété de la note, avec une ligne date de mise à jour + étape dessous
 - **Boutons d'action de la carte** — Les boutons d'action (archiver/supprimer intégrés) passent en pile verticale d'icônes seules, sans fond, dans le coin bas-droit de la couverture ; toute la rangée du bas reste aux boutons de compétence, quel que soit leur nombre

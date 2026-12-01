@@ -183,6 +183,13 @@ Si Apex Dashboard hace más fluido tu flujo de trabajo diario en Obsidian, consi
 
 ## Novedades
 
+### 3.9.12
+- **La lista de música se desplaza + limpieza VIP en un clic** — el panel de la lista superadas unas 10 pistas pasa a desplazarse internamente (antes el exceso se recortaba en silencio); sin sesión iniciada, un botón "Quitar solo VIP" elimina de un clic todo lo no reproducible y reporta la cantidad
+- **La biblioteca de materiales recuerda el orden** — criterio, dirección y modo de agrupación se conservan por dispositivo; reabrir la vista ya no los restablece
+- **El conmutador de vista del flujo aparece al pasar el cursor** — «Tablero | Lista | Tarjetas» se revela al sobrevolar el encabezado de la sección como sus botones vecinos (visible siempre en tarjetas inmersivas y ventanas estrechas)
+- **Esquema de campos en gestión de proyectos** — nuevo bloque «Campos de metadatos» en la configuración: activa integrados (etapa, cliente, pago final…), renombra etiquetas y añade campos propios por clave frontmatter; ocultar nunca borra datos y cada disposición se mantiene
+- **WeRead se auto-repara ante upgrades** — cuando la pasarela exige una versión nueva del skill, se adopta la declarada y se reintenta en la sesión, sin esperar un release; también se corrige el paginador del estante
+
 ### 3.9.11
 - **Vista de tarjetas del flujo de trabajo** — El conmutador del encabezado pasa a tres segmentos, "Tablero | Lista | Tarjetas": tarjetas de nota imagen-texto al estilo Xiaohongshu; las portadas se renderizan por la cadena "propiedad portada → imagen del cuerpo → marcador", el título viene de la propiedad de la nota y debajo una línea con fecha de actualización y etapa
 - **Botones de acción de la tarjeta** — Los botones de acción (archivar/eliminar integrados) pasan a una pila vertical de solo iconos, sin fondo, en la esquina inferior derecha de la portada; toda la fila inferior queda para los botones de habilidades, por muchos que sean

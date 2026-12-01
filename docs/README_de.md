@@ -183,6 +183,13 @@ Wenn Apex Dashboard deinen täglichen Obsidian-Workflow reibungsloser macht, spe
 
 ## Was ist neu
 
+### 3.9.12
+- **Musik-Playlist scrollt + VIP-Ein-Klick-Aufräumaktion** — ab etwa 10 Titeln scrollt das Panel intern (zuvor wurde der Rest still abgeschnitten); ohne Anmeldung bietet der Fuß "Nur-VIP entfernen" und räumt alle nicht abspielbaren Titel auf, mit Anzahl-Meldung
+- **Materialbibliothek merkt sich die Sortierung** — Kriterium, Richtung und Gruppierung bleiben pro Gerät erhalten; das Wiederöffnen setzt sie nicht mehr zurück
+- **Workflow-Umschalter erscheint beim Hover** — „Board | Liste | Karten" zeigt sich auf dem normalen Arbeitsbereich erst beim Überfahren des Abschnittskopfs wie die Nachbarschaltflächen (in immersiven Karten und schmalen Fenstern dauerhaft sichtbar)
+- **Feld-Schema im Projektmanagement** — neuer Block „Metadaten-Felder" in der Konfiguration: integrierte Felder (Stufe, Kunde, Restzahlung …) ein-/ausschalten, Bezeichner ändern, eigene Frontmatter-Schlüssel-Felder ergänzen; Ausblenden löscht nie Daten, jedes Layout bleibt wie bisher
+- **WeRead heilt Versionsanforderungen selbst** — verlangt das Gateway eine neuere Skill-Version, wird die deklarierte Version für die Sitzung übernommen und erneut versucht, ganz ohne Plugin-Release; zudem schreibt der Regal-Pager seine begrenzte Seite zurück
+
 ### 3.9.11
 - **Workflow-Kartenansicht** — Der Umschalter im Abschnittskopf hat jetzt drei Segmente, „Board | Liste | Karten": Bild-Text-Notizkarten im Xiaohongshu-Stil; Cover laufen über die Kette „Cover-Eigenschaft → Bild im Text → Platzhalter", der Titel kommt aus der Notiz-Eigenschaft, darunter eine Zeile mit Updatedatum und Stufe
 - **Karten-Aktionsbuttons** — Aktionsbuttons (Archivieren/Löschen integriert) wandern als reine Icon-Liste ohne Hintergrund in die untere rechte Ecke des Covers; die ganze untere Reihe gehört den Skill-Buttons, wie viele auch immer

@@ -183,6 +183,13 @@ If Apex Dashboard makes your daily Obsidian workflow smoother, consider buying m
 
 ## What's New
 
+### 3.9.12
+- **Music playlist scrolls + one-click VIP cleanup** — the playlist panel now scrolls past ~10 tracks (longer lists were silently clipped to the panel height); while signed out, a "Remove VIP-only" button in the footer strips every unplayable track in one click and reports the count
+- **Material library remembers sorting** — sort key, direction and group mode persist per device; reopening the view no longer resets them to defaults
+- **Workflow view toggle reveals on hover** — the board/list/cards toggle on the regular workbench now appears on section-header hover like its neighbor buttons (stays visible in immersive cards and narrow windows)
+- **Project-management field schema** — a new "Metadata fields" block in the section config: toggle built-ins (stage, client, final payment…), rename labels, add custom frontmatter-key fields; hidden fields never delete note data and every layout keeps its shape
+- **WeRead version self-heal** — when the gateway demands a newer skill version, the declared version is adopted automatically for the session and retried, no plugin release needed; the shelf pager also writes its clamped page back
+
 ### 3.9.11
 - **Workflow cards view** — The section header toggle is now three segments, "Board | List | Cards": cards replicate Xiaohongshu image-text notes — covers render through the chain "cover property → body image → placeholder", titles come from the note property, with one line of update date + stage below
 - **Card action buttons** — Action buttons (archive/delete built in) moved to a vertical icon-only stack on the cover's bottom-right corner with no background fill; the whole bottom row belongs to the skill buttons however many there are
