@@ -6,7 +6,7 @@
 
 ![Apex Dashboard](../screenshot1.png)
 
-**Langue / Language**: [English](README_EN.md) | [简体中文](../README.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | **Français** | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
+**Langue / Language**: [English](README_EN.md) | [简体中文](README_zh.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | **Français** | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
 
 ## Fonctionnalités
 
@@ -188,7 +188,7 @@ Si Apex Dashboard rend votre quotidien Obsidian plus fluide, pensez à m'offrir 
 - **Étagère WeRead ajustée** — chaque livre affiche une barre + un pourcentage sous la couverture (non commencé = 0 %, terminé = 100 %) ; le champ de recherche perd son fond gris natif
 - **Tous les points de lint du review résolus** — assertions inutiles, imports/variables non utilisés, échappements regex superflus, dossier .obsidian codé en dur (désormais Vault#configDir), promesses non attendues, querySelectorAll déprécié, require Electron typé, accolade superflue dans styles.css
 
-### 3.9.14
+### 3.9.15
 - **Erreur d’accolades dans styles.css corrigée** — deux accolades fermantes parasites dans le bloc des tuiles invalidaient les règles de mise en page suivantes (le problème du tableau de bord en une colonne) ; corrigé avec un audit d’équilibre des accolades
 - **Renommage des thèmes** — les noms chinois de la famille Brutal simplifiés en 桜/紙白/洋紅/淡粉 ; les ids de thème et les sélections enregistrées ne sont pas affectés
 

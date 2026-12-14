@@ -6,7 +6,7 @@
 
 ![Apex Dashboard](../screenshot1.png)
 
-**Idioma / Language**: [English](README_EN.md) | [简体中文](../README.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | **Español** | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
+**Idioma / Language**: [English](README_EN.md) | [简体中文](README_zh.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | **Español** | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
 
 ## Características
 
@@ -188,7 +188,7 @@ Si Apex Dashboard hace más fluido tu flujo de trabajo diario en Obsidian, consi
 - **Ajuste de la estantería WeRead** — todos los libros muestran barra + porcentaje bajo la portada (sin empezar = 0 %, terminado = 100 %); el buscador pierde su fondo gris nativo
 - **Todos los puntos de lint del review resueltos** — aserciones innecesarias, imports/variables sin usar, escapes de regex sobrantes, el directorio .obsidian hardcoded (ahora Vault#configDir), promesas flotantes, querySelectorAll obsoleto, require de Electron tipado y una llave extra en styles.css
 
-### 3.9.14
+### 3.9.15
 - **Error de llaves en styles.css corregido** — dos llaves de cierre sobrantes en el bloque de tarjetas invalidaban las reglas de diseño posteriores (el problema del área de trabajo en una sola columna); corregido con una auditoría de balanceo de llaves
 - **Renombrado de temas** — los nombres en chino de la familia Brutal se simplifican a 桜/紙白/洋紅/淡粉; los ids de tema y las selecciones guardadas no se ven afectadas
 

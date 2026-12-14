@@ -6,7 +6,7 @@
 
 ![Apex Dashboard](../screenshot1.png)
 
-**Language**: English | [简体中文](../README.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
+**Language**: English | [简体中文](README_zh.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
 
 ## Features
 
@@ -188,7 +188,7 @@ If Apex Dashboard makes your daily Obsidian workflow smoother, consider buying m
 - **WeRead shelf polish** — every book now shows a progress bar + percent under the cover (not started = 0%, finished = 100%); the search field sheds its native gray input background
 - **Obsidian review lint items all cleared** — unnecessary type assertions, unused imports/variables, needless regex escapes, the hardcoded .obsidian config dir (now Vault#configDir), floating promises, deprecated querySelectorAll, typed Electron require, and a stray brace in styles.css
 
-### 3.9.14
+### 3.9.15
 - **styles.css brace error fixed** — two stray closing braces in the stats tile block invalidated the layout rules after them (the single-column workbench issue); fixed with a full-file brace-balance audit
 - **Theme rename** — the “Brutal” family’s Chinese display names simplified to 樱桃 / 纸白 / 洋红 / 淡粉; theme ids and saved selections are unaffected
 

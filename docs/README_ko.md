@@ -6,7 +6,7 @@
 
 ![Apex Dashboard](../screenshot1.png)
 
-**언어 / Language**: [English](README_EN.md) | [简体中文](../README.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | **한국어** | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
+**언어 / Language**: [English](README_EN.md) | [简体中文](README_zh.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | **한국어** | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
 
 ## 기능
 
@@ -188,7 +188,7 @@ Apex Dashboard가 여러분의 일상적인 Obsidian 워크플로우를 더 부�
 - **WeRead 서재 조정** — 모든 책 아래 진행률 바와 백분율 표시(읽지 않음 = 0%, 완독 = 100%)；검색창의 입력 회색 배경 제거
 - **공식 리뷰 lint 항목 전부 해결** — 불필요한 타입 단언, 미사용 import/변수, 정규식 불필요 이스케이프, 하드코딩된 .obsidian 설정 디렉터리(Vault#configDir 사용), 미대기 Promise, 폐기된 querySelectorAll, Electron require 타입 안전, styles.css 잉여 괄호
 
-### 3.9.14
+### 3.9.15
 - **styles.css 괄호 오류 수정** — 통계 타일 블록의 잘못된 닫는 괄호가 이후 레이아웃 규칙을 무효화하던 문제(워크벤치가 한 줄로 붕괴되던 문제)를 수정하고 전체 파일 괄호 균형을 검증했습니다
 - **테마 이름 변경** — ‘Brutal’ 계열의 중국어 표시 이름을 桜/紙白/洋紅/淡粉 로 간소화. 테마 id와 저장된 선택에는 영향이 없습니다
 

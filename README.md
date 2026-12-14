@@ -1,848 +1,726 @@
 # Apex Dashboard
 
-> Obsidian 一页纸工作台。一个页面，搞定一切。随手记灵感、管理待办、追踪项目 — 而且好看得不像实力派。Stop switching between Obsidian notes. One page. Everything you need. Memo your thoughts, crush your todos, track your projects — and make it look incredible doing it.
+> Stop switching between Obsidian notes. One page. Everything you need. Memo your thoughts, crush your todos, track your projects — and make it look incredible doing it.
 
-📺 **[Apex Dashboard 新手教程：15 分钟学会从设置到搭建自己的工作台](https://www.bilibili.com/video/BV17jph6GELp/?share_source=copy_web&vd_source=8d264377ea22b1761c5edc1cc529996f)**
-
-![Apex Dashboard 工作台](assets/dashboard-hero.png)
-
-**语言 / Language**: [English](docs/README_EN.md) | 简体中文 | [繁體中文](docs/README_zh-TW.md) | [日本語](docs/README_ja.md) | [한국어](docs/README_ko.md) | [Español](docs/README_es.md) | [Français](docs/README_fr.md) | [Deutsch](docs/README_de.md) | [Português (Brasil)](docs/README_pt-BR.md) | [Русский](docs/README_ru.md) | [ไทย](docs/README_th.md)
-
----
-
-## English
-
-**Apex Dashboard** is a one-page workspace for Obsidian. Capture ideas as memos, manage todos, organize your vault with folders and database views, track projects with milestones and related files, plan your day in a calendar, read feeds, and manage materials — all in one good-looking page.
-
-### Installation
-
-**From Obsidian Community Plugins**
-
-1. Open **Settings → Community plugins**
-2. Browse and search for “Apex Dashboard”
-3. Click **Install**, then **Enable**
-
-**Manual installation**
-
-1. Download `main.js`, `manifest.json` and `styles.css` from the latest [GitHub release](https://github.com/PandoraReads/apex-dashboard/releases)
-2. Put them into `<vault>/.obsidian/plugins/apex-dashboard/`
-3. Enable “Apex Dashboard” in **Settings → Community plugins**
-
-**Via BRAT**
-
-1. Install and enable the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin
-2. Run **BRAT: Add a beta plugin for testing** and enter `PandoraReads/apex-dashboard`
-
-### Usage
-
-1. Open the dashboard via the ribbon icon (home icon) or the command palette: `Apex Dashboard: Open dashboard`
-2. Click **+ 添加分区** (add section) to pick a section type — memos & todos, folder or database views, project management, calendar, dataview queries, web/ RSS readers, materials and more
-3. Everything you type is saved straight into your dashboard note as plain text — it is your data, in your vault
-
-**Full documentation:** [English](docs/README_EN.md) · 简体中文见下方 · [繁體中文](docs/README_zh-TW.md) · [日本語](docs/README_ja.md) · [한국어](docs/README_ko.md) · [Español](docs/README_es.md) · [Français](docs/README_fr.md) · [Deutsch](docs/README_de.md) · [Português (Brasil)](docs/README_pt-BR.md) · [Русский](docs/README_ru.md) · [ไทย](docs/README_th.md)
-
----
-
-
-## 两种视图可选
+## Screenshot
 
 ![Apex Dashboard](screenshot1.png)
 
-## 功能特色
+**Language**: **English** | [简体中文](docs/README_zh.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
 
-从今天要做的事开始，把记录、任务、资料和常用工具放在同一页。
+## Features
 
-**先找到入口：** 点击 Obsidian 左侧导航栏的主页图标打开工作台，点击 **+ 添加分区**，选择需要的类型；也可以在 Obsidian 命令面板中搜索 **Apex Dashboard: 添加新分区**。下文的“添加分区”都从这里开始，小组件则在 **设置 → Apex Dashboard → 小组件** 中开启。
+Start with what you need to do today. Keep notes, tasks, reference material, and everyday tools on one page.
 
-### 随手记灵感，把想法变成待办
+**Find your way in:** Click the home icon in Obsidian’s left ribbon to open the dashboard, then select **+ Add section** and a section type. You can also search the command palette for **Apex Dashboard: Add new section**. All “add a section” instructions below start here; enable widgets under **Settings → Apex Dashboard → Widgets**.
 
-会议要点、临时想法直接写在备忘卡片里，需要长期保留时可另存为笔记。待办卡片用来列出今天要做的事，拖动调整顺序，完成后勾选，进度一眼可见。
+### Capture ideas and turn them into tasks
 
-**开始使用：** 添加 **便利贴** 分区 → **添加卡片** → 选择 **备忘卡片** 或 **待办卡片**。两种卡片可以放在一起；输入 `[[笔记名]]`，还能关联已有笔记。
+Write meeting notes and passing thoughts directly on memo cards, then save them as notes when you want to keep them. Use todo cards for today’s tasks: drag to reorder, check off finished items, and see your progress at a glance.
 
-**进一步整理：** 把任务拖到另一条任务下可设为子项；点击任务旁的铃铛添加提醒时间，它也会自动出现在日历小组件中。已完成的任务可一键归档。
+**Get started:** Add a **Sticky Notes** section → **+ Add card** → choose **Memo** or **Todo**. Both card types can live together. Type `[[Note name]]` to link an existing note.
 
-**设置保存位置：** 在 **设置 → Apex Dashboard → 常规** 中，通过 **备忘录笔记保存路径** 指定备忘另存为笔记的位置；通过 **待办归档设置** 选择归档到当天日记或指定文件，选择文件时填写 **待办归档文件路径**。
+**Organize further:** Drag a task under another to make it a subtask. Click its bell to set a reminder; it will also appear in the calendar widget. Archive completed tasks with one click.
 
-### 用文件夹和数据库整理仓库资料
+**Choose where to save:** Under **Settings → Apex Dashboard → General**, use **Memo note save path** for memos saved as notes. In **Task archive settings**, choose today’s daily note or a specific file; for the latter, fill in **Task archive file path**.
 
-按存放位置找资料，用 **文件夹**；按用途、状态或标签汇总笔记，用 **数据库**。两者搭配，可以把分散在仓库里的内容整理成常用资料区、阅读清单或写作看板。
+### Organize your vault with folders and a database
 
-**按文件夹查看：** 添加 **文件夹** 分区 → 在配置中选择文件夹，即可集中浏览其中的笔记，也可包含子文件夹。新增笔记后，不必再手动加入卡片。
+Use **Folder** to browse by location and **Library** to collect notes by purpose, status, or tag. Together, they turn scattered material into reference collections, reading lists, or writing boards.
 
-**按条件汇总：** 添加 **数据库** 分区 → 配置需要的笔记属性和筛选条件 → 选择卡片、列表、表格或看板。例如，把不同文件夹中标记为“阅读中”的笔记集中展示，或按写作状态分组查看。
+**Browse folders:** Add a **Folder** section → choose a folder in its settings. Browse its notes together, including subfolders if needed. New notes appear without having to add them to cards manually.
+
+**Collect by criteria:** Add a **Library** section → set note properties and filters → choose cards, a list, a table, or a board. For example, collect notes marked “Reading” across folders, or group drafts by writing status.
 
 
-**按模板新建：** 分区设置里可指定新建笔记模板；模板里的属性会带入新笔记，与分区筛选属性同名时以筛选值为准。配置多个模板时，点新建会先弹出模板选择，默认用第一个。
+**Start from a template:** Section settings can set new-note templates; template properties carry into the new note, and section filter properties win on conflicts. With several templates, the new-note button offers a picker (the first is the default).
 
-### 在项目管理中推进一件事
+### Move projects forward
 
-把项目目标、阶段、里程碑、待办和相关文件放在同一个项目里，随时看清做到哪一步、接下来要做什么。多个项目可按阶段或分组查看，结束后统一归档。
+Keep goals, stages, milestones, tasks, and related files together. See where a project stands and what comes next. View multiple projects by stage or group, then archive them when finished.
 
-**开始使用：** 添加 **项目管理** 分区 → 点击 **配置**，设置 **项目文件夹** 和阶段 → 点击 **新建项目**，填写名称、目标与当前阶段。打开项目后，可添加里程碑、待办、工作笔记，也能链接已有文件；需要归档时，先在分区设置中指定 **归档文件夹**。
+**Get started:** Add a **Projects** section → **Configure** → set the **Projects folder** and stages → **New project**, then enter a name, goal, and current stage. Open a project to add milestones, tasks, work notes, or links to existing files. Before archiving, set an **Archive folder** in the section settings.
 
-### 用日历安排一天
+### Plan your day in the calendar
 
-日历会自动汇总全仓库笔记中带截止日期、计划时间或提醒时间的待办。切换月视图或周视图查看安排，也能直接勾选完成。
+The calendar automatically gathers tasks with due dates, scheduled times, or reminders from notes throughout your vault. Switch between month and week views, and check off tasks directly.
 
-**开始使用：** 添加 **日历** 分区，或在 **设置 → Apex Dashboard → 小组件 → 日历** 中开启日历小组件。小组件同样支持查看、添加和完成任务，也可以放大查看。
+**Get started:** Add a **Calendar** section or enable the calendar widget under **Settings → Apex Dashboard → Widgets → Calendar**. The widget also lets you view, add, and complete tasks, and can be enlarged.
 
-**安排新任务：** 点击日期添加待办，默认保存到所选日期的日记中。到 **设置 → Apex Dashboard → 小组件 → 日历 → 待办落点**，可改为保存到指定文件、指定文件夹中的每日日记，或让每条待办单独成为一篇笔记。默认模式下，日记不可用时会尝试写入工作台待办清单。
+**Add tasks:** Click a date to add a task. By default, it goes into that date’s daily note. Under **Settings → Apex Dashboard → Widgets → Calendar → Task destination**, choose a specific file, daily notes in a folder, or a separate note for each task. In default mode, if the daily note is unavailable, the plugin tries the dashboard todo list.
 
-### 一次汇总想看的笔记和任务
+### Bring the notes and tasks you need into one view
 
-想集中查看“未完成任务”“本周新建笔记”或“评分最高的书”，可以从现成的查询示例开始，无需另外安装 Dataview 插件。
+Start with a sample query to see unfinished tasks, notes created this week, or your highest-rated books. No separate Dataview plugin is needed.
 
-**开始使用：** 添加 **数据视图** 分区 → 点击配置按钮 → 选择 **示例查询**，再按自己的文件夹和条件修改。内容有变化时，点击分区的刷新按钮更新结果。
+**Get started:** Add a **Dataview** section → open its configuration → choose **Sample queries**, then adapt the folders and conditions. Use the section’s refresh button when the content changes.
 
-### 在工作台里阅读网页和订阅文章
+### Read websites and subscriptions on your dashboard
 
-常用网站固定在页面里，关注的博客集中阅读，值得留下的文章直接保存为笔记。
+Keep favorite websites close, read the blogs you follow in one place, and save useful articles as notes.
 
-**打开网页：** 添加 **网页** 分区 → 填入网址。可调整显示比例；手机端遇到无法嵌入的网站时，选择 **在浏览器中打开**。
+**Open a website:** Add a **Web** section → enter its URL. Adjust the display scale as needed. On phones, use the open-in-browser option for sites that cannot be embedded.
 
-**订阅文章：** 添加 **RSS 订阅** 分区 → 点击齿轮 → 填入网站提供的订阅链接。点击文章阅读，点击下载按钮保存到笔记库；保存位置可在分区配置中选择。
+**Subscribe to articles:** Add an **RSS** section → click the gear → enter the website’s feed URL. Click an article to read it or its download button to save it to your vault. Choose the save folder in the section settings.
 
-已有微信读书或滴答清单账号，也可添加对应分区查看书架、导入划线或管理任务。先到插件设置中完成连接：微信读书通过 **获取 API 密钥** 获取并填入授权信息，滴答清单可在桌面端打开登录窗口完成登录。
+If you use WeRead or TickTick, add their sections to browse your bookshelf, import highlights, or manage tasks. Connect them in the plugin settings first: for WeRead, use **Get API key** and enter the authorization details; for TickTick, open the login window on desktop and sign in.
 
-### 像翻相册一样整理素材
+### Browse and organize your materials visually
 
-把图片、视频、PDF、EPUB 电子书、HTML 网页、Excalidraw 绘图和 Canvas 白板集中展示，按类型、文件夹或标签查找。常用素材可以收藏，也能批量打标签、移动或归档；查看图片和视频时，还能找到引用它们的笔记。
+Bring images, videos, PDFs, EPUB books, HTML pages, Excalidraw drawings, and Canvas boards together. Find them by type, folder, or tag; favorite frequently used items, or tag, move, and archive in batches. When viewing images and videos, you can also find the notes that reference them.
 
-![素材库：集中浏览书籍、图片与文档，按文件类型筛选](assets/material-library.png)
+![Material library: browse books, images, and documents, with file-type filters](../assets/material-library.png)
 
-**开始使用：** 在命令面板搜索 **Apex Dashboard: 打开素材库**，或点击 Obsidian 左侧功能区的素材库图标。进入后先在素材库设置中选择要展示的文件夹；从电脑拖入图片或视频即可入库。只想在工作台中展示图片或视频，可添加 **图片** 或 **视频** 分区。
+**Get started:** Search the command palette for **Apex Dashboard: Open material library**, or click the material library icon in Obsidian’s left ribbon. Choose the folders to display in the library settings. Drag images or videos from your computer to import them. To display them directly on the dashboard, add an **Images** or **Videos** section.
 
-**拖入即入库：** 从电脑拖入的素材存入设置中的导入文件夹；文件夹分组下直接存入该分组的文件夹，标签分组下自动打上该标签。
+**Drop in from your computer:** Dragged-in assets land in the import folder from settings; under folder grouping they go straight into that group’s folder, and under tag grouping the tag is applied automatically.
 
-**保存不同场景：** 选好展示和排除的文件夹后，点击工具栏的图钉 → **将当前设置保存为页面**，命名为“书架”“灵感库”等。以后点击已保存的页面，就能恢复这组文件夹设置，一键切换素材范围。
+**Save different collections:** Choose folders to include and exclude, then click the toolbar’s pin → **Save current settings as a page**. Name the page “Bookshelf” or “Inspiration,” for example. Select a saved page to restore its folder settings and switch collections in one click.
 
-**用素材开始创作：** 在素材库设置的 **发送给 agent 的按钮** 中添加按钮，选择电脑上使用的 AI 工具，填写技能名称或提示词。选中素材后点击对应按钮，素材的文件路径会随提示词一起带入，交给 AI 工具继续处理；使用前需安装相应工具，使用技能时还需先安装该技能。
+**Create with your materials:** In the library settings, add a button under **Send-to-agent buttons**, choose an AI tool on your computer, and enter a skill name or prompt. Select materials and click the button to pass their file paths along with the prompt to the AI tool. Install the tool first, and install the skill too if you use one.
 
-### 让常用操作只需点一下
+### Make everyday actions one click away
 
-把每天会打开的笔记、创建日记和常用命令做成按钮，减少重复查找。侧栏的最近文档也能帮你快速回到刚才的工作。
+Turn frequently opened notes, daily-note creation, and common commands into buttons. Recent documents in the sidebar also help you return to your last task.
 
-**设置快捷入口：** 在 **设置 → Apex Dashboard → 常规 → 常用操作** 中配置置顶笔记、快捷命令或按模板创建笔记的按钮。侧栏的快捷按钮也可以通过 **添加操作** 加入文件或命令。
+**Set up shortcuts:** Under **Settings → Apex Dashboard → General → Common Actions**, configure pinned notes, commands, or buttons that create notes from templates. In the sidebar’s quick buttons, use **+ Add action** to add a file or command.
 
-**调用 AI 技能：** 在常用操作的配置中选择 **添加技能按钮**，填写按钮名称、技能名称和使用的 AI 工具。点击按钮后，补充要求、预览内容，再发送。使用前需安装相应技能，并启用 Claudian、Copilot 等插件或安装对应桌面应用；选择 Codex Desktop 时，会打开预填内容的新对话，需在 Codex 中按 Enter 执行。
+**Run AI skills:** In Common Actions, choose **Add skill button** and enter the button name, skill name, and AI tool. Click the button, add instructions, preview the message, and send it. Install the skill and enable a plugin such as Claudian or Copilot, or install the relevant desktop app. With Codex Desktop, a new chat opens with the message filled in; press Enter in Codex to run it.
 
-### 按需开启日常小工具
+### Enable the everyday tools you need
 
-前往 **设置 → Apex Dashboard → 小组件**，开启需要的工具并配置内容。常用的放在一起，顺序可以拖动调整。
+Go to **Settings → Apex Dashboard → Widgets**, enable your tools, and configure them. Keep frequently used ones together and drag to reorder.
 
-| 想做什么 | 开启什么 | 怎么开始 |
+| What you want to do | Enable | How to start |
 | --- | --- | --- |
-| 专注一段时间 | 番茄钟 | 选择活动，开始计时，结束后查看专注记录 |
-| 记录阅读进度 | 阅读记录 | 搜索书名或手动添加书目，记录读到的页码 |
-| 坚持一个习惯 | 习惯打卡 | 添加习惯，每天勾选，查看连续天数 |
-| 随手记一笔收支 | 记账小组件 | 填写金额和类目，在账本中查看统计 |
-| 提醒自己重要日期 | 倒计时 | 添加目标日期和名称 |
-| 记住生日或纪念日 | 纪念日 | 添加日期，可选择公历或农历，并设置周年提醒 |
-| 查看天气 | 天气 | 搜索并选择城市，查看天气和预报 |
-| 查看农历和节假日 | 农历万年历 | 开启后查看当天农历与节假日 |
-| 看看今年过了多少 | 年度进度 | 开启后查看全年进度 |
-| 查看和安排待办 | 日历 | 点击日期查看或添加任务，切换月／周视图 |
-| 轮播喜欢的照片 | 相册 | 添加相册，选择图片文件夹和轮播间隔 |
-| 边工作边听音乐 | 音乐 | 在桌面端搜索歌曲或导入网易云歌单；登录在音乐设置中完成，播放范围取决于账号权限 |
-| 快速找到文件 | 文件搜索 | 输入关键词，从结果中打开仓库文件 |
-| 随手留下一句话 | 闪念搜集 | 输入内容后点击收集；保存位置沿用常用操作中的闪念配置 |
-| 一键调用 AI 技能 | 技能按钮小组件 | 打开配置，添加技能按钮并选择 AI 工具，点击后预览并发送 |
-| 打开文件或执行常用命令 | 快捷按钮 | 点击添加操作，选择文件或命令并命名 |
+| Focus for a while | Pomodoro timer | Choose an activity, start the timer, then review your focus history |
+| Track reading progress | Reading Tracker | Search for a book or add it manually, then record your page |
+| Build a habit | Habit Tracker | Add a habit, check in daily, and view your streak |
+| Record income and expenses | Expense Tracker | Enter an amount and category; view totals in the ledger |
+| Count down to a date | Countdown widget | Add a name and target date |
+| Remember birthdays and anniversaries | Anniversaries | Add a solar or Chinese lunar date and set an annual reminder |
+| Check the weather | Weather | Find your city to see current weather and forecasts |
+| Check lunar dates and holidays | Lunar Calendar | Enable it to see today’s lunar date and holidays |
+| See how far the year has progressed | Year Progress | Enable it to view annual progress |
+| View and plan tasks | Calendar | Click a date to view or add tasks; switch month/week views |
+| Rotate favorite photos | Photo Album | Add an album, choose an image folder and rotation interval |
+| Listen while you work | Music Player | On desktop, search songs or import a NetEase playlist; sign in through music settings, with playback subject to account permissions |
+| Find a file quickly | File Search | Enter keywords and open a vault file from the results |
+| Capture a quick thought | Quick Capture | Type and collect; the save location follows Common Actions’ capture settings |
+| Run an AI skill | Skill buttons widget | Configure skill buttons and an AI tool, then preview and send |
+| Open a file or run a command | Quick Buttons | Add an action, choose a file or command, and name it |
 
-### 把页面布置成自己顺手的样子
+### Arrange the page to suit you
 
-分区可以自由组合，卡片可以拖动排列，任务和笔记链接也能调整顺序。不常看的分区点击标题旁的折叠按钮即可收起。
+Combine sections freely, move cards around, and reorder tasks and note links. Collapse less-used sections with the button beside the title.
 
-**开始调整：** 拖动卡片标题栏换位置，双击分区标题改名；双击横幅修改引言和背景图片。配色可从下方介绍的主题中选择。
+**Start arranging:** Drag a card’s title bar to move it. Double-click a section title to rename it, or the banner to edit its quote and background. Choose colors from the themes below.
 
-**调整沉浸式布局：** 先点击 **编辑布局** 进入编辑状态，再自由拖动卡片、分区和小组件，拖动右下角调整大小；完成后点击 **锁定布局**。更换海报背景可使用外观定制按钮。
+**Adjust the immersive layout:** Select **Edit layout** first, then freely drag cards, sections, and widgets, or drag their bottom-right corners to resize them. Select **Lock layout** when finished. Use the appearance customization button to change the poster background.
 
-## 主题
+## Themes
 
-![主题预览](screenshot2.png)
-![主题预览](screenshot3.png)
+![Themes Preview](../screenshot2.png)
+![Themes Preview](../screenshot3.png)
 
-13 款精心设计的主题，各具风格：
+13 handcrafted themes, each with distinct visual identity:
 
-| 主题 | 风格 |
-|------|------|
-| **大地** | 托斯卡纳暖阳：32 秒慢速暖光漂移的羊皮纸底，陶土强调色配橄榄点缀 |
-| **北欧** | 极夜峡湾：霜青冰蓝的极光缓漂冷白底，冰川青强调色 |
-| **宝莉** | 小马宝莉风高饱和多彩：夜空底六色彩虹极光渐变，每个分区一匹小马的专属色 |
-| **花漾** | 玫瑰色柔光，透明分区无边框 |
-| **丁香** | 印象派庭院：28 秒慢速漂移的花境水彩底，半透明象牙卡片，藤紫强调色 |
-| **岛屿**（默认） | 动物森友会风格柔和色调，森林绿配海洋蓝 |
-| **苔原** | 冷灰底 + 牛油果绿极光，鼠尾草绿玻璃卡片 |
-| **抹茶** | 茶碗美学：26 秒缓漂的茶庭洗地，米色陶瓷卡片配深抹茶强调色与金茶点缀 |
-| **朱砂** | 墨韵极简：宣纸底与松烟墨的黑白搭配，40 秒墨晕缓漂，朱砂印章点睛 |
-| **霓虹** | 近黑底 + 霓虹品红高亮，亮暗模式一致 |
-| **伏特** | 近黑底 + 电光青高亮，亮暗模式一致 |
-| **岩浆** | 暖近黑底 + 岩浆橙高亮，亮暗模式一致 |
-| **曜黑** | 纯黑底配柠檬高亮，亮暗模式一致 |
+| Theme | Style |
+|-------|-------|
+| **Earth** | Tuscan sun: parchment with 32s drifting warm washes, terracotta accent and olive notes |
+| **Nordic** | Polar fjord: frost aurora washes over cool white, glacier-teal accent |
+| **Pony** | High-saturation MLP-inspired rainbow: six candy aurora bands over a night sky, one pony hue per section |
+| **Blossom** | Rose glass glow, transparent sections |
+| **Lilac** | Impressionist bed: slow 28s drifting washes behind translucent ivory cards, wisteria accent |
+| **Island** (default) | Animal Crossing pastels, forest green and ocean blue |
+| **Tundra** | Cold gray + avocado green aurora, sage glass cards |
+| **Matcha** | Tea-bowl aesthetic: 26s tea-garden washes, cream ceramic cards, deep matcha accent with gold notes |
+| **Vermilion** | Ink minimalism: rice-paper ground and sumi ink, 40s ink-wash drift, one cinnabar seal accent |
+| **Neon** | Near-black with neon magenta accent, identical in light & dark |
+| **Volt** | Near-black with electric cyan accent, identical in light & dark |
+| **Magma** | Warm near-black with lava orange accent, identical in light & dark |
+| **Onyx** | Pure black with lemon accent, identical in light & dark |
 
-所有主题均支持 Obsidian 亮色和暗色模式。
+All themes support both Obsidian light and dark modes.
 
-## 设置选项
+## Settings
 
-- **Dashboard 文件路径** — 自定义仪表盘数据文件的存放路径
-- **样式** — 从 13 款视觉主题中选择
-- **语言** — 支持简体中文、繁体中文、英语、日语、韩语、西班牙语、法语、德语、巴西葡萄牙语、俄语和泰语。新安装默认跟随 Obsidian 的界面语言，也可在插件设置中单独选择；命令面板中的语言命令会打开语言选择列表。界面译文随插件离线打包。
-- **最近文档数量** — 控制侧边栏显示的最近文件数量
-- **自定义技能文件夹** — 供技能选择器发现本机技能名，逗号分隔；留空即关闭，不会读取仓库以外的任何文件。仅桌面端
+- **Dashboard file** — customize the file path for your dashboard data
+- **Style** — choose from 13 visual themes
+- **Language** — English or Chinese interface
+- **Recent documents count** — control how many recent files appear
+- **Sidebar widgets** — Weather, Heatmap, Pomodoro, Reading, Countdown. Enable/disable and configure each widget independently
+- **Reading settings** — Toggle reading tracker, enable/disable session completion sound
+- **Custom skill folders** — local folders (comma-separated) where skill pickers discover skill names; empty disables it and nothing outside the vault is ever read. Desktop only
 
-## 安装
+## Installation
 
-### 从 Obsidian 社区插件市场安装
-1. 打开 设置 > 第三方插件
-2. 浏览并搜索 "Apex Dashboard"
-3. 点击安装，然后启用
+### From Obsidian Community Plugins
+1. Open Settings > Community Plugins
+2. Browse and search for "Apex Dashboard"
+3. Click Install, then Enable
 
-### 手动安装
-1. 从 [GitHub Releases](https://github.com/pandorareads/apex-dashboard/releases) 下载最新版本
-2. 解压到 Vault 的 `.obsidian/plugins/apex-dashboard/` 目录
-3. 打开 设置 > 第三方插件，启用 "Apex Dashboard"
+### Manual Installation
+1. Download the latest release from [GitHub Releases](https://github.com/pandorareads/apex-dashboard/releases)
+2. Extract into your vault's `.obsidian/plugins/apex-dashboard/` folder
+3. Open Settings > Community Plugins and enable "Apex Dashboard"
 
-## 使用方法
+## Usage
 
-1. 通过左侧功能区图标（主页图标）或命令面板打开：`Apex Dashboard: Open dashboard`
-2. 首次使用会在 Vault 根目录自动创建 `dashboard.md` 文件
-3. 所有更改直接保存到文件 — 纯文本格式，你的数据完全属于你
+1. Open the dashboard via the ribbon icon (home icon) or command palette: `Apex Dashboard: Open dashboard`
+2. A `dashboard.md` file is automatically created in your vault root
+3. All changes are saved directly to the file — it's your data, in plain text
 
-> **注意：** 删除、重命名或对分区进行排序，需要在 `dashboard.md` 笔记中进行操作。在笔记中的任何修改，会在工作台界面中直接生效。
+> **Note:** Deleting, renaming, or reordering sections must be done by editing the `dashboard.md` file directly. Any changes made to the note will take effect in the dashboard view immediately.
 
 ## ☕ Buy Me a Coffee
 
-如果 Apex Dashboard 让你的 Obsidian 日常更顺手，欢迎请我喝杯咖啡，支持项目持续更新。
+If Apex Dashboard makes your daily Obsidian workflow smoother, consider buying me a coffee to support continued development.
 
 <p align="center">
-  <img src="buy-me-a-coffee.png" alt="Buy Me a Coffee" width="640">
+  <img src="../buy-me-a-coffee.png" alt="Buy Me a Coffee" width="640">
 </p>
 
-## 更新日志
+## What's New
 
 ### 3.9.14
-- **修复新主题按钮配色遗漏** — 激活态切换按钮（项目卡片/甘特图）、筛选按钮/标签、费用统计 active 态此前仍是「强调底 + 强调字」看不清，统一改用按钮墨色标记
-- **微信读书书架微调** — 所有书籍下方都显示进度条与百分比（未开始 = 0%，已读完 = 100%）；搜索框去除输入框自带的灰色底
-- **官方插件评审 lint 项全部清理** — 多余类型断言、未使用的导入与变量、正则多余转义、硬编码 .obsidian 配置目录（改用 Vault#configDir）、悬空 Promise、弃用的 querySelectorAll、Electron require 类型安全、styles.css 一处多余括号
+- **New-theme button fix completed** — active toggle buttons (cards/gantt), filter buttons/tags and the expense stats actives still painted accent-on-accent; they now use the button-ink token
+- **WeRead shelf polish** — every book now shows a progress bar + percent under the cover (not started = 0%, finished = 100%); the search field sheds its native gray input background
+- **Obsidian review lint items all cleared** — unnecessary type assertions, unused imports/variables, needless regex escapes, the hardcoded .obsidian config dir (now Vault#configDir), floating promises, deprecated querySelectorAll, typed Electron require, and a stray brace in styles.css
 
-### 3.9.14
-- **修复 styles.css 括号错误** — 统计面板区域两处多余闭括号导致部分布局规则失效（工作台塌成单列的问题），已修复并全文件括号平衡校验
-- **主题更名** — 「新粗野」系列中文显示名简化为「樱桃 / 纸白 / 洋红 / 淡粉」，主题 id 与已保存的选择不受影响
+### 3.9.15
+- **styles.css brace error fixed** — two stray closing braces in the stats tile block invalidated the layout rules after them (the single-column workbench issue); fixed with a full-file brace-balance audit
+- **Theme rename** — the “Brutal” family’s Chinese display names simplified to 樱桃 / 纸白 / 洋红 / 淡粉; theme ids and saved selections are unaffected
 
 ### 3.9.13
-- **新增 5 个主题** — 设置 → 风格主题新增「冰岛」「樱桃」「纸白」「洋红」「淡粉」五套配色，均已按浅色/深色分别校准
-- **新主题按钮配色修复** — 修复 iceland / brutal 系列 5 个新主题下部分按钮「深底黑字」「黄底白字」看不清的问题：统一引入按钮墨色标记（--db-btn-ink），32 处按钮/标签/翻页器/徽章的文字色改为跟随主题反色，浅色深色均校准
-- **微信读书书架升级** — 封面明显加大（正在读 84×120、书架列 62×88），图书按分区宽度自动换行成多排书架（不再一条横向长条拖到底）
-- **微信读书统计美化** — 统计面板右侧数字改为一张张着色小卡（总时长 + 读过/读完/阅读/笔记各一卡，带主题色标记条），不再是一列裸数字
-- **项目管理看板分组操作** — 看板列头精简（移除统计行、进度条与「+」按钮，组名居左）；组名双击可直接重命名（自动改写组内所有卡片）；看板末尾新增「+ 新建分组」，空分组列可把卡片拖进去（拖入即写入卡片的 group 字段）；卡片在分组列之间拖动现在会真正改写所属分组
-- **项目卡片加宽** — 卡片视图最小宽度 240px → 320px，一张卡能舒展放下更多内容
-- **便利贴设置面板对齐** — 四个路径输入框统一宽度、标签右对齐，面板整齐不再参差
-- **分区搜索状态在重建后保留** — 数据库（library/folder）、图片/视频分区与素材库的搜索词、排序方式、分组与页码改为运行时记忆：在搜索结果里删除或重命名文件、分区自动重建后，搜索条件不再被清空回到全量列表（此前每次都要重新输入关键词），页码同步记忆并自动回钳到有效范围
-- **便利贴分区独立保存路径** — 备忘录保存文件夹 / 备忘录模板 / 待办归档目标 / 待办归档文件这 4 个原来只在插件设置里统一配置的路径，现在每个便利贴分区可各自设置（分区头部新增 ⚙ 齿轮）：保存备忘录与归档待办优先用分区自己的设置，留空跟随全局，都未设置时备忘录进仓库根目录、归档走默认文件或今天的日记
-- **微信读书数据准确性修复** — 书架接口本身不返回进度字段，此前除读完标记外一律显示「未读 0%」；现以账号级「读过/读完」名单为状态基准，只为在读的少数书籍调取精确进度，限流时不再丢失未处理书籍，最近阅读时间不再被书架的非阅读更新时间污染
-- **微信读书书架改版（书架样式）** — 按「正在阅读 → 尚未阅读 → 已读完」分成横向书架，在读书籍封面上的水位线即阅读进度；未读长尾收进一条可横滑的书架并带分类筛选；听书（最近收听）与书单各有独立泳道；账号累计与书架内两个口径分开标注
-- **项目卡片改版（全览卡）** — 完整卡片新增「里程碑 / 待办 / 相关文件」三个可折叠区块：待办可直接勾选与快速添加（写回卡片正文），相关文件按类型分组展示；原字段表格与金额条移入项目弹窗
-- **相关文件支持全部格式** — 修复 Word 等非 Markdown 文件无法关联的问题（此前被强加 .md 后缀而显示为 missing）；关联解析接受任意扩展名，文件夹扫描改用项目卡真实所在文件夹，docx/xlsx/pptx 等桌面端用系统默认应用打开，pdf/图片/音视频在 Obsidian 内打开
-- **看板列头升级** — 每个分组列头显示本组待办 / 已完成 / 文件数与完成度进度条，附「+」快速建卡；看板紧凑卡增加待办/里程碑/文件徽标行
-- **微信读书 Skill 1.0.6** — 官方随数据一同返回的升级提示不再阻断渲染（此前会直接报错重试），版本常量升至 1.0.6
+- **5 new themes** — Settings → Style theme adds “Iceland”, “Brutal”, “Brutal Paper”, “Brutal Paper · Magenta” and “Brutal Paper · Rose”, each calibrated separately for light and dark
+- **New-theme button contrast fixed** — fixes the unreadable buttons across the five new themes (iceland / brutal family): some buttons painted dark-on-dark or white-on-yellow. A single button-ink token (--db-btn-ink) now drives 32 buttons/chips/pagers/badges, and every theme pairs its solid surfaces with the proper inverse text in both light and dark
+- **WeRead shelf upgrade** — noticeably bigger covers (84×120 reading, 62×88 lane) and books now flow onto as many shelf rows as the section is wide instead of one endless horizontal strip
+- **WeRead stats polished** — the stats panel’s right side is now a stack of tinted tiles (total time + 读过/读完/阅读/笔记), each with a themed tick bar, replacing the bare number column
+- **PM kanban group management** — slimmer column heads (stats row, hairline and “+” removed; group name left-aligned); double-click a group name to rename it (rewrites every member card); a “+ New group” tile at the board end parks an empty column you can drag cards into; dragging a card between group columns now actually rewrites its group
+- **Wider project cards** — the card view’s minimum width grows 240px → 320px
+- **Sticky config dialog aligned** — the four path fields share one uniform width with right-aligned labels
+- **Search state survives section rebuilds** — the search query, sort, group and page of the database (library/folder), images/videos sections and the material view are now remembered at runtime: deleting or renaming a file from search results rebuilds the section without wiping the filter (previously the keyword had to be typed again), and the page is remembered with clamping back into range
+- **Per-sticky-section save paths** — the four path settings that previously lived only in plugin settings (memo save folder / memo template / task archive destination / task archive file) are now configurable per sticky section (new ⚙ gear in the section header): saving a memo or archiving tasks prefers the section’s own values, empty fields follow the plugin settings, and with nothing set anywhere memos land in the vault root and archives use the default file or today’s daily note
+- **WeRead reading states are accurate** — the shelf API carries no progress fields, so everything without a finished flag showed 未读 0%; states now derive from the account-level read/finished sets (/readdata/detail), precise progress is fetched only for the small reading subset, rate limiting no longer drops unprocessed books, and last-read time no longer absorbs the shelf’s non-reading updateTime
+- **WeRead shelf redesign (desk layout)** — lanes by state (reading → unread → finished) with the cover’s water level as the reading progress; the unread tail lives on one scrollable shelf with category filters; audiobooks (last listened) and booklists get their own lanes; account-lifetime and on-shelf counters are labelled apart
+- **Project cards redesign (overview card)** — the full card gains three collapsible sections (milestones / todos / related files): todos toggle and quick-add straight on the card (written back to the note body), files group by type; the old invoice grid and money strip moved into the board modal
+- **Related files accept every format** — fixes Word and other non-Markdown files failing to link (they were suffixed “.md” and rendered missing); link resolution accepts any extension, folder discovery uses the card’s real folder, docx/xlsx/pptx open via the OS default app on desktop while pdf/images/media open inside Obsidian
+- **Kanban column heads upgraded** — each group head shows the group’s open/done todos and file count with a completion hairline plus a “+” to create cards; compact kanban cards carry a todo/milestone/file badge row
+- **WeRead skill 1.0.6** — an upgrade notice arriving alongside valid data no longer aborts the render (it used to throw and retry), and the pinned skill version moves to 1.0.6
 
 ### 3.9.12
-- **音乐播放列表滚动与 VIP 一键清理** — 播放列表面板超过约 10 首后改为内部滚动浏览（此前超出部分被面板高度静默裁掉）；未登录 VIP 账号时底栏出现「清理 VIP 歌曲」按钮，一键移除当前播不了的歌并提示清理数量
-- **素材库排序记忆** — 排序方式、方向与分组模式按设备持久化，离开页面再回来不再被重置为默认
-- **工作流视图切换悬停显示** — 「看板｜列表｜卡片」切换组在普通工作台改为悬停分区标题时出现，与其他操作按钮一致（沉浸式与窄窗口下保持可见）
-- **项目管理字段自定义** — 分区配置新增「元数据字段」区：内置字段（当前阶段、客户、尾款等）可开关、改名，可添加自定义 frontmatter 键字段；隐藏字段不删笔记数据，卡片/看板/表单版式保持原样
-- **微信读书自愈升级** — 网关要求升级 skill 版本时自动采纳其声明的版本号并重试，不必等插件发版；顺带修复书架分页在容量变化后不回写的问题
+- **Music playlist scrolls + one-click VIP cleanup** — the playlist panel now scrolls past ~10 tracks (longer lists were silently clipped to the panel height); while signed out, a "Remove VIP-only" button in the footer strips every unplayable track in one click and reports the count
+- **Material library remembers sorting** — sort key, direction and group mode persist per device; reopening the view no longer resets them to defaults
+- **Workflow view toggle reveals on hover** — the board/list/cards toggle on the regular workbench now appears on section-header hover like its neighbor buttons (stays visible in immersive cards and narrow windows)
+- **Project-management field schema** — a new "Metadata fields" block in the section config: toggle built-ins (stage, client, final payment…), rename labels, add custom frontmatter-key fields; hidden fields never delete note data and every layout keeps its shape
+- **WeRead version self-heal** — when the gateway demands a newer skill version, the declared version is adopted automatically for the session and retried, no plugin release needed; the shelf pager also writes its clamped page back
 
 ### 3.9.11
-- **工作流卡片视图** — 分区头切换变为「看板｜列表｜卡片」三段：卡片复刻小红书图文笔记形态，封面按「封面属性→正文图片→占位图」链路渲染，标题取笔记属性，下方一行显示更新日期与阶段
-- **卡片操作按钮** — 操作按钮（含内置归档/删除）移到封面右下角竖排，纯图标无底色；底行整行留给技能按钮，数量再多也完整显示
+- **Workflow cards view** — The section header toggle is now three segments, "Board | List | Cards": cards replicate Xiaohongshu image-text notes — covers render through the chain "cover property → body image → placeholder", titles come from the note property, with one line of update date + stage below
+- **Card action buttons** — Action buttons (archive/delete built in) moved to a vertical icon-only stack on the cover's bottom-right corner with no background fill; the whole bottom row belongs to the skill buttons however many there are
 
 ### 3.9.10
-- **配套 Chrome 插件 Apex Clipper 上架** — Chrome 应用商店搜索「Apex Clipper」安装：一键转存网页文本、视频字幕、视频封面图、关键帧、截图等到本地仓库；截图自动存入指定文件夹并进素材库。首次使用需在插件面板设置仓库与图片存放路径，日常使用前在面板点击「授权仓库」
-- **工作流筛选条上移** — 平台/项目筛选从左侧栏移到分区顶部：阶段筛选居于最左并与平台/项目同时生效，右端内嵌标题搜索框
-- **工作流列表视图** — 分区头新增「看板｜列表」切换：一行一卡，标题右侧直排技能与操作两组按钮（含内置归档/删除）全部直接可点，50 行分页加载
-- **排序方向切换** — 排序菜单再次点击当前项即在正序/倒序间切换，分区头标签显示当前方向
+- **Apex Clipper companion Chrome extension is live** — Search "Apex Clipper" on the Chrome Web Store: clip web text, video subtitles, video covers, keyframes and screenshots into your local vault in one click; screenshots land in a chosen folder and flow into the material library. First run needs the vault + image folder set in the extension panel; Chrome rules require clicking "Authorize vault" before each session
+- **Workflow filter bar moved to the top** — The platform/project rail moved from the left edge to the section top: stage chips lead and narrow together with platform/project, and a title search box rides the bar's right end
+- **Workflow list view** — A board/list text toggle in the section header: one row per card with the skill and action button groups (archive/delete built in) sitting directly right of the title, all one-click; rows page at 50
+- **Sort direction toggle** — Clicking the active sort option flips asc/desc; the header label shows the current direction
 
 ### 3.9.9
-- **素材卡快捷操作** — 素材卡收藏心形左侧新增归档与删除按钮：静止时完全隐藏、不占标题空间，鼠标悬停卡片时滑出
-- **列表与表格删除按钮重排** — 文件夹/数据库分区的列表视图在标题与更新时间之间新增悬浮删除按钮（悬停显示、不占行内空间）；表格视图的删除按钮从表格最末列移到标题列尾部，不再长途跋涉
-- **素材库设置弹窗主题修复** — 从沉浸式工作台切到素材库后，设置弹窗不再被镜像成深色
-- **新增 agent：DeepSeek Harness、Kimi Code、Hermes** — 技能按钮可投递到 DeepSeek Harness（复制提示词并自动粘贴进输入框）、Kimi Code 与 Hermes（复制提示词并打开其终端客户端）；一律只投递不代发，发送始终由你按下
-- **多选素材发送修复** — 自定义模板只引用 {path} 时不再丢失其余选中素材：缺谁的路径，完整清单就追加在提示词末尾（预览弹窗可见）
+- **Material card quick actions** — Archive and delete buttons now ride the material card's favorite heart: fully hidden and taking no title space at rest, sliding open on hover
+- **List & table delete repositioned** — List views (folder/database sections) gain a floating delete between the truncated title and the date — hover-revealed, zero row space; the table's delete moves from the far-right column to the tail of the title column
+- **Material settings dialog theme fix** — Opening the material library settings after switching away from an immersive workspace no longer paints the dialog dark
+- **New agents: DeepSeek Harness, Kimi Code, Hermes** — Skill buttons can deliver to DeepSeek Harness (prompt copied and auto-pasted into its composer), Kimi Code and Hermes (prompt copied, their terminal client opens); delivery never auto-submits — you always press Send
+- **Multi-select dispatch fix** — A custom template that only references {path} no longer drops the rest of the selection: any missing path brings the full list along (visible in the preview dialog)
 
 ### 3.9.8
-- **待办截止与计划日** — 待办卡时间弹窗改为「时间选择 + 模式下拉」：选 📅 截止日或 ⏳ 计划日（Obsidian Tasks 通用的 emoji 标记，日历小组件原生识别落位）；选了时间即在当日附带 ⏰ 闹钟，到点弹窗提醒，「全天」只记日期不提醒；清除只清当前所选模式，另一模式的日期与闹钟不受影响
-- **甘特图阶段时间带** — 项目甘特航道显示阶段时间窗：优先取该阶段任务的实际日期范围，其次读笔记的阶段计划属性，缺省按项目周期加权推算（带「推算」标记）；项目行新增阶段进度轨；看板配置新增「五段法预设」一键填入 需求 / 方案 / 开发 / SIT / UAT
-- **数据视图查询补齐** — 新增 12 个查询函数（striptime、weekday、durationformat、datepath、localtime、truncate、ljust、rjust、substring、abs、regexreplace、econtains），dateformat 支持完整 luxon 日期 token；TASK 查询补全 scheduled/start/end/completion/status/line/path 字段；GROUP BY 的 rows 支持字段下钻与聚合（如 rows.file.link、sum(rows.rating)）；file.tags 自动包含父级标签，file.etags 保持精确
-- **小组件背景清除修复** — 清除快捷操作、习惯打卡、音乐小组件的背景图后，重启 Obsidian 不再自动恢复为默认背景
-
+- **Todo deadlines and planned days** — The todo card's time popup becomes a time picker plus a mode dropdown: pick a 📅 deadline day or a ⏳ planned day (the Obsidian Tasks emoji markers, natively picked up by the calendar widget); choosing a time adds the ⏰ alarm on the same day with an in-app notice when it fires, while "All day" records the date without an alarm; clearing removes only the selected mode — the other mode's date and alarm stay untouched
+- **Gantt stage time bands** — Project gantt lanes show a time window per stage: the stage's own task dates win, then the note's stage-plan property, otherwise a weighted split of the project cycle (tagged "estimated"); project rows gain a stage progress rail, and the board config adds a one-click five-stage preset (需求 / 方案 / 开发 / SIT / UAT)
+- **Dataview query parity batch** — Twelve new query functions (striptime, weekday, durationformat, datepath, localtime, truncate, ljust, rjust, substring, abs, regexreplace, econtains) and full luxon dateformat tokens; TASK queries expose scheduled/start/end/completion/status/line/path; GROUP BY rows support field access and aggregation (rows.file.link, sum(rows.rating)); file.tags carries parent tags while file.etags stays exact
+- **Widget background clear fix** — Clearing the quick actions, habit tracker or music widget's background image no longer reverts to the default background after restarting Obsidian
 ### 3.9.6
-- **新手引导教程** — 首次安装自动开启聚光灯式新手教程（仅桌面端）：分步高亮真实控件——打开工作台、切换页面、编辑海报、固定侧栏、添加分区，点击真实控件即进入下一步；命令面板「重新查看新手教程」可随时重看
-- **设置弹窗布局统一** — 全部分区设置弹窗的输入框统一为静默灰色细线、聚焦强调色细线；行内小标题不再换行；技能/按钮配置卡改为「图标 + 标签 + 删除」首行、后续行缩进对齐成列，图标选择、输入框与按钮同行排布不再折行；「直接发送」改为选择框在左、文字在右
-- **提示语精简** — 33 条设置弹窗提示语按「留空 = X」句式全量重写（11 种语言同步），删去界面自明的冗余说明；移出的高级行为规则（模板属性带入、拖入分组落点、技能文件夹隐私）补进 README 对应章节
-- **素材库手机端真瀑布流** — 手机和平板打开素材库即为双列错落卡片流：图片按真实宽高排布，仅探测当前可见页，不做全库后台解码
-- **音乐小组件修复** — 登录后换取播放地址时携带 PC 客户端标识，绕开对 Electron 返回 403 的 CDN 节点（此前约四分之三曲目静默失败）；歌单导入改用 v6 接口，超过 10 首的歌单不再被截断
-- **项目管理卡片金额条开关** — 分区设置新增「显示收入与合同尾款」，无收入类项目可隐藏卡片底部金额条
+- **Onboarding tour** — A spotlight walkthrough auto-starts on first install (desktop only): it highlights the real controls step by step — opening the workbench, switching pages, editing the banner, pinning the sidebar, adding sections — and advances as you click them; "Replay onboarding tour" in the command palette reopens it anytime
+- **Unified config dialogs** — Fields in every section config dialog now show a grey hairline at rest and an accent hairline on focus; inline labels never wrap; skill/button cards read as one aligned column (icon + label + delete on the first row, the rows below indented to match), and icon pickers, inputs and buttons share their row instead of stacking; the direct-send checkbox sits left of its label
+- **Leaner hint copy** — 33 config-dialog hints were rewritten in the "empty = X" pattern across all 11 languages, dropping explanations the interface already shows; the advanced rules that moved out (template property carry-over, drop-to-group behavior, skill-folder privacy) are now documented in the README feature sections
+- **True masonry on mobile** — Phones and tablets get the two-column staggered card flow: images lay out at their real aspect ratios, probing only the visible page instead of warming the whole vault in the background
+- **Music widget fixes** — Signed-in playback requests now carry the PC client cookies, sidestepping the CDN nodes that answered Electron with 403 (about three quarters of tracks used to fail silently); playlist imports moved to the v6 endpoint, so playlists beyond 10 tracks are no longer truncated
+- **PM card money toggle** — A new "Show income & final payment" setting hides the card's money strip for sections whose projects carry no money
 
 ### 3.9.5
-- **素材库文档类型** — 素材库新增 PDF、EPUB 电子书、网页（HTML）、Excalidraw 绘图与 Canvas 白板：EPUB 提取书封、PDF 渲染首页、网页生成首屏快照、绘图与白板自绘缩略图，无法生成封面的显示类型图标卡；类型筛选与类型分组同步扩展，点击文件按原生方式打开（HTML Reader、PDF 视图、白板等，无视图的扩展名走系统默认应用）
-- **图钉页面同名更新** — 排除文件夹配置好后用同名再存一次即刷新该页面，不再堆重复行；修复点击 HTML 等非笔记文件会打开空白文件的问题
+- **Material library doc kinds** — PDF, EPUB, saved HTML pages, Excalidraw drawings and Canvas boards now tile in the material library: EPUB covers are extracted from the book, PDFs render their first page, HTML pages get a first-screen snapshot, drawings and boards are sketched as thumbnails, and anything without a cover shows a type icon card; the type filter and type grouping grew accordingly, and a click opens each file natively (HTML Reader, the PDF view, boards — extensions without a view go to the system's default app)
+- **Pin pages re-save to update** — re-saving under an existing page name now refreshes that page with the current excluded folders instead of stacking a duplicate row; fixed clicking HTML and other non-note files opening a blank file
 
 ### 3.9.4
-- **素材库文件夹页面（图钉）** — 工具栏收藏按钮右侧新增图钉按钮：把当前扫描范围与排除文件夹保存为命名页面，点击已存页面一键切换文件夹设置，行内 × 即时删除；页面随 data.json 跨设备同步
+- **Material library folder pages (pin)** — a new pin button right of the favorites heart saves the current scan scope and excluded folders as a named page; click a saved page to swap the folder settings in one go, remove pages inline with ×, and the pages sync across devices via data.json
 
 ### 3.9.3
-- **素材库归档** — 右侧操作条新增归档按钮，一键把选中素材移入设置中配置的归档文件夹；未配置时会提示先设置
-- **灯箱引用笔记** — 图片/视频查看页底部新增「引用笔记」列表，列出所有链接或嵌入该素材的笔记，点击即跳转
-- **打标签更顺手** — 批量打标签弹窗可直接点选已有标签；筛选弹窗标签改为多列换行布局，长标签自动省略，清除按钮文案修正并随选中即时出现
-- **素材点击遵循工作台设置** — 素材库文本卡片点击按工作台「弹窗/标签页」设置打开，与卡片点击行为一致
-- **渲染稳定性改进** — 筛选、翻页时整页一次性呈现（比例预探测 + 图片元素复用），减少画面跳变
+- **Material library archive** — a new archive button on the right action rail moves the selection into the archive folder configured in settings, with a notice prompting the setup when unset
+- **Lightbox backlinks** — the image/video viewer lists every note that links or embeds the asset at the bottom; click to jump
+- **Smarter tagging** — the batch-tag popup offers existing tags as one-click chips; the filter popup wraps tags into rows with ellipsis for long names, and the clear button's wording is fixed and it appears the moment a filter is picked
+- **Clicks follow the workspace setting** — text tiles in the material library open through the same popover-or-tab setting as dashboard card clicks
+- **Rendering stability** — filter and page changes paint in one pass (aspect pre-probing + image element reuse), reducing on-screen reshuffling
 
 ### 3.9.2
-- **素材库即时换肤** — 切换插件主题时，素材库页面与工作台同步即时变色，无需关闭重开；自定义颜色、背景图与外观设置也从此作用于素材库页面
-- **类型筛选收进单个下拉** — 图片/视频/文本筛选合并为一个下拉按钮，工具栏更清爽；分页改为扁平直列，全部素材直达
-- **卡片底部色带新配色** — 拍立得卡片底部元信息色带换用手工调色的一组颜色，深浅模式统一
+- **Instant theme switching in the material library** — the material page now re-themes in place the moment you switch the plugin theme, exactly like the dashboard board, no close-and-reopen needed; custom colors, background image and appearance settings now apply to the material page too
+- **Type filter collapsed into one dropdown** — the image/video/text filter became a single dropdown button for a calmer toolbar, and pagination went flat so every material stays directly reachable
+- **New card base-strip palette** — the polaroid card's bottom meta strip now uses a hand-picked color set, shared by light and dark modes
 
 ### 3.9.1
-- **素材库 500 上限移除** — 此前单次渲染硬性截断 500 条，超出的素材既翻不到，分组视图还会整组丢文件夹；现改为：平铺视图分页直达全部素材，分组视图每组渐进渲染（首批 50 张 + 「显示更多」），折叠的分组完全不构建内容——超大仓库不再丢素材，也不会一次挂载上万节点
-- **文件夹分组拖拽移动** — 文件夹分组视图里，把素材卡拖到另一个分组即移动文件：选中多张一起拖即批量移动，同名冲突自动跳过并提示，悬停目标组时显示「松手移动到 ××」
-- **分组列布局修正** — 图片宽高比探测完成后，各分组现在都会重新排布瀑布流列（此前只有第一个分组会重排）
+- **500-item render cap removed** — the old hard ceiling hid every material past item 500 and dropped whole folders in grouped views; now the flat view paginates through everything, grouped views render each group progressively (first 50 + "Show more"), and collapsed groups build no content at all — big vaults lose no material and never mount tens of thousands of nodes at once
+- **Drag to move in folder grouping** — drag a material card onto another folder group to move the file: a multi-selection drags together as a batch move, name conflicts are skipped with a notice, and hovering a target group shows where it will land
+- **Grouped column re-flow fixed** — after image aspect ratios settle, every group now re-lays out its waterfall columns (previously only the first group did)
 
 ### 3.9.0
-- **全新素材库** — 左侧功能区新增 square-sparkles 图标，打开整页素材库：仓库里的图片、视频、带封面笔记全部汇成瀑布流
-- **双卡片风格** — 原始封面卡 / Pin 拍立得卡一键切换，三档密度，按文件夹、标签、类型分组浏览；分组视图有左侧导航轨与一键折叠
-- **收藏** — 点卡片上的心收藏素材，工具栏心形按钮一键只看收藏
-- **批量整理** — 拖框多选，右侧图标功能轨批量打标签、移动、复制路径、删除
-- **Agent 联动** — 选中素材一键派发给 Agent 技能，路径自动带入提示词模板
-- **拖入即存** — 从电脑任意位置拖入图片/视频，自动复制进仓库、按分组落位并打标签；默认存放位置可在设置中配置
+- **All-new material library** — a new square-sparkles icon on the left ribbon opens a full-page material library: every image, video and covered note in the vault flows into one masonry waterfall
+- **Two card styles** — classic cover card or Pin-style polaroid card, three density steps, grouped browsing by folder, tag or type; grouped views get a left navigation rail and one-click collapse
+- **Favorites** — tap the heart on a card to collect it; the toolbar heart button scopes the view to your collection
+- **Batch organize** — marquee-select tiles, then tag, move, copy paths or delete in bulk from the icon rail on the right
+- **Agent integration** — send selected materials to an agent skill in one tap; paths flow into the prompt template
+- **Drop to import** — drag images/videos in from anywhere on your computer: copied into the vault, filed by group and auto-tagged; the default destination is configurable in settings
 
 ### 3.8.11
-- **多语言界面扩展** — 新增日语、韩语、西班牙语、法语、德语、巴西葡萄牙语、俄语和泰语，连同简体中文、繁体中文和英语共支持 11 种界面语言；新安装可跟随 Obsidian 语言，也可通过设置或语言选择列表切换，译文离线打包
-- **沉浸式工作台外观** — 背景图可独立于普通工作台设置，并可自定义顶部时钟的字体和颜色；编辑入口收纳在布局编辑按钮下方
-- **习惯计数模式** — 习惯可切换为重复点击累计次数；小组件显示当日计数，统计面板支持查看累计数据并切换模式
-- **属性分组链接跳转** — 文件夹或数据库分区按双向链接属性分组时，点击分组名称即可打开目标笔记
-- **倒计时与网页修复** — 修复倒计时目标时间选择交互；Google OAuth 登录跳转到外部浏览器继续授权
-- **多语言显示完善** — 日历、天气、农历和年度进度等界面内容随当前语言显示
+- **Interface languages expanded** — Japanese, Korean, Spanish, French, German, Brazilian Portuguese, Russian and Thai join Simplified Chinese, Traditional Chinese and English for 11 interface languages in total; fresh installs can follow Obsidian's language, and everything can be switched from settings or the language list, with translations bundled offline
+- **Immersive workspace appearance** — the background image can now be set independently of the regular workspace, and the top clock's font and color are customizable; the edit entry tucks in under the layout-edit button
+- **Habit count mode** — habits can switch to repeated-tap counting: the widget shows today's count and the stats panel supports viewing cumulative data and switching modes
+- **Property-group link jump** — when a folder or database section groups by a bidirectional link property, clicking the group name opens the target note
+- **Countdown and web fixes** — fixed the countdown target-time selection interaction; Google OAuth sign-in now hands off to the external browser to finish authorization
+- **Multilingual display polish** — calendar, weather, lunar date and yearly progress content now follow the current language
 
 ### 3.8.8
-- **工作流归档根治** — 归档改为「先移动、后写状态」，并对移动结果做验证与一次自动重试：iCloud 仓库上偶发的静默移动失败，不再产生「状态已写 archived、笔记却滞留原文件夹」的半归档（此前已连续发生四次，卡片消失、文件不见归档）；移动未落地时明确提示，卡片留在板上重点一次即恢复。拖拽换阶段同样纳入保护
-- **卡片技能按钮拖拽排序修复** — 找到真正的根因：即使拦截了卡片的原生拖拽，Chromium 仍会顺带释放按钮的指针捕获，按钮自带的移动/抬起监听在指针离开按钮的一瞬全部失联，跨按钮的排序手势当场中断（迷你测试桩复现不了，需真实浏览器）。手势监听已迁移到文档捕获层，拖动实时换位、松手写入配置全链路可用；松手落点压在其它技能按钮上也不会误开弹窗
-- **技能库卡片自定义调用按钮** — 技能卡菜单新增「配置调用按钮…」：任选目标 agent、标签、图标、提示词模板与直发开关，自定义按钮与来源自动按钮并列渲染——自定义技能目录（如 vault 内目录）的技能从此也有发送入口，配置随分区保存
-- **工作流设置弹窗布局** — Agent 选择器收窄为固定窄槽并挪到技能名输入框旁，不再被长选项（「即将上线」条目）撑爆换行；提示词模板新增「查看完整提示词」浮窗，整段内容一屏即看即改、实时回写行内状态（技能卡按钮编辑器同款）
-- **工作台底部留白** — 桌面端滚到底时，最后一个分区与「添加分区」按钮抬升到底部停靠的 AI 对话框（如 Claudian）上方（60 → 200px），不再被视觉遮挡；手机端与沉浸式布局不受影响
+- **Pipeline archive hardened** — Archiving now moves the file first, verifies the rename actually landed (with one automatic retry), and only then stamps the status: silent move failures on iCloud-synced vaults no longer strand a half-archived note in its stage folder (four occurrences diagnosed). A failed move speaks up and leaves the card on the board, so one more click simply retries. Stage-drag moves get the same guard
+- **Card skill-button drag reorder fixed** — Root cause found: even with the card's native drag canceled, Chromium still releases the button's pointer capture, killing the button-local move/up listeners the instant the pointer leaves the 22px button — exactly what a cross-button reorder needs. The gesture now rides document-level capture listeners: live swapping while dragging, order persisted on release, and a drop landing on another skill button can no longer open its modal by accident
+- **Custom launch buttons on skill-library cards** — The card menu gains "Configure launch buttons…": pick any agent, label, icon, prompt template and direct-send toggle per skill. Custom buttons render beside the automatic source buttons — skills from custom folders (which bind no agent) finally get a send entry point, persisted with the section
+- **Pipeline config modal layout** — The agent select is a fixed narrow slot beside the skill-name input (long "coming soon" option text no longer blows up the row), and prompt templates gain a full-text popup — read and edit the whole thing in one tall window with edits streaming back live
+- **Dashboard bottom clearance** — Scrolled to the end, the last section and the add-section button now lift clear of a bottom-docked AI chat window (60 → 200px on desktop); phones and the immersive layout keep their own values
 
 ### 3.8.7
-- 新增繁体中文界面（语言循环：English → 简体中文 → 繁體中文）；主题「花漾」焕新为「芭比」（不透明冰淇淋质感）；沉浸式卡片拖放后重叠修复、工作流/项目管理渐进渲染、手机端移除分区导航轨等——详见 3.8.7 发布说明
-
-### 3.8.6
-- **技能库自定义文件夹** — 修复符号链接技能目录被整批跳过的问题（软链技能现在能正确扫描），并新增「浏览」按钮用系统文件夹选择器直接选目录；保存文件夹后立即重新扫描，无需手动刷新
-- **技能来源勾选可保存** — 取消勾选预置的三个技能来源（Claude / Codex / WorkBuddy）现在能正确保存，全部取消也生效；勾选状态同时真正决定哪些来源的技能显示在分区里
-- **搜索状态保持** — 技能库搜索后移动技能到别的分组，搜索结果不再被清空，可在结果里连续操作
-- **新分组立即可见** — 新建的空分组（还没分配技能）现在会显示在分组/看板视图里，不会被当成「没保存」
-- **待办多行文本** — 待办卡片任务输入换行后，换行之后的内容不再丢失，保存与显示都正确
-- **项目管理分区可折叠** — 修复项目卡片分区折叠失效的问题（CSS 优先级冲突）
-- **项目文件取消链接** — 看板里存在多个文件链接时，取消一个不再误删其它链接
-- **RSS 阅读弹窗关闭按钮** — 「保存到仓库」右侧新增带文字的「关闭」按钮，退出更醒目
-
-### 3.8.5
-- **分区导航轨** — 普通工作台右缘新增极简导航：每条淡灰短横线代表一个分区，点击平滑定位；当前所在分区的横线保持点亮，悬停滑出分区名；鼠标离开右缘时整列自动隐形，不占视觉（触屏设备保持常显）
-- **项目板清单编辑** — 项目管理看板里的里程碑与待办支持双击就地重命名（勾选状态与 `[due::]` 时间标记原样保留），拖拽把手即可调整顺序（触屏同样可用）
-- **项目管理分区登陆手机端** — 分区不再在移动端隐藏：60vh 工作台高度、归档/删除按钮触屏常显，看板弹窗自动切换单列布局；浏览、勾选、编辑、建工作笔记、置顶排序全部可用
-- **技能来源文件夹入口** — 技能库分区设置弹窗可直接添加自定义技能目录（逗号分隔、支持 `~`），与预置三源并列扫描聚合，不必再绕道闪念设置
-- **界面微调** — 移除备忘录卡片的颜色按钮（已设颜色仍生效）；首次安装默认固定小组件侧栏（曾显式取消固定的不受影响）；技能库设置里与工具栏重复的「默认排序」删除
-- **修复** — 发送对话到 Claudian 后不再弹出「桥接未确认」误报提示（Claudian 的发送要等整个回复结束才确认，此前每次成功发送都会误报；真实失败仍会提示）
-
-### 3.8.1
-- **官方审核合规** — 清理插件市场审核提出的全部告警：弹窗内显示/隐藏改用 CSS 类而非内联样式、定时器统一 `window.setTimeout`、`globalThis` 换 `window`（弹窗窗口兼容）、移除约 70 处多余类型断言并收敛 `any` 访问；无功能变化，通知弹窗保持不变
-
-### 3.8.0
-- **新分区：项目管理** — 一项目一笔记的轻量 PM 看板：项目 = 分区根目录下带 `type: project` 的笔记，「里程碑 / 待办」两段正文直接构成卡片进度；看板弹窗即改即存（改状态、编辑里程碑与待办、归档全部直写笔记），字段支持中文别名，卡片技能按钮可与工作流共用同一套 AI 调度
-- **新分区：技能库** — 把机器上的 AI 技能收进一个分区：自动扫描本地 / WorkBuddy / GitHub 技能目录，同名技能聚合为一张卡（来源徽章 + 各自的 agent 启动钮）；支持预设与自定义分组（关键词自动归类 + 拖拽调整）、分组 / 看板双视图、置顶、排序与搜索，可从本地文件夹或 GitHub 一键导入新技能
-- **工作流增强** — 待办行内时间标记扩展为 `[due::]` / `[scheduled::]` / `[start::]` 三种（均上日历）；卡片技能按钮的调度机制抽为共享模块，项目管理分区复用
-- **新建分区统一走类型选择** — 快捷命令「添加新分区」不再只建笔记分区：与「+ 添加分区」按钮一致，先选 15 种分区类型再命名；类型选择网格重排为三行五列（便利贴 / 文件夹 / 数据库 / 笔记 / 数据视图 ‖ 项目管理 / 工作流 / 技能库 / 日历 / RSS ‖ 图片 / 视频 / 网页 / 微信读书 / 滴答清单）
-- **记账小组件** — 英文界面下标题栏只显示钱包图标（其他语言保留图标 + 文字）
-
-### 3.7.6
-- **番茄钟正计时** — 计时模式在番茄钟卡片齿轮的设置弹窗里一键切换：正计时从 0 往上累计，可设「每 N 分钟提醒」（0 = 不提醒一直计）；到点响铃并弹窗二选一「继续计时 / 结束并记录」，Esc、点空白等任何被动关闭都视为继续；结束时按实际专注分钟（暂停不计入）记为一个番茄并计入今日数量，不足一分钟视为误触不记录；迷你悬浮计时条同步支持
-- **番茄钟设置收口** — 卡片齿轮统一打开设置弹窗：计时模式、正计时提醒、活动标签管理、卡片背景一站式调整，全部即时生效无需保存按钮
-- **常用操作条输入框二选一** — 操作条设置里新增「输入框用途」：搜集闪念或文件搜索；选文件搜索后输入即出下拉结果（方向键选择、回车打开、Esc 收起），沉浸工作台同样生效；手机端跟随同一设置。全新安装默认开启操作条与搜集闪念
-- **闪念搜集 / 文件搜索小组件** — 两个新的侧栏小组件（设置 → 小组件开启，侧栏/堆叠/沉浸均可摆放）：一条圆角亮面输入条——前导图标 + 无边框输入框 + 圆形确认键，卡片不再套第二层框；文件搜索的 ➕ 打开最近浏览的文件（带相对时间），搜索结果以不透明浮窗出现在输入条下方，点选即开
-- **技能按钮自动分行** — 键位超过一排自动换行，每行最多 5 颗（含齿轮键）；多行时条体自动换用卡片级圆角，单排保持胶囊造型
-- **WorkBuddy 桌面端接入** — 技能按钮第五个目标：通过官方 deep link 把技能提示词直接送进 WorkBuddy 新任务（自动带上仓库路径）；技能名下拉自动发现 `~/.workbuddy/skills` 里的已装技能
-- **ZCode 文案修正** — 技能确认弹窗对 ZCode 不再错显示「Codex」：直发 / 预填 / 剪贴板三类目标的说明、按钮与结果提示各自正确
-- **三主题看板滚动回归修复** — 苔原 / 花开 / 抹茶主题下右侧看板无法上下滚动（3.7.3 引入）：共享样式块在删除丁香主题时选择器并组，看板被误改为不滚动；已恢复，三主题的透明分区样式与紧凑列距一并还原
-- **沉浸式文字可读性** — 沉浸板打开的弹窗与浮层中，输入框、占位符与设置行文字恒为浅色（跟随镜像的主题变量，亮色板不受影响），不再黑字压深底；两个输入小组件在沉浸式下剥除磁贴的白色直角外框，输入条自身即边框
-- **RSS 阅读器关闭按钮** — 文章阅读弹窗右上角「保存到仓库」旁新增关闭键
-
-### 3.7.5
-- **图标选择器扩至全量** — 从 Obsidian 内置图标字典提取全部 1876 个 Lucide 图标：精选常用图标仍置顶，其余输入名字即模糊搜索，任何按钮换图标都能找到；附提取脚本，升级 Obsidian 后可重新生成清单
-- **工作流直发改为每技能开关** — 「免预览直接发送」不再是分区级一刀切：每个技能按钮独立勾选；旧的分区级开关自动迁移为各技能的勾选状态
-- **工作流卡片手势重做** — 单击卡片标题打开文章、双击就地重命名，点卡片空白处不再误触弹出（悬停提示同步更新）
-- **技能弹窗即点即关** — 点击发送的瞬间弹窗立即关闭，不再等待 agent 桥接（桥接慢时不再僵在屏幕上），结果照常走通知反馈
-- **输入框白底根治** — 浅色 Obsidian 外观（Minimal 等）下，输入框一打字就翻白底的根因（Obsidian 核心表单规则劫持背景色）已在根源修复：看板与弹窗内所有输入框恒为主题玻璃底色
-- **沉浸式滚动条全隐藏** — 沉浸式工作台滚动时完全看不到滚动条，海报页面不再被滚动条色差干扰
-- **沉浸式新增小组件无死角** — 相册/倒计时/纪念日还没有配置实例时，添加列表显示「新建…」条目，点击直接在板上创建第一个实例并自动落卡，无需绕道设置页
-- **RSS 筛选列表带数量** — 全部/未读/分组/频道每个筛选项都显示对应条数，一眼看清每个桶的存量
-
-### 3.7.4
-- **桌面端 agent 接入完成** — 技能按钮与快念技能现在可以派活给四个目标：Claudian（应用内对话）、Copilot（Agent Chat 会话）、Codex Desktop（deep-link 打开预填新会话，自动带上仓库路径）、ZCode（无 CLI 的诚实桥接：prompt 复制到剪贴板并唤起 ZCode.app，粘贴即新任务）
-- **技能 token 按目标归一** — 模板里写 `$name` 或 `/name` 都行，发送时自动规整成该 agent 的原生语法（Claudian/Codex/ZCode 用 `$`，Copilot 用 `/`）
-- **技能名注册表覆盖新目标** — ZCode 复用 `.claude/skills` / `.codex/skills` 库内目录自动发现，Codex 有自己的 `.codex/skills`
-
-### 3.7.3
-- **全新工作流分区** — 内容创作搬上看板：选题→草稿→待审核→待发布→待复盘逐列推进，拖拽即写状态并归档；卡片上直接调度 AI agent 执行技能（支持 Claudian，Copilot 适配层已接入）；设截止时间与提醒闹钟、勾选待办清单（带时间的待办自动上日历）；左侧平台/项目筛选栏支持自定义维度与多值拆分，修改/创建时间与平台排序，列宽可拖拽；四套看板皮肤（适配主题/马卡龙/牛油果/玫瑰粉）随心换
-- **全新胶囊主题** — 以圆键质感为基点的拟物设计：凸起的键帽卡片坐在内凹的分区托盘里，凹凸光影承担层级；马卡龙粉彩只染按键与徽章，底面保持安静的奶白/深蓝灰
-- **技能按钮小组件** — 独立的侧栏触感键条：每个技能一枚圆形实体键（马卡龙粉彩+按压行程），齿轮键配置，空态即配置入口；支持直接发送（跳过确认弹窗）；技能名注册表自动记住用过的技能名（含桌面端 `~/.claude/skills` 发现）；快念操作条也支持技能按钮与直接发送
-- **通知弹窗防护** — 技能发送后弹窗一律关闭（10s 桥接超时兜底，不再僵死需要手动叉掉）；agent 桥接挂起时给出明确提示
+- Traditional Chinese locale; the Blossom theme rebuilt as Barbie; immersive tile-overlap fix, progressive rendering for pipeline/PM sections, and the mobile section rail removal — see the 3.8.7 release notes
 
 ### 3.7.1
-- **全新 RSS 订阅分区** — 订阅任意 RSS 2.0 / Atom 源，多源文章按时间倒序混排成信息流：未读圆点与未读筛选、按分组或按订阅源筛选（分组列表可管理、可从订阅行直接新建）、分页浏览（10/20/50/100 条/页可设）；点击文章在主题化阅读弹窗中看全文——纯摘要源自动抓取原文网页并提取正文，失败自动降级为摘要+浏览器打开；每条文章一键下载为仓库笔记（属性镜像「01 收集」模板、自动进 PARA 分流管线），已保存条目点击即跳转笔记；支持 OPML 一键导入（分类自动成组、按 URL 去重）与导出；feed 本地缓存 30 分钟（失败源 5 分钟快重试、4 路并发礼貌拉取），失败的源在配置弹窗里逐个标明原因；已读标记保留天数可在设置中调整（30/90/180/365/永久）
-- **沉浸式布局可读性修复** — 浅色 Obsidian 下沉浸板的输入框文字不可见（Obsidian 输入规则压过插件样式）、看板视图列标题白底看不清（沉浸式变量遗漏 --db-bg）：均已在根源修复；分区/弹窗内小图标按钮不再被 Obsidian 原生按钮样式改写或压扁
-- **记账预置分类可删可改** — 预置分类与自定义分类完全同权：删除、排序、分组映射一致；删除后历史记录仍正常显示，删掉的名称可重新添加；每方向至少保留一个分类
-- **沉浸式右键菜单精简** — 移除效果不佳的「整理布局」项，仅保留「移除卡片」
+- **All-new RSS section** — Subscribe to any RSS 2.0 / Atom feed and every source flows together in one reverse-chronological stream: unread dots and an unread filter, buckets by group or by feed (managed group list, creatable right from a feed row), and pagination with a configurable page size (10/20/50/100). Click an article to read it in a themed reader modal — summary-only feeds get their full page fetched and main-content-extracted automatically, degrading to the summary plus an open-in-browser button. Every article saves into the vault as a note in one click (frontmatter mirrors the 「01 收集」 inbox template, feeding the PARA pipeline), and saved entries jump straight to their note. OPML import (categories become groups, URL-deduped) and export included. Feeds cache locally for 30 minutes (failed sources retry in 5, four-wide polite concurrency), and failing feeds are named per-row with their reason in the config modal. Read-marker retention is a setting (30/90/180/365 days or forever)
+- **Immersive-layout readability fixes** — input text invisible in light Obsidian sessions (Obsidian's input rules outranked the plugin's) and kanban column titles washed out white (a missing --db-bg in the immersive variable block) both fixed at the root; small icon buttons in sections and modals no longer get repainted or squashed by Obsidian's native button chrome
+- **Expense preset categories are editable** — presets now behave exactly like custom ones: delete, reorder and group mapping for all; history keeps displaying under removed labels and freed names can be re-added; each direction keeps at least one category
+- **Immersive right-click menu trimmed** — the underperforming "tidy layout" entry is gone; "remove card" remains
 
 ### 3.7.0
-- **全新沉浸式工作台布局** — 每个工作台可切换为沉浸式：海报铺满全页，时钟与输入框居中，小组件、备忘录、待办全部化作可自由拖拽的玻璃卡片——边缘拉伸调整大小、智能吸附对齐；在工作台切换器的 + 按钮里即可新建
+- **All-new immersive workspace layout** — every workspace can switch to an immersive mode: a full-bleed poster backdrop with a clock and centered capture bar, and every widget, memo, and todo as a freely movable glass card — resize from the edges, align with smart snapping. Create one from the + button on the workspace switcher
 
 ### 3.6.6
-- **外观工作室保存主题** — 自定义外观可保存为主题、一键切换，并新增快捷命令入口
-- **输入框防劫持护盾** — 抵御第三方片段对仪表盘输入框的全局样式劫持
-- **音乐静默跳过修复** — 网易云偶发播放失败不再静默连跳，按场景提示后处理
-- **渲染上限放宽** — 分组渐进渲染总量上限提至 500，超大分区更完整地展示
+- **Appearance Studio saved themes** — custom looks save as themes with one-click switching, plus a quick-command entry
+- **Input hijack shields** — third-party snippets can no longer hijack the dashboard's input fields with global styles
+- **Music silent-skip fix** — occasional NetEase playback failures no longer skip silently; they notify per cause first
+- **Render ceiling raised** — progressive group rendering now caps at 500 items, so very large sections show more of themselves
 
 ### 3.6.5
-- **卡片直接删除** — 数据库/文件夹分区的网格、画廊与看板卡片悬停即现删除按钮，右上角一键删除（手机端常显），不用再进菜单找入口
-- **分区模板一键新建笔记** — 配置弹窗的「新笔记模板」升级为多选：可添加多个模板，工具栏「＋」按需选用，新笔记自动套用模板并预填分区筛选条件；旧的单模板设置自动迁移
-- **表格视图列显隐与排序** — 表格视图工具栏新增眼形按钮：勾选隐藏任意属性字段、拖拽调整列序，各分区独立记忆；旧版列配置自动迁移
-- **大库分组渲染保护** — 分组与看板视图改为渐进渲染：每组/每列先渲染 50 条，底部「显示更多」按需展开；结果超 2000 条时截断并提示用筛选收窄——几千文件的分区不再拖垮工作台
-- **纪念日支持农历** — 纪念日可选农历日期（存储恒为阳历、无损往返），提醒按农历周年映射
-- **封面/横幅焦点调整** — 项目卡封面与横幅背景支持拖拽选择焦点位置，多图轮播各自记忆焦点
-- **日历待办时间与落点增强** — 待办支持开始/截止/计划三组日期字段并可带时刻跨天（`[start::]`/`[due::]`/`[scheduled::]`）；「待办落点」新增「每条一篇笔记」模式（按日期+标题自动创建/追加）
-- **无封面分区并入笔记分区** — 「无封面笔记」类型并入「笔记」类型，设置弹窗新增「显示封面」开关，旧配置自动迁移
-- **文件夹分区属性筛选** — 文件夹分区支持与数据库分区同款的属性筛选条件编辑器（equals/contains/notEquals）
+- **Delete cards in place** — Grid, gallery and kanban cards in database/folder sections show a corner trash button on hover (always visible on mobile) — no more menu digging
+- **New note from multiple templates** — The "new note template" setting now takes multiple templates; pick one per click on the toolbar "+", and the note comes pre-filled with the section's filters. Single-template settings migrate automatically
+- **Table view column control** — A toolbar eye button lists every property field: hide what you don't need and drag to reorder, remembered per section; legacy column settings migrate automatically
+- **Big-vault render protection** — Grouped and kanban views render progressively (50 per group/column with a show-more pill) and cap at 2000 items with a notice — sections with thousands of files no longer freeze the dashboard
+- **Lunar anniversaries** — Anniversary dates can be lunar (stored as solar dates losslessly); reminders map to lunar anniversaries
+- **Cover & banner focal points** — Project covers and banner backgrounds let you drag-pick the focal position, remembered per rotating image
+- **Calendar task times & destinations** — Tasks support start/due/scheduled date fields with optional times across days (`[start::]`/`[due::]`/`[scheduled::]`); a "one note per task" destination mode creates/appends a dated note automatically
+- **No-cover sections merged into Notes** — The "no-cover notes" type merges into "Notes" with a "show covers" toggle per section; old configs migrate automatically
+- **Property filters for folder sections** — Folder sections gain the same property-filter editor as database sections (equals/contains/notEquals)
 
 ### 3.6.3
-- **数据库/文件夹分区四视图分组** — 网格、画廊、列表、表格视图的工具栏新增「分组」按钮：可选择不分组、按文件夹（扫描目录下的一级文件夹）或按任意 frontmatter 属性分组；分组维度保存在看板文件中，各分区独立记忆；看板视图沿用配置弹窗里原有的分组设置
-- **分组一键展开/折叠** — 开启分组后，数据库/文件夹分区工具栏新增展开/折叠按钮：一键收起或展开全部分组，按钮图标与提示随当前状态切换
-- **小组件区域宽高可拖拽** — 左右布局下侧栏右缘新增拖拽条，可在 180–420px 间调整宽度并自动记忆；上下布局下小组件条支持拖拽调整高度（240–560px）；习惯与阅读小组件高度档位（全高 / 三分之二 / 二分之一 / 三分之一）可在设置中自选
-- **音乐小组件播放修复** — 网易云偶发的 -110 版权校验闪断改为间隔重试后再判定，会员曲目不再被误跳；确认无法播放时弹出提示点名歌曲与原因（会员、购曲或地区版权受限）后跳下一首，不再静默连跳
-- **待办一键归档可选当天日记** — 设置新增「归档位置」：除写入指定文件外，可选择写入当天日记（当天无日记时自动按核心「日记」插件的模板创建）；无法定位日记时中止并提示，不会误归档
-- **备忘卡保存支持自定义模板** — 备忘/便利贴卡片的「保存为笔记」支持自定义模板
-- **刷新性能修复** — 仓库文件变动现在只重建扫描范围覆盖该路径的分区：在别处编辑笔记、RSS 投递落盘、图片变动不再连带闪刷全部数据库/文件夹分区；分区查询结果未变化时直接跳过重建。实测范围外编辑与图片噪声的无效重建从每轮 3 个分区降为 0，RSS 投递只刷新对应的资讯分区
-- **滚动位置全局保持** — 完整重渲染前快照整个页面的滚动状态（上下布局小组件卡座的横向滚动、竖向滚动区、各分区卡列、任务列表、小组件内部列表），渲染后精确回放；分区或小组件重排后仍按锚点恢复原位——在哪里操作，界面就停在哪里，不再跳回开头
+- **Grouping for library/folder views** — Grid, gallery, list and table views gain a "Group" toolbar button: no grouping, by folder (top-level folders under the scan folders), or by any frontmatter property; the choice persists per section in the board file; the kanban view keeps its existing config-dialog grouping
+- **Expand/collapse all groups** — With grouping on, library/folder sections gain a toolbar button that expands or collapses every group in one click; the icon and tooltip follow the current state
+- **Resizable widget area** — Side layout: drag the sidebar's edge to resize its width (180–420px, remembered); stacked layout: drag the widget strip to set its height (240–560px); habit & reading widget height tiers (full / two-thirds / half / one-third) are selectable in settings
+- **Music widget playback fix** — Intermittent NetEase -110 entitlement flakes now get spaced retries before giving up, so entitled tracks stop being skipped; genuinely unplayable tracks name themselves and the reason (membership, purchase or regional rights) in a notice before advancing — no more silent hops
+- **One-click archive to today's daily note** — A new "Archive destination" setting: the fixed file (as before) or today's daily note (auto-created from the core Daily notes template when missing); archiving aborts with a notice if the daily note can't be resolved
+- **Custom template for memo-save** — Saving a memo/sticky card as a note now supports a custom template
+- **Refresh performance fix** — Vault changes rebuild only the sections whose scan scope covers the changed path: editing notes elsewhere, RSS drops and image churn no longer flash every library/folder section; a section whose query results are unchanged skips the rebuild entirely (out-of-scope edits: 3 sections per pass → 0)
+- **Scroll position kept everywhere** — Full re-renders snapshot the whole page's scroll state (the stacked widget deck's horizontal scroll, the scroll region, card decks, task lists, widget-internal lists) and replay it exactly afterwards; anchor-based keys survive section/widget reorders — where you were working is where you stay, no more jumping back to the top
 
 ### 3.6.2
-- **主题工作室配色方案与颜色预设** — 每个颜色区域新增配色方案下拉（跟随主题 / 浅色 / 深色 / 自定义，与小组件背景的前景配色同款配方），支持逐字段预设快速取色
-- **笔记分区新笔记** — 封面/无封面笔记分区的卡片操作行新增「新笔记」按钮；分区设置新增新笔记模板与保存文件夹（留空为仓库根目录）
-- **备忘卡 Markdown 渲染** — 备忘与便利贴分区的卡片正文改用 Obsidian 渲染器渲染 Markdown（逐行保守适配，既有备忘外观不变）
-- **修复** — 文件夹分区设置保存时「新笔记模板」被静默丢弃；模板 frontmatter 现合并在筛选属性之下，原始行保留
+- **Theme Studio color schemes & presets** — Every color area gains a scheme dropdown (follow theme / light / dark / custom, the widget-background foreground recipe) with per-field presets for quick picking
+- **Notes-section new-note** — Cover and no-cover notes sections gain a per-card "new note" button, plus section settings for the new-note template and save folder (vault root when unset)
+- **Memo cards render markdown** — Memo and sticky cards render their body through Obsidian's renderer (line-preserving adaptation, existing memos keep their look)
+- **Fix** — The folder-section new-note template was silently dropped on settings save; template frontmatter now merges under the filter props with raw lines preserved
 
 ### 3.6.1
-- **分区工具栏改为下拉单按钮** — 数据库/文件夹/图片/视频分区的视图切换与卡片大小（S/M/L）不再整排铺开：各显示一个当前项按钮，点击弹原生菜单选择，选中后按钮即切换；工具栏安静了一大截
-- **图片/视频分区显示范围** — 设置弹窗新增「显示范围」：多选仓库文件夹（含选择器），选定后仅显示范围内文件（排除文件夹仍在范围内生效），留空为全仓库
-- **分区新笔记模板** — 文件夹/数据库分区配置弹窗新增「新笔记模板」：选定模板笔记后，工具栏「+」创建的新笔记以模板正文起始（自动替换 {{title}} 与 {{date:…}}），分区筛选属性照常预填；模板失效自动降级为空白笔记
-- **日历待办落点指定** — 日历设置新增「待办落点」：默认维持原链（当天日记 → 工作台待办），也可指定固定文件（按开头/结尾插入）或文件夹（每天一篇 YYYY-MM-DD 自动创建追加）
-- **快捷按钮全主题玻璃化** — 大地/北欧/岛屿/苔原/抹茶/丁香/朱砂/宝莉的按钮底色与边框统一为主题强调色染色的透明玻璃（对齐花漾/霓虹/电光/熔岩/曜黑），十二主题质感统一
-- **主题工作室颜色透明度 + 页面底色修复** — 每个颜色项旁新增透明度滑杆（0–100%）；自定义页面底色现在真正生效（水彩主题的渐变背景也会被替换），透明度 0 可直接透出 Obsidian 系统背景
-- **小组件面板毛玻璃内框** — 设置背景图后，卡片内自动浮起一块独立磨砂玻璃（真模糊 + 主题卡片色填充 + 顶缘高光），文字与图分层清晰；番茄钟小组件加入背景图支持（齿轮在卡片右上按钮簇）
-- **多项体验修正** — 折叠书签伸缩隐藏（悬停垂下）；快捷按钮调色板按钮移除（背景图+前景配色取代）；习惯打卡右上按钮常显；自定义外观颜色支持文字图标前景配色（浅色/深色/取色器）修复快捷按钮文字不变色；修复农历小组件无法拖拽排序（异步刷新后拖拽失联，改为事件委托）；修复 Windows 双排分区拖拽宽度失效（配对伙伴脏值换行 + 亚像素换行 + webview 吞事件三重根因）
+- **Section toolbars collapse to dropdown buttons** — The view switcher and card-size (S/M/L) controls in library/folder/images/videos sections each collapse into a single button showing the current choice; clicking opens the native menu to pick — a much quieter toolbar
+- **Images/videos display scope** — A new "Display scope" setting: multi-select vault folders (with picker); when set, only files under them show (exclusions still apply within the scope); empty = whole vault
+- **New-note template per section** — Folder/library config dialogs gain a "New-note template": notes created from the toolbar "+" start from the template body ({{title}} and {{date:…}} substituted) with the section's filter props still pre-filled; a missing template degrades to a bare note
+- **Calendar task destination** — Calendar settings gain a "Task destination": keep the default chain (day's daily note → dashboard todo list), or pin a specific file (insert top/bottom) or a folder (one YYYY-MM-DD note per day, auto-created)
+- **Quick-action buttons go glass in every theme** — Earth/Nordic/Island/Tundra/Matcha/Lilac/Vermilion/Aurora button fills and borders are now accent-tinted translucent glass, matching the five themes that already had it — all twelve feel the same
+- **Theme Studio alpha + page background fixed** — Every color row gains an opacity slider (0–100%); the custom page background now actually applies (wash-theme gradients are replaced too) and alpha 0 reveals the Obsidian background
+- **Frosted inner pane on background-image cards** — With a background image set, a distinct frosted-glass pane floats over the photo (real blur + theme card fill + lit top edge); the pomodoro widget joins the background-image club (gear in its top-row cluster)
+- **Many refinements** — Collapsed-banner bookmark telescopes away until hover; quick-actions palette button removed (images + foreground colors supersede it); habit header buttons always visible; custom foreground color now flips inherited text too (quick-action labels fixed); fixed the lunar widget losing drag-reorder after async refresh (event delegation); fixed Windows pair-width drag breaking (stale partner value wrap-around + subpixel wrapping + webview-swallowed events, all three roots)
 
 ### 3.6.0
-- **全新上下布局** — 设置 → 常规 → 布局新增图示化选择：左右分栏（原布局）或上下堆叠——小组件按高度比例（全高 / 三分之二 / 二分之一 / 三分之一）拼成卡片墙置于横幅下方，闪念工作条置顶固定，小组件与分区间页滚动，图钉折叠照旧；手机端不受影响
-- **小组件背景图与前景配色** — 纪念日、倒计时、年度倒计、音乐、习惯、快捷按钮支持自定义背景（图片选择器只列图片，支持网络图片链接），透明度/黑色蒙版/模糊度可调，浅色/深色/取色器前景配色；卡片右上角齿轮不离开工作台即可换图
-- **新增纪念日小组件** — 历史日期计时（年月日 / 总天数 / 天+小时三档精度），每年同日提醒，原生日期选择器
-- **相册小组件多实例** — 可添加任意数量，每个独立选择文件夹与卡片尺寸
-- **修复：Windows 双排分区拖拽宽度失效** — 配对行宽度脏值换行、亚像素精度、嵌入页吞鼠标事件三重根因全部修复（指针捕获拖拽守卫）
-
-### 2.5.4
-- **分区内新建笔记** — 文件夹/数据库分区工具栏新增「新建笔记」按钮：文件夹分区直接在分区配置的文件夹内创建（配置多个文件夹时在点击处弹菜单选择）；数据库分区保存到「设置 → 常规 → 数据库分区新建笔记保存路径」（可浏览选文件夹，留空为仓库根目录），并自动把分区筛选条件写入 frontmatter（equals/contains 取首值、tags 汇成列表），新笔记创建即命中筛选、自动出现在分区中；无法预填的条件（notEquals、路径/日期、同属性冲突）会弹提示列出属性名。标题弹窗可取消，重名自动加 `-2` 后缀，文件夹不存在自动创建；手机/平板/桌面通用
-- **双排分区自定义宽度** — 并排成对的两个分区之间新增拖拽分隔条，左右拖动即可调整各自占比（20–80%，松手即保存到看板文件）；拖动期间嵌入网页降载防误触。桌面端功能
-- **记账一二级分类与历史统计** — 「管理类目」中可将类目归入一级分类，账目明细表出现「一级」列与筛选，统计弹窗的分类占比环形图与排行榜可切换一级/二级聚合；「历史」档支持任意历史周/月/年翻页查看（历史周/月按日、历史年按月出趋势图），KPI 环比自动对齐上一同周期
+- **All-new stacked layout** — Settings → General → Layout gains illustrated picking: side-by-side (classic) or stacked — widgets arrange into a height-proportional card deck (full / two-thirds / half / one-third) under the banner, the quick-notes bar stays pinned, widgets and sections scroll as one page, pin/collapse unchanged; phones unaffected
+- **Widget backgrounds & foreground schemes** — Anniversary, countdown, year-progress, music, habit and quick actions support custom backgrounds (image picker lists images only, network image URLs welcome) with opacity / dim / blur sliders and light / dark / custom-picker foreground colors; the card's corner gear changes them without leaving the dashboard
+- **New Anniversary widget** — Elapsed time since a historical date (years-months-days / total days / days+hours precision), optional same-day-every-year reminder, native date picker
+- **Multi-instance album widget** — Add any number of albums, each with its own folder and card size
+- **Fix: pair-width drag broken on Windows** — All three root causes fixed (stale partner value wrapping rows, subpixel rounding, embedded pages swallowing mouse events via a pointer-capture drag guard)
 
 ### 2.5.3
-- **类目排序与一级分类** — 「管理类目」弹窗支持拖拽排序（内置类目也可调，录入下拉与明细筛选顺序同步；附上移/下移按钮，手机端同样可用）；新增一级分类层：在管理弹窗新建一级并给类目归组后，账目明细表出现「一级」列与一级筛选（含未分组），统计弹窗的分类占比环形图与排行榜可一键切换「一级/二级」聚合；归组关系独立保存，调整归组即全部历史自动重新分桶，记录数据零改动
-- **统计新增历史周/历史月** — 统计弹窗「历史」档内置 周/月/年 子切换与 ‹› 翻页：任意历史周（标签显示起止日期）、历史月、历史年均可查看；KPI 环比自动对齐上一同周期，历史周/月按日、历史年按月出趋势图；翻页至当前周期与最早有数据的年份自动止步
-- **修复：统计卡片百分比挤压数字** — 记账与番茄钟统计的 KPI 卡片改为数值独占一行居中、环比百分比换行居中显示在下一行，不再互相挤压或超出卡片边框
+- **Category reordering & primary groups** — The "Manage categories" dialog now drag-sorts (presets included; the entry dropdown and ledger filters follow; up/down buttons cover touch). A new primary-group layer: create groups, assign categories, and the ledger gains a "Primary" column plus a group filter (with an Ungrouped bucket); the stats donut and ranking toggle between per-category and per-group aggregation. Grouping is stored separately, so re-grouping re-buckets the whole history without touching any record
+- **History by week & month** — The stats "History" range gains a week/month/year sub-toggle with ‹ › paging: view any past week (labeled with its date span), month or year; KPI deltas compare against the previous like period, and trends plot daily for weeks/months and monthly for years; paging stops at the current period and the oldest year with data
+- **Fix: KPI delta chips crowding the number** — Expense and pomodoro stat cards now give the value its own centered line with the period-over-period chip wrapped and centered underneath — no more squeezing or overflowing the card
 
 ### 2.5.2
-- **音乐播放断流自愈** — 偶发播放失败不再弹「播放出错，跳到下一首」并永久跳歌：改为静默换新链接原曲重试一次（播放中途断流按原进度续播；暂停太久链接过期也自动换新再续），重试仍失败才安静跳到下一首。只保留三种可操作提醒：手动点 VIP 歌、登录失效、连续多首失败熔断停播
-- **Banner 名言字体改为下拉选择** — 不用手输字体名了：下拉直接挑——中文字体 8 款（楷体、宋体、仿宋、隶书、行楷、圆体、黑体、霞鹜文楷），英文字体 8 款（Georgia、Times、Palatino、Baskerville、Garamond、Didot、Helvetica、Courier）；每项内置跨平台字体栈，macOS / Windows / iPad 同一设置直接生效；此前手输过的字体名会保留在下拉里，不会丢
+- **Music playback self-heal** — A transient failure no longer pops "playback error, skipping to the next track" and permanently loses the song: it silently retries the same track once with a fresh signed link (mid-stream drops resume at the same position, and links that expired during a long pause are swapped for new ones); only if the retry fails does it quietly move on. Three actionable notices remain: clicking a VIP track, an expired login, and the circuit-breaker stop after repeated failures
+- **Banner quote font dropdown** — No more hand-typing font names: pick from a dropdown of eight Chinese faces (KaiTi, Songti, Fangsong, Lishu, Xingkai, Yuanti, Heiti, LXGW WenKai) and eight western ones (Georgia, Times, Palatino, Baskerville, Garamond, Didot, Helvetica, Courier). Each entry stores a cross-platform font stack, so one setting renders on macOS, Windows and iPad alike; previously hand-typed names stay selectable in the dropdown
 
 ### 2.5.1
-- **网易云账号登录** — 桌面版在「设置 → 小组件 → 音乐」打开网易云官方页面登录（手机号或扫码），登录后按账号权限播放：会员、购曲曲目完整播放。凭据直接提交网易云，会话仅保留在本机 Electron 独立分区，不写入插件配置、不随仓库同步；退出登录即清除。匿名使用一切如旧
-- **跨分区移动卡片** — 拖动卡片标题栏，即可在待办清单、备忘录、便利贴之间移动卡片；备忘/待办互转时保留任务与勾选状态，笔记链接随行；有/无封面笔记卡片也可移入这三个分区
-- **Banner 名言字体** — 名言颜色旁新增自定义字体：填入本机字体名（如 楷体、Georgia）即刻生效，名言与作者行一同应用；重置即回到主题默认
-- **手机端数据库/文件夹分区加高** — 分区行高 50vh→60vh、工具栏瘦身（计数/每页条数收起），网格视图在主流手机可显示 3-4 张卡片；平板与桌面不受影响
-- **修复：拖拽书籍偶发消失** — 拖动落点判定与写入序列加固，跨分区拖拽后刷新/重载不再丢失卡片
+- **NetEase account sign-in** — On desktop, open the official NetEase page from Settings → Widgets → Music (phone or QR login) and play with your account's entitlements — membership and purchased tracks play in full. Credentials go directly to NetEase; the session lives in a device-local Electron partition, never in plugin data or vault sync, and is cleared on sign-out. Anonymous use is unchanged
+- **Move cards across sections** — Drag a card's title bar to move it between Todo, Memo and Sticky; tasks and check states survive Todo↔Memo conversions and note links travel along; note cards (with or without covers) can enter all three sections too
+- **Banner quote font** — Next to the quote color picker, a custom font name (e.g. KaiTi, Georgia) now styles the quote and author line; reset returns to the theme default
+- **Taller mobile library/folder sections** — Row height 50vh→60vh plus a slimmer toolbar (count/page-size tucked away): grid view shows 3-4 cards on mainstream phones. Tablets and desktop unchanged
+- **Fix: dragged cards occasionally vanishing** — Hardened the drop-target resolution and write ordering; cards no longer disappear after a cross-section drag followed by reload
 
 ### 2.5.0
-- **相册小组件** — 指定一个仓库文件夹即可像电子相框一样自动轮播其中图片：悬停暂停、左右手动切换（手动后重新计时，不会连着跳两张）、右下角序号角标；面板比例 1:1 或 3:4 竖版，切换动画四选一（渐隐 / 左推 / 右推 / 放大淡入，双层交替实现），轮播间隔 3–60 秒可调，默认递归子文件夹；起始张按时间播种（不会每次都停在第一张），下一张自动预载；文件夹内图片增删改名后原地刷新，当前照片幸存则不打断播放位置
-- **音乐小组件** — 侧栏搜索并播放网易云音乐免费歌曲：可在设置中登录网易云账号，按账号权限播放会员歌曲，粘贴歌单链接一键导入，音量与循环模式可调，播放列表持久化（封面懒加载补全），播放时可选显示全局浮动迷你播放条（关掉仪表盘也能控制；仅桌面端）
-- **修复：小组件内控件拖动误触发排序** — 侧栏小组件此前整体设为可拖拽，从音量滑块、输入框、下拉或按钮上按下拖动会被识别成"拖动排序"（音乐面板调音量时最明显）；现在改为按下时按手势判定——落在表单控件与按钮上就不武装拖拽，落在面板空白处才可拖动排序，各小组件一致生效
-- **公告弹窗** — 标题改为「新增 2 个分区+2 个小组件」，内容补上相册与音乐两个小组件的介绍
+- **Photo Album widget** — Point it at a vault folder and it rotates through the images like a digital photo frame: hover to pause, manual prev/next (which re-arms the auto timer so it never double-skips), index badge, 1:1 or 3:4 panel ratio, four transitions (fade / push left / push right / zoom) driven by a two-layer ping-pong, 3–60s interval, subfolders included by default. The opening photo is time-seeded, the next one preloaded, and vault add/delete/rename refreshes the list in place — a surviving current photo keeps playing undisturbed
+- **Music widget** — Search and play free NetEase Cloud Music tracks in the sidebar: optional NetEase account login in settings for account-authorized member tracks, playlist import from a link, volume and repeat controls, persisted playlist with lazy cover backfill, and an optional floating mini player bar that survives closing the dashboard (desktop only)
+- **Fixed: controls inside widgets triggered drag-to-reorder** — Sidebar widgets were draggable as a whole, so pressing and dragging a volume slider, input, select or button was read as a reorder gesture (most visible on the music panel's volume knob). Dragging is now armed per gesture: pressing a form control or button leaves it off, pressing plain widget surface turns it on — consistent across every widget
+- **Announcement modal** — Retitled to "2 sections + 2 widgets" and now introduces the album and music widgets alongside the calendar and web sections
 
 ### 2.4.1
-- **朱砂主题（原「墨白」改版并更名）** — 根治纯黑白搭配的丧礼感：宣纸暖白底与松烟墨蓝黑替代纯中性灰阶，40 秒超慢墨晕缓漂（全主题最慢），朱砂印章红作为唯一强调色（链接、复选框、焦点、进度条），引用竖条保持墨色、卡片添一缕纸感投影——黑白搭配原样保留，气质从灵堂变成书房
-- **主题更名** — 「墨白 / Mono」正式更名「朱砂 / Vermilion」，存量安装的选择无缝保留
-- **主题顺序调整** — 花漾、丁香移至宝莉之后，朱砂移至抹茶之后；设置下拉、循环切换命令与主题表三处同步
+- **Vermilion theme (formerly Mono, reborn)** — The funereal pure black/white pairing is cured: warm rice-paper ground and blue-undertone sumi ink replace the neutral grays, a 40s ink-wash drift (slowest of all themes) breathes behind the cards, and one cinnabar seal-red accent (links, checkboxes, focus, progress) lands like the stamp on a scroll — the black/white pairing stays, the mood moves from funeral to study
+- **Theme renamed** — Mono is now Vermilion; existing installs keep their selection untouched
+- **Theme order** — Blossom and Lilac moved after Pony, Vermilion after Matcha; dropdown, cycle command, and the README table are in sync
 
 ### 2.4.0
-- **五款主题大改版** — 宝莉、丁香、大地、北欧、抹茶全部获得慢速漂移的洗地背景动画（26–32 秒，呼吸感而非炫技；移动端与减少动态偏好下自动停漂），并补上不透明弹窗底色保险（杜绝亮色 Obsidian 下弹窗白底白字）
-- **宝莉（原「极光」）** — 小马宝莉风高饱和多彩：深夜空底上双轮六色彩虹极光，每个分区一匹小马的专属标题色（闪念=萍琪派热粉、待办=苹果杰克琥珀、笔记=小蝶奶油黄、项目=云宝天蓝、书库=暮光紫……），卡片悬停泛同色光晕，进度条为糖果双色渐变
-- **丁香** — 印象派庭院：藤紫/玫瑰/象牙水彩在 28 秒里缓缓流动，半透明象牙卡片浮于花境之上，藤紫强调色取代与底色难分的灰紫
-- **大地** — 托斯卡纳暖阳：蜜金/陶土/橄榄暖光以 32 秒爬过羊皮纸底，分区改为暖玻璃、卡片保持奶油实色，强调色升级为陶土红
-- **北欧** — 极夜峡湾：霜蓝/冰青/靛蓝/薄荷的极光缓漂冷白底，强调色换为冰川青，告别 slate 死灰实心板
-- **抹茶** — 茶碗美学：茶庭洗地 + 半透明米色陶瓷卡片，深抹茶强调色与底色明确分离（原来两者几乎同色），金茶作点缀
-- **全局修复** — 添加分区/微信读书等 4 处硬编码紫色选中态改为按各主题强调色自动派生，全部主题受益
+- **Five themes reborn** — Pony, Lilac, Earth, Nordic, and Matcha all gained slow drifting wash backgrounds (26–32s, breathing rather than showing off; auto-pinned on mobile and under reduced-motion) plus opaque modal insurance (no more white-on-white dialogs on light Obsidian bases)
+- **Pony (formerly Aurora)** — High-saturation MLP rainbow: six candy aurora bands cycling over a night sky, and every section wears its own pony hue on the title (memo=Pinkie pink, todo=Applejack amber, notes=Fluttershy butter, projects=Rainbow Dash blue, library=Twilight violet…), with matching card hover glows and a candy progress gradient
+- **Lilac** — Impressionist bed: wisteria/rose/ivory watercolors drifting over 28s behind translucent ivory cards, with a wisteria accent that finally stands apart from the ground
+- **Earth** — Tuscan sun: honey/terracotta/olive light crawling across parchment over 32s, warm-glass sections over solid cream cards, terracotta accent
+- **Nordic** — Polar fjord: frost-blue/ice-cyan/indigo/mint aurora over cool white, glacier-teal accent — the flat slate slabs are gone
+- **Matcha** — Tea-bowl aesthetic: tea-garden washes behind translucent cream ceramic cards, deep matcha accent clearly separated from the sage ground (they used to be near-identical), gold notes throughout
+- **Global fix** — Four hardcoded purple active states (add-section cards, weread options…) now derive from each theme's accent; every theme benefits
 
 ### 2.3.0
-- **日历分区** — 侧栏日历的放大视图直接嵌入工作台：完整月视图（多日事件横跨横条）与周时间轴网格、月/周切换、任务筛选与今日跳转；悬停日期即可速览当天全部待办，点击日期数字直接添加任务（自动写入日记或工作台待办清单）；待办自动汇总全库，笔记变更原地刷新、不打断当前浏览
-- **网页嵌入分区** — 把常用网页钉进工作台：填入网址即可嵌入，引擎全自动——预检站点嵌入策略，允许 iframe 的站点直接嵌入，拒绝的站点在桌面端自动改用网页视图（自带持久登录态，Google Keep、滴答清单网页版适用），手机端显示兜底卡片并可一键在浏览器打开；显示比例 50%–125% 预设按钮一键选择
-- **修复：删除确认弹窗按 Enter 屏幕逐层变黑** — 弹窗此前不接管键盘与焦点，回车会反复触发底下仍聚焦的删除按钮、叠出多层半黑遮罩；现在弹窗打开即聚焦安全默认按钮，Enter/Escape 行为明确，不再叠层
-
-### 2.2.1
-- **快捷按钮小组件** — 快捷操作更名为「快捷按钮」，正式加入侧栏小组件体系：可在设置中开关、与其他小组件一样拖动排序；侧栏固定图钉移至 Banner 左下角（桌面端，手机端布局不变）
-- **快捷按钮配色** — 新增调色板按钮，可分别自定义组件背景色与按钮颜色（暖色预设 + 自定义取色）；按钮改为两列等宽网格 + 小圆角，面板高度 180px、隐藏滚动条
-- **设置页三标签** — 设置重构为「常规 / 小组件 / Buy Me a Coffee」横向标签页；微信读书与滴答清单留在常规页；新增 Buy Me a Coffee 打赏页
-- **快捷筛选改版** — 弹窗更名「快捷筛选」，移除文件夹筛选，单个日期按钮 + 日历面板直接框选起止区间（不透明底色），筛选生效时仅按钮高亮、工具栏不再显示筛选内容
-- **修复** — 待办卡片内向下拖拽排序多跳一位的问题；设置页搜索框宽度/间距、数字输入框高度、日历添加行输入等高、微信读书与番茄钟设置卡等宽等多项样式修复
-- **公告弹窗改为内容驱动** — 版本升级不再触发公告弹窗，只有公告内容真正更新时才会再次显示
+- **Calendar section** — The sidebar calendar's enlarged view embedded right in the board: full month grid (multi-day events as continuous bars) and week time grid, month/week switching, task filter, and a Today jump. Hover a date to peek the day's complete task list; click a date number to add a task for that day (written into the daily note or the dashboard todo list). Tasks aggregate the whole vault and the grid refreshes in place as notes change.
+- **Web embed section** — Pin any web page to the board: enter a URL and it embeds. Auto mode pre-checks the site's framing policy — frameable sites load as an iframe, refusers switch to a desktop webview (persistent login; great for Google Keep or TickTick web), and mobile shows a fallback card with an open-in-browser button. Manual iframe/webview lock and 0.5–2x zoom are supported.
+- **Fix: the delete-confirm dialog darkened the screen on every Enter press** — The dialog never claimed focus or keys, so each Enter re-triggered the still-focused delete button underneath and stacked another half-black overlay. It now focuses the safe default button on open with clear Enter/Escape semantics — no more stacking.
 
 ### 2.2.0
-- **画廊视图** — 数据库与文件夹分区新增画廊视图：卡片带封面图（`封面`/`cover` 字段或任意图片值自动识别），工具条小/中/大三档尺寸选择，选择按分区持久保存；小档封面为 1:1 方形，中/大档为 16:10
-- **媒体分区尺寸记忆** — 图片/视频分区的缩略图尺寸选择跨刷新、跨设备重启保持
-- **指定显示字段** — 卡片属性支持勾选要显示的字段（常见字段置顶 + 全库字段 + 自定义添加），与"最多属性数"互补：命中勾选字段的卡片只显示命中项，未命中的回退自动显示
-- **文件夹配置：标签搜索** — 标签筛选区新增搜索框，标签多时快速定位
-- **修复** — 笔记预览弹窗在 Obsidian 1.13+ 出现两个关闭按钮的问题；日历任务插入位置、日期数字渲染、路径选择器、天气符号映射等多项强化
+- **Gallery view** — Library and folder sections gain a gallery view: cards render cover images (from `封面`/`cover` fields or any image-shaped value) with an S/M/L size toggle on the toolbar, persisted per section; the small tier squares covers 1:1, medium/large keep 16:10
+- **Media size memory** — Images/videos sections remember their thumbnail-size choice across reloads and restarts
+- **Pinned card properties** — Pick exactly which frontmatter fields show on cards (common keys pinned first, vault-scanned keys, plus custom additions), complementing the max-count fallback
+- **Folder config: tag search** — A search box in the tag filter section for quick location when the vault has many tags
+- **Fixes** — Duplicate close button on the note popover under Obsidian 1.13+; calendar task insert position, day-number rendering, path picker, and weather symbol mapping hardening
 
 ### 2.1.2
-- **岛屿（Island）成为默认主题** — 新用户首装即入动物森友会 pastel 配色；新增两幅默认 Banner 图
-- **番茄钟热力图上移** — 统计弹窗中热力图移至"今日时间线"上方，先看趋势再看节奏
-- **编辑后滚动保持** — 卡片编辑触发原地刷新时不再跳回顶部，长分区阅读/编辑位置保持
+- **Island becomes the default theme** — New installs start in the Animal Crossing pastel palette; two new default banner images
+- **Pomodoro heatmap moved up** — In the stats modal the heatmap now sits above the today timeline
+- **Scroll preserved on edit** — In-place refreshes after card edits no longer jump back to the top
 
 ### 2.1.1
-- **习惯昨日补打卡** — 习惯小组件新增时钟图标，可为昨天补打卡（逐项勾选或一键全选）
-- **待办新增置顶** — 待办卡片新增事项自动排在最上
-- **Banner 间距优化** — 横幅与内容区间距收紧，首屏利用率更高
+- **Habit backfill** — A clock icon on the habits widget opens a backfill dialog for yesterday's check-ins (tick individually or select all missed)
+- **New todos on top** — Newly added todo items land at the top of the list
+- **Banner spacing** — Tighter gap between the banner and content
 
 ### 2.1.0
-- **多工作台** — 一套仪表盘变多套：每个工作台独立的 dashboard 文件与配置；Banner 左上角数字切换器一键切换；设置页支持拖拽排序、重命名与路径重定向，手机端同样可用
+- **Multi-workspace** — Several dashboards in one vault: each workspace has its own dashboard file and config; a numeric switcher at the banner's top-left jumps between them; the settings page offers drag-reorder, renaming, and path redirection, on mobile too
 
 ### 2.0.0
-- **分组视图更紧凑** — 数据库/文件夹分区分组视图间距收紧，同屏容纳更多卡片
-- **工具条右簇对齐** — 计数与分页控件统一右对齐
-- **新群二维码** — 交流群邀请更新
+- **Tighter grouped views** — Denser gutters in grouped library/folder views fit more cards per screen
+- **Toolbar right cluster** — Count and pagination controls align to the right edge uniformly
+- **New community group QR**
 
 ### 1.9.6
-- **记账明细账本** — 统计弹窗记录列表封顶最近 20 条，新增"查看全部"入口：Excel 风格全量表格（日期/金额/类型/分类/备注，固定列宽），支持按类型、分类、日期区间、备注关键词筛选，点列头排序，行内编辑（复用补录弹窗、全字段预填），勾选批量删除（带确认），CSV 导入（中英表头、未知类目自动注册为自定义类目）与导出（带 BOM，Excel 直接打开），50 条/页分页 + 筛选合计
-- **自定义记账类目** — 每个类目下拉末尾新增"＋ 新增类目…"与"管理类目…"：新名称即时校验（1-12 字、不与内置重复、每方向上限 30）并自动选中；管理面板按支出/收入分组展示使用笔数、删除有确认；自定义类目入 `expense.json`、参与同步合并，图表按名称哈希取稳定配色
-- **小组件数据跨设备同步（习惯/番茄/阅读/记账）** — 窗口聚焦/手机回前台时自动重读数据文件并按记录并集合并，界面即时刷新、不打断计时中的番茄；每次写盘前对比磁盘内容与上次写入，有外部写入先合并再落盘——整文件覆盖式回退不再发生，删除也不会被误复活
-- **记账统计弹窗重排为对齐两栏** — 左栏 KPI + 记录列表，右栏分类占比、分类排名、每日趋势、收支对比四段竖排、边缘对齐；布局跟随弹窗自身宽度（容器查询），窄于约 700px 折叠为单栏、图表自动下移；环形图随列宽收缩；记录表分类列放宽容纳 4-7 字类目、日期列收窄；小组件金额输入行加账本式下划线
-- **读书封面支持库内/本地图片路径** — 封面引用现可解析 http(s) 链接、`data:` URI、库内路径与桌面端本地绝对路径/`file://`（先探测再启用，错误路径保留占位图）
-- **悬浮小组件可拖动，番茄悬浮条可关闭** — 番茄悬浮条与阅读计时器共享一套拖拽/定位实现（位置钳制在视口内并记忆），新增设置项可整体关闭番茄悬浮条；日历全屏弹窗记住任务筛选
-- **修复：统计弹窗中窄窗口区块重叠 / 番茄与阅读数据可能被首次读失败清空** — 前者是固定列宽网格只在视口断点折叠+行轨道压缩所致，改为命名区域布局后修复；后者补齐读失败禁存+重读合并与串行写队列（与习惯/记账同款防护）
+- **Expense ledger** — "View all" from the stats modal opens a full Excel-style table of every record: type/category/date-range/text filters, column sorting, row editing, confirmed batch delete, CSV import (unknown categories auto-register) and export, 50-row pages with filtered totals
+- **Custom expense categories** — "+ New category…" / "Manage categories…" in every category dropdown; per-direction lists with usage counts, deterministic chart colors, sync-safe
+- **Widget data syncs across devices** — Habits, pomodoro, reading and expense data re-read and union-merge on window focus / mobile foreground; every save merges foreign writes first, so check-ins made on another device survive (deletions never resurrect)
+- **Stats modal: aligned two-column layout** — KPIs + record list left, all four chart sections stacked right; container-query collapse to one column on narrow panes (fixes zone overlap); ledger-style underline under the amount inputs
+- **Reading covers accept vault/local image paths** — http(s), `data:`, vault paths and desktop local paths; floating mini panels are draggable and the pomodoro pill can be turned off; the full-screen calendar remembers its task filter
 
 ### 1.9.5
-- **记账小组件** — 侧栏与手机端小组件条新增记账：支出/收入两行快捷输入（回车即存）、备注、补记历史日期，今日收支与净额一目了然；统计弹窗覆盖周/月/年/历史（KPI 环比、分类环形图、趋势、排行、可删除记录列表），货币符号可配置
-- **手机端日历小组件** — 小组件条新增日历页签：月/周切换、日程查看/添加/勾选、全屏月视图与跳转定位，手机专用的延迟扫描在显式点按时跳过
-- **日历：计划/完成日期成为一等公民** — 带 `⏳`/`✅` 日期的任务在所有日历表面锚定到对应日期并带来源标记；全屏月视图多日跨度渲染为跨格连续条
-- **媒体/文件夹分区分组** — 文件夹分区看板支持按子文件夹分组；图片/视频分区支持按顶层文件夹或标签分组
+- **Expense tracker widget** — Quick expense/income entry on the desktop sidebar and the phone widget bar, with notes, backdated entries, today's totals and a week/month/year/all-time statistics overlay
+- **Phone calendar widget** — Month/week grid, day agendas and the full-screen month view on the mobile widget bar; scheduled (`⏳`) and completion (`✅`) dates anchor tasks to their days, and multi-day spans render as continuous bars
 
-### 1.9.4
-- **修复：霓虹 / 电光 / 熔岩 / 曜黑主题下弹窗白底白字** — 这四个暗色主题的卡片表面是透明的（近黑背景由仪表盘自己绘制），而弹窗渲染在仪表盘之外：标准配置弹窗只剩一层遮罩托底，阅读选书/结束/统计、番茄钟统计与下钻、习惯统计、删除确认、倒计时日历、日历悬停预览等一批自绘弹窗更是硬编码了 Obsidian 原生背景（浅色模式下为纯白），白字落在白底上几乎不可见。这些主题现在定义了不透明的弹窗表面（含内嵌卡片/输入框的浮起变体），所有弹窗统一解析；挂在 body 层的弹窗（阅读系列、日历悬停预览）补上了主题变量镜像。其他主题经回退链保持原有外观不变
-- **修复：手机上便利贴分区被桌面高度钳死** — 在桌面拖拽调整过的分区高度会以内联样式保存并在每次渲染时重新应用，手机上这个按大屏调的像素值把分区压得远低于移动端应有高度，便利贴里的待办卡只能看到一条。拖拽保存的高度现在仅桌面生效，手机分区完全按移动端布局排版，便利贴分区单独给了 45vh
-- **修复：手机上待办输入框多出圆角底框** — iOS 会按 `-webkit-appearance` 给文本输入框绘制原生圆角背景，`background/border: none` 压不掉（桌面端 Chromium 不绘制）。无框输入样式现在同时关闭原生外观，与桌面完全一致
-
-### 1.9.3
-- **快捷输入框宽度跟随窗格而非视口** — 操作条的快捷输入改用针对操作条本身的容器查询（cqw）计宽，旧引擎回退到视口宽度。平板分栏或窄侧栏里输入框随实际可用空间缩放；极窄时纯 flex 让位链生效——按钮组保底、输入框缩成铅笔图标，聚焦时再展开
-- **习惯统计弹窗支持拖拽排序** — 统计弹窗里每张习惯卡带拖拽把手，拖到另一卡的上/下半区即可重排（桌面拖放；触屏长按标题行拖动）。顺序存入 `habits.json`，侧栏小组件实时同步
-- **修复：勾选后习惯统计只剩第一个习惯** — 已打卡的日期渲染热力图格子时用了带空格的类名字符串，Obsidian 的 `createSvg` 把它当成单个 token 传给 `classList.add` 直接抛错，渲染在第一张卡中途中断。番茄钟统计的趋势柱与热力图格子里的同类潜伏问题一并修复
-- **修复：习惯数据可能并发写乱序丢失** — 每次习惯变更都是一次不排队的独立写盘，两个写竞争乱序完成时旧数据会干净地覆盖新数据。保存现在走串行写队列（与看板文件同一套模式）；启动时读取失败（iCloud 未下载、移动端文件锁）也不再整会话禁用保存——写盘前重读并按习惯与打卡合并两侧状态
-- **修复：手机上快捷输入框贴顶显示** — 操作条内容原锚定顶边，手机上输入药丸是唯一不透明块、明显贴顶。现改为单行内容垂直居中，仅在输入框增长超过一行时重新锚顶保持向下扩展
-
-### 1.9.2
-- **排除文件夹，覆盖所有扫描入口** — 新增统一的「排除文件夹」设置（支持输入路径或浏览选择，含子文件夹、大小写不敏感），库、文件夹、Dataview、全部任务、日历（分区+侧栏）、图片/视频分区的配置里都有；排除文件夹内的文件不进入分区数据，DQL 查询不可见，统计横幅的笔记数、连续天数与连接度指标也全部跳过
-- **16 个配置弹窗统一骨架与主题** — 所有分区和小组件的配置弹窗共用同一套头/体/脚骨架与操作条规范（取消在左、实色主按钮在右、危险操作用主题危险色）。外观工作室的自定义颜色、圆角、毛玻璃此前到不了弹窗（弹窗在主题根之外），现在通过实时镜像主题变量全部生效；倒计时日期选择器同步处理，每日运势弹窗加入移动端模糊禁用清单
-- **弹窗细节主题化** — 硬编码白色滚动条拇指（浅色模式不可见）改为主题强调色、四种危险红收敛为 `--db-danger`、删除约 950 行每主题弹窗覆盖块——以后新增主题不再需要配套弹窗样式
-
-### 1.9.1
-- **修复：全屏日历无主题** — 展开日历与日程弹窗在 Obsidian 弹窗层渲染、拿不到主题变量，日期格子没有边框背景、今天没有强调色。现在把主题变量镜像到弹窗容器，整张网格套用真实主题；全屏月视图每个日期格加了随主题自适应的浅边框，今天的格子带强调色底与加粗日期
-- **修复：Dataview 文字比其他分区小一号** — 表格继承库表格的 0.75em、表头进一步压缩到约 8px。四种视图主文字统一到看板通行的行文字大小，表头与来源列同比放大
-
-### 1.9.0
-- **习惯打卡侧栏小组件** — 侧栏新增打卡习惯列表：点一下标记今天完成（再点撤销），带实时 x/y 计数与每习惯连续天数徽章；标题栏 `+` 添加习惯（查重、1–50 字），统计按钮进统计页。设置 → 小组件开启（新装默认开）。小组件加入拖拽排序体系，跨日自动翻转
-- **习惯统计弹窗** — 每个习惯一张卡：当前连续、近 30 天完成率（分母按习惯年龄封顶，新习惯不会显示 3%）、累计总数、12 周打卡热力图带日期提示。改名与删除都在这里（删除清扫历史），小组件与横幅实时刷新
-- **统计横幅：热力图源** — 横幅统计新增「热力图源」：笔记活跃（默认）或习惯打卡；习惯模式可画单个习惯或全习惯汇总，中间副标题同步切换文案；引用的习惯被删时静默回退笔记活跃
-- **三个新暗色主题：霓虹 / 电光 / 熔岩** — 与曜黑同族的近黑主题：单一高冲击强调色 + 浅色文字，浅色/深色模式外观完全一致。霓虹配霓虹品红、电光配电子青、熔岩配熔岩橙，按钮文字色按强调色亮度自动取黑或白
-- **主题精简 14 → 13** — 移除薄雾、翡翠、日食；存量安装自动迁移到最接近的主题（薄雾→电光、翡翠→抹茶、日食→朱砂），不会回退默认
+### 1.8.7
+- **Sticky Notes section (便利贴)** — Memos and todos side by side in one section: the add button opens a type chooser (icon + description); memo cards keep palette color, save-as-note and inline editing, todo cards keep the task list and progress — plus a one-click archive for completed tasks. Section styling follows the todo section
+- **Global text size** — Small / Medium / Large in Theme Studio scales the whole dashboard proportionally
+- **Library quick date filter** — "Within N days" rolling-window chips beside the fixed date range
+- **Calendar excluded folders via a multi-select folder picker** — parent selection covers all subfolders
+- **Dataview `WITHOUT ID` and "Free view"** — drop the file column in `LIST`, and let each query type render in its native shape
+- **Sidebar widgets survive dashboard edits** — the widget strip is re-attached instead of rebuilt, so the calendar stays on the opened month and countdowns keep ticking
 
 ### 1.8.5
-- **常用操作条新增快捷命令** — 置顶操作条支持第四种按钮：一键执行任意 Obsidian 命令（核心或插件）。在配置弹窗里通过实时过滤的搜索框从仓库全部命令中选择添加，每个命令可重命名、换图标、拖拽排序。命令失效（所属插件停用或卸载）时点击会弹出提示而非静默失败
+- **Quick commands in the Common Actions bar** — A fourth chip type on the pinned top bar: one-click execution of any Obsidian command (core or plugin). Add commands via a live-filtered search over the vault's entire command registry, then rename, re-icon, and drag-reorder each one in the bar's config modal. A stale command (plugin disabled or removed) shows a notice instead of failing silently
 
 ### 1.8.4
-- **修复：Obsidian 1.13+ 上设置页布局错乱** — 设置桥把各模块暴露为可导航的子页面，新版设置界面把它们散落到独立页面、设置行被横向压缩。现在恢复为单一垂直页面，与 1.13 之前布局一致，同时修复了重复渲染问题
+- **Fix: settings tab layout broken on Obsidian 1.13+** — The settings bridge exposed each module as a navigable sub-page, so the new Obsidian settings UI scattered them into separate pages and squeezed setting rows sideways. The tab is now a single vertical page, identical to the pre-1.13 layout, and a double-render bug is gone
 
 ### 1.8.2
-- **Dataview 上线公告 + 用户交流群** — 更新后弹窗一次性介绍新的 Dataview 分区,并邀请你加入微信群交流(附二维码;邀请码若过期,可添加微信 `PandoraReads`)
-- **修复:带标题/块引用的 Wikilink 跳转** — 备忘录和 Dataview 分区里的 `[[笔记#标题]]`、`[[笔记#^块ID]]` 现在会跳到锚点本身而非只打开笔记:标签页路径走原生链接解析,站内弹窗用 `setEphemeralState` 滚动定位,悬停预览也定位到标题处
+- **Dataview announcement + community group** — A one-time popup on update introduces the new Dataview section and invites you to the WeChat user group (QR code included; if the invite has expired, add WeChat contact `PandoraReads`)
+- **Fix: wikilinks with heading/block subpaths** — `[[note#heading]]` and `[[note#^block]]` in memos and Dataview sections now jump to the anchor itself, not just open the note: the tab path resolves via native link text, the note popover scrolls with `setEphemeralState`, and hover previews show the anchor position
 
 ### 1.8.0
-- **专注统计重设计为横版数据看板** — 番茄钟统计弹窗升级为三栏布局:KPI 列(目标进度、今日专注、效率分、打断次数、休息遵守率、连续天数)、时间分配环形图 + 自适应趋势图(按范围切小时/天/月粒度,虚线每日目标基准线,点击日柱下钻当天记录)、可筛选趋势的活动排行、12 周梯度热力图、展示工作-休息节律的今日时间轴。日/周/月/年/全部自然周期切换,900px 以下自动降级单列
-- **每日番茄目标** — 设置页滑杆或统计页 Hero 卡铅笔按钮设定目标;进度显示为 `3/8`,单活动时环形图自动切换为目标完成度仪表盘
-- **番茄钟标签管理** — 统计页齿轮进入:重命名/删除/合并/固定活动标签,历史记录原地改写,固定标签排在小组件快捷选择最前
-- **番茄钟数据 v2** — 当前活动标签重启保留;记录真实专注时长(暂停不计)、打断次数、休息结果(休息/跳过);自动开始休息开关生效(阶段完成后停在待命,显示"开始休息/继续专注")
-- **图片/视频分区媒体标签** — 为单个图片/视频打标签并按标签筛选;网格、表格、灯箱三处可编辑,写入防抖且只重渲染该分区
+- **Focus statistics, redesigned as a landscape dashboard** — The pomodoro stats popup is now a three-column view: KPIs (goal progress, today's focus, efficiency score, interruptions, break adherence, streak), time-distribution donut with an adaptive trend chart (hours/days/months per range, dashed daily-goal baseline, clickable day bars that drill into that date's records), activity ranking that filters the trend, a 12-week gradient heatmap, and a today timeline showing work→break rhythm. Day/Week/Month/Year/All ranges on natural periods, responsive single-column below 900px
+- **Daily pomodoro goal** — Set a goal (slider in settings, or the pencil on the stats hero card); progress shows as `3/8` with a gauge replacing the donut when there's a single activity
+- **Pomodoro tag management** — Rename, delete, merge, and pin activity tags from the stats header gear; history rewrites in place and pinned tags lead the widget's quick-pick list
+- **Pomodoro data v2** — The current activity tag persists across restarts; records log actual focused minutes (pauses excluded), interruption counts, and break outcomes (taken/skipped); the auto-start-break setting is now honored (phases park in standby with a Start Break / Resume Focus button)
+- **Media tags for images & videos sections** — Tag individual images and videos and filter the section by tag; edits from the grid, table, or lightbox are debounced and re-render only that section
 
 ### 1.7.0
-- **Dataview 分区（自研 DQL 引擎）** — 新增一种分区，无需安装外部插件即可运行 Dataview 风格查询：`TABLE`、`LIST`、`TASK`、`CALENDAR`、`HEATMAP`，支持 `FROM`/`WHERE`/`SORT`/`GROUP BY`/`FLATTEN`/`LIMIT`、约 40 个函数、`file.*` 字段、YAML frontmatter 与行内字段。配置弹窗支持实时语法校验、一键示例、手动刷新按钮。原独立「热力图」分区被 `HEATMAP` 查询取代（旧热力图分区会安全回退为项目样式）
-- **回到顶部按钮** — 右下角浮动按钮，一键平滑滚回看板顶部，移动端带安全区避开原生底栏
-- **子项折叠/展开更快** — 点击箭头展开/折叠子待办（或嵌套文档）此前可能要等几秒。折叠现在改为静默的就地 DOM 切换，不再触发全量重渲染，即时响应
-- **修复：勾选兄弟项后父项无法展开** — 勾选同层任务会触发重渲染，让折叠父项的子项 DOM 没被创建，箭头点了没反应。现在子项始终渲染（折叠时用 class 隐藏），跨重渲染展开正常，嵌套折叠也正确
-- **备忘卡拖拽更快（无卡顿、无残影）** — 移动备忘卡此前会重建整个看板，并在过渡中把卡片撕成重影。现在改为物理移动 DOM 节点 —— 已解析的链接和悬停绑定都保留，松手即时到位
-- **大仓库下链接解析更快** — 精确路径未命中的链接此前每次渲染都要扫一遍整个仓库（每个链接一次）。现在用缓存的 basename 索引解析，随文件增删改名实时同步 —— 全仓库扫描变成哈希查找
+- **Dataview section (built-in DQL engine)** — A new section type that runs Dataview-style queries with no external plugin: `TABLE`, `LIST`, `TASK`, `CALENDAR`, and `HEATMAP`, with `FROM`/`WHERE`/`SORT`/`GROUP BY`/`FLATTEN`/`LIMIT`, ~40 functions, `file.*` fields, YAML frontmatter, and inline fields. Live syntax validation in the config modal, one-click samples, and a manual refresh button. The old standalone Heatmap section is replaced by `HEATMAP` queries (existing heatmap sections fall back to project-style safely)
+- **Scroll-to-top button** — A floating button in the bottom-right scrolls the dashboard back to the top, with safe-area inset on mobile
+- **Faster subtask collapse/expand** — Tapping a chevron to expand/collapse subtasks (or nested docs) could take several seconds. Collapse is now a silent, in-place DOM toggle with no full re-render, so it's instant
+- **Fix: collapsed parent couldn't expand after a sibling changed** — Checking off a sibling task triggered a re-render that left a collapsed parent with no child DOM, so its chevron appeared dead. Children are now always rendered (hidden via a class), so expand works across re-renders, including nested collapse
+- **Faster memo card drag (no lag, no afterimage)** — Moving a memo card used to rebuild the whole board and tore the dragged card into a double image mid-transition. Cards now move by physically relocating their DOM node — parsed links and hover bindings stay intact, the drop is instant
+- **Faster wikilink resolution on large vaults** — Links that didn't match by exact path used to scan the entire vault, once per link per render. They now resolve against a cached basename index kept in sync on file changes — a full vault scan becomes a hash lookup
 
 ### 1.6.3
-- **iOS 点击崩溃修复** — 仪表盘渲染完成后点击可能导致 iOS 上 Obsidian 崩溃重启。移动端现在彻底禁用所有背景模糊（此前仅禁用走变量的面板，硬编码模糊层与弹窗模糊仍生效，叠加 iOS 首次点击的 sticky-hover 重绘，把 WKWebView 推过 GPU/内存上限）
-- **手机端统计横幅** — 窄屏下数据统计横幅现在只显示中间（活跃）栏；左右两栏此前会被裁切
+- **iOS tap crash fix** — On iOS, tapping the dashboard right after it loaded could crash Obsidian (the app would restart). Mobile now fully disables backdrop blur — several blur layers were still active and, combined with iOS's tap behavior, exceeded the WebView's render limit
+- **Banner statistics on phones** — The statistics banner now shows only the center column on phone widths; the side columns were clipped before
 
 ### 1.6.2
-- **横幅「数据统计」视图** — 横幅新增第二种模式（魔法棒弹窗顶部切换），三栏看板：**规模**（总笔记 + 小字条）、**活跃**（连续天数 + 贡献热力图）、**生产力**（任务完成率 / 链接每篇 / 连通度 + 进度条）。所有指标实时从仓库计算
-- **可配置** — 三栏显隐与主指标、右栏进度项勾选、背景模糊与暗度滑块、强调色、连续天数所用日记文件夹
-- **背景模糊** — 数据统计模式保留海报图，叠加可调的模糊 + 暗化滤镜
-- **持久化修复** — 横幅视图及其配置现在能跨重载 / 插件更新保留（之前会被重置为海报）
-- **实时刷新修复** — 编辑笔记后统计会自动更新（之前在默认配置下刷新被跳过）
-- **默认语言改为中文**
+- **Banner Statistics view** — A new banner mode (switch at the top of the wand modal) showing a three-column dashboard: **Scale** (total notes + a stat strip), **Activity** (day streak + a contribution heatmap), and **Productivity** (task completion / links-per-note / connectivity with progress bars). Every metric computes live from the vault
+- **Configurable** — Per-column show/hide & hero stat, right-column progress metrics, background blur & darkness sliders, accent color, and a daily-notes folder for the streak
+- **Blurred background** — The poster image stays visible behind the stats panel through an adjustable blur + dark scrim
+- **Persistence fix** — The banner view and its config now survive reload / plugin update (they were being reset to Poster)
+- **Live stats fix** — Stats now refresh as you edit (the refresh was being skipped under the default config)
+- **Default language is now 中文**
 
 ### 1.6.1
-- **闪念笔记收集修复与模板支持** — 收集到指定笔记现在能正确追加到目标文件（路径不带 `.md` 不再误建无后缀文件）；在收集文件夹新建笔记时可套用模板（新增「新建笔记模板」设置项）
-- **更完整的时间戳** — 收集行末尾时间戳由仅时间改为 wiki 链接日期 + 时间（`[[2026-08-09]] 14:30`），便于全仓库按日期筛选，日期还会链接到当天日记、在反链面板可见
-- **「收集」区块更名** — 「常用操作」配置弹窗中的「收集」区块更名为「收集闪念」
-- **天气刷新更快 & 移动端模糊更轻** — 天气定时刷新改为原地更新卡片，不再重建整个仪表盘；移动端移除按钮/卡片背景模糊、弹窗模糊压至 6px，降低 GPU 负担
+- **Quick Notes capture fixes & template support** — Capturing to a target note now appends to the existing file instead of creating a stray extensionless file when the path omits `.md`; new notes created in the capture folder can be seeded from a template (new "Template for new notes" setting)
+- **Richer capture timestamp** — Captured lines are stamped with a wiki-link date + time (`[[2026-08-09]] 14:30`) instead of time-only, so you can filter across the vault and the date links back to the daily note
+- **"Capture" section renamed** — Now "Fleeting Capture" in the Common Actions config
+- **Faster weather refresh & lighter mobile blur** — Weather refresh now updates cards in place instead of rebuilding the dashboard; on mobile, button/card backdrop blur is removed and modal blur capped to 6px for less GPU load
 
 ### 1.6.0
-- **「常用操作」工具条首次启动引导** — 启动时居中弹出欢迎弹窗，介绍新增的工具条，可一键开启（每个版本仅提示一次）
-- **快捷按钮拖拽排序** — 配置弹窗中支持拖拽调整创建/固定按钮顺序；工具条布局同步优化（「今日」居左、操作区分组）
-- **每日笔记模板修复** — 「今日」按钮创建笔记时正确替换 `{{date}}` 等模板变量，并增强不同 Obsidian 版本下的兼容性
-- **微信读书书架与密钥校验** — 优化书架分页与进度条渲染；API 密钥前置校验（需以 `wrk-` 开头）
+- **First-run guide for the Common Actions bar** — A centered welcome popup on startup walks you through the new toolbar and can turn it on in one click. Shows once per version
+- **Drag to reorder Quick Notes buttons** — Rearrange create/pinned buttons by dragging in the config modal; the toolbar layout is refined (Today leads the strip, action zone grouped)
+- **Daily Notes template fix** — `{{date}}` and other template variables are now substituted when the Today button creates a note, and the Daily Notes lookup is more resilient across Obsidian versions
+- **Weread shelf & key validation** — Shelf pagination and progress-bar rendering refined; the API key is validated upfront (must start with `wrk-`)
 
 ### 1.5.0
-- **外观工作室** — 独立面板，实时自定义颜色、背景图、卡片透明度、毛玻璃模糊与圆角
-- **「常用操作」工具条** — 置顶于仪表盘顶部，支持一键创建笔记、固定笔记与快速记录
-- **仪表盘备份与恢复** — 定期快照仪表盘文件，支持一键恢复
-- **Trello 风格看板** — 项目分区支持看板视图，及多项稳定性修复与细节打磨
+- **Appearance Studio** — Dedicated panel for live color, background image, surface opacity, glass blur, and corner-radius customization
+- **Common Actions toolbar** — Pinned bar for one-click note creation, pinned notes, and inline capture
+- **Dashboard backup & restore** — Periodic snapshots of the dashboard file with one-click restore
+- **Trello-style kanban** — Kanban view for project sections, plus various fixes and polish
 
 ### 1.4.4
-- **滴答清单时区设置** — 新增可配置时区（默认 `Asia/Shanghai`），修复系统时区与滴答账号不一致时今日待办时间/日期错误的问题。在「设置 → 滴答清单 → 时区」配置
-- **直接在标签页打开笔记** — 新增设置（及命令面板开关），跳过仪表盘内编辑弹窗：点击文档卡片立即在标签页打开笔记。默认关闭，保留原弹窗行为
+- **TickTick timezone setting** — New configurable timezone (default `Asia/Shanghai`) fixes today's todos showing the wrong time/date when your system timezone differs from your TickTick account. Configure under Settings → TickTick → Timezone
+- **Open notes directly in a tab** — New setting (plus a command-palette toggle) to skip the in-dashboard editor popover: clicking a document card opens the note in a tab immediately. Defaults off so the existing popover behavior is preserved
+
+### 1.4.3
+- **Marketplace review compliance** — Type-safety and code-quality fixes so the plugin passes the Obsidian community-plugin review: removed debug `console` logging, replaced `any` types with proper Electron typings in the TickTick browser login, added safe string-coercion helpers, and fixed section rendering to build detached DOM nodes (a regression that hid all sidebar sections). No user-facing feature changes.
+
+### 1.4.2
+- **Weread skill v1.0.4** — Bundled Weread skill updated to `skill_version` 1.0.4
+- **Highlight import fix** — Importing a book's highlights into a note works again
+- **Import button UI** — Refreshed the import button in the Weread section
 
 ### 1.4.1
-- **滴答清单清单视图重构** — 用视图切换按钮（今日/清单）替代配置弹窗；今日视图三卡片（今日+已完成+习惯）；清单视图横向滚动+拖拽调宽+清单筛选
-- **热力图统计弹窗** — 统计数据移至标题栏按钮弹窗；方块色彩更鲜亮（brightness+saturate）；颜色跟随主题强调色
-- **文件夹属性设置** — 文件夹配置弹窗增加卡片属性显示开关和上限
-- **看板视图不分页** — 数据库/文件夹看板视图改为横向滚动
-- **性能优化** — 毛玻璃模糊半径减半（24→12px）；31 处 transition:all 替换为显式属性；修复倒计时 setInterval 泄漏
-- **修复：** 待办拖放嵌套定位、扫描分区刷新后丢失拖拽、热力图单列布局、热力图强调色跟随主题、卡片日期属性显示、视图切换界面跳动、新建分区命名框无边框
-- **移除：** 余烬主题（迁移至 Eclipse）
+- **TickTick view toggle** — List/kanban view switch for the TickTick section
+- **Heatmap polish** — Visual refinements to the Heatmap section
+- **Performance fixes** — General rendering and performance improvements
+- **Ember removal** — Removed leftover "ember" UI artifacts
 
 ### 1.4.0
-- **微信读书分区** — 接入官方 Agent Skill API（wrk- 密钥），支持书架/统计/划线多组件堆叠，书架分页、进度+分类双多选筛选、一键导入划线到 Obsidian 笔记
-- **滴答清单分区** — 接入 V2 非官方 API（cookie 鉴权），支持今日/按清单（卡片布局）/已完成/习惯打卡多组件堆叠；全互动——勾选完成、行内改名、编辑日期/优先级、拖拽排序，实时同步回滴答；桌面弹窗登录自动抓取 cookie+CSRF
-- **热力图分区** — 侧边栏热力图升级为独立分区类型（可多开），GitHub 风格年度矩阵（周列+7 天行+月份标题在上），格子按分区宽度自适应铺满，强调色跟随 Obsidian 主题
-- **分区拖拽排序** — 桌面端拖拽分区标题栏手柄即可上下重排
-- **分区高度调整** — 桌面端拖拽分区底边即可自定义高度（持久化）
-- **卡片视图显示全部属性** — 数据库/文件夹分区网格卡显示所有 frontmatter 属性徽章（可开关、可设上限）
-- **倒计时多开** — 侧边栏倒计时支持在设置中添加多个
-- **新建分区弹窗** — 替换内联输入为弹窗（移动端友好的图标网格）
-- **文件夹看板分组** — 文件夹配置弹窗新增看板分组依据
-- **修复：** 待办拖放嵌套定位、分区调整高度时重叠、扫描型分区刷新后丢失拖拽、热力图单列布局
-- **移除：** 侧边栏热力图组件（已升级为分区类型）、邮箱密码滴答登录（改用弹窗登录）
+- **New sections** — Weread, TickTick, and Heatmap section types
+- **Section reorder & resize** — Reorder sections and adjust their heights
+- **Card properties** — Per-card size, grid span, color, and cover image
+
+### 1.3.1
+- **Multi-folder support** — Media, folder, and library sections can target multiple folders
+- **UI fixes** — Removed duplicate config buttons on folder/library sections; restored the library section's delete button
+
+### 1.3.0
+- **Plugin review fixes** — Resolved Obsidian community-plugin review feedback: popout-window support via `activeDocument`, CSS partial-support warnings, ESLint globals, and CI lint-config tracking
 
 ### 1.2.9
-- **日历周视图** — 日历分区新增「月/周」切换。列内为紧凑列表（按时间排序、显示时段）；全屏弹窗为 Google 风格时间网格（小时轴 + 7 列、按起止时间定位定高、全天栏、"现在"红线）。时间取自 `⏰` 提醒及带 `HH:MM` 的 `[due::]`/`[start::]`/`[end::]`
-- **从日历添加任务** — 点击某天打开日程，可直接添加任务（可选时间），写入当天日记（不存在则按核心「日记」插件的模板/路径自动新建）；带时间用 `⏰`，仅日期用 `📅`
-- **移除：全库待办分区** — 它每次渲染都扫描全仓库每个 md 文件，导致手机严重发烫。日历分区仍可做带日期任务的汇总
-- **性能与移动端修复** — 视频缩略图不再泄漏解码器（修复内存暴涨 + 手机发烫/卡死）；移动端改用静态占位。编辑笔记时只就地刷新相关分区，不再整块重建看板（视频库不再"一直刷新"）
-- **桌面端视频懒加载 + 扫描提速 + 移动端 GPU** — 只有进入视口的缩略图才挂载真实 `<video>`；日历所用 的全仓库任务扫描会跳过无复选框的文件并周期性让出 UI 线程；移动端关闭逐卡片毛玻璃模糊以降低 GPU/发热
+- **Calendar week view** — New Month | Week toggle on the Calendar section. In-column week view is a compact vertical list (sorted by time, with time labels); the full-screen modal's week view is a Google-Calendar-style time grid (hour axis + 7 day columns, tasks positioned/sized by time, all-day strip, "now" line). Times come from `⏰` reminders and `[due::]`/`[start::]`/`[end::]` with `HH:MM`
+- **Add tasks from the calendar** — Click a day → its agenda lets you add a task (optional time) that writes to that day's daily note (auto-created from the Daily Notes template/path); timed with `⏰`, date-only with `📅`
+- **Removed: All Tasks section** — It scanned every markdown file in the vault on each render, which overheated phones. The Calendar section still covers dated-task aggregation
+- **Performance & mobile fix** — Video thumbnails no longer leak media decoders (fixed runaway memory + phone overheating/freezing); on mobile they render static placeholders. Editing a note now refreshes only the affected section in place instead of rebuilding the whole board (no more "video library keeps refreshing")
+- **Lazy video (desktop) + faster scan + mobile GPU** — Only on-screen tiles mount a real `<video>` (IntersectionObserver); the vault-task scan (Calendar) skips task-less files and yields to the UI; the per-card glass blur is disabled on mobile (≤640px) to cut GPU load and heat
 
 ### 1.2.8
-- **全库待办分区** — 新分区类型，汇总全仓库所有 `- [ ]`/`- [x]` 待办（类似 dataview 的 `TASK` 查询）；支持搜索、状态筛选（未完成/全部/已完成）、排序
-- **分组 + 看板** — 按日期（已逾期/今日/本周/以后/无截止）或优先级分组；列表模式带可折叠分组，看板模式每个分组一列
-- **勾选回写** — 在全库待办或日历视图勾选任务，会同步改写源笔记里的复选框
-- **截止日期与优先级** — 识别 `⏰`、`[due::]`、`📅` 截止日期和 `[priority::]` 优先级
-- **日历分区** — 新分区类型：原生月历格子，展示全仓库所有带日期的任务（无需 dataview 或外部插件）；列内紧凑月历 + 全屏大月历；多日行程（`[start::]`/`[end::]`）跨天显示
-- **排除文件夹** — 全库待办与日历分区可排除指定文件夹（如 归档/模板）不参与汇总
+- **All Tasks section** — New section type that aggregates every checkbox task across the vault (like a dataview `TASK` query); search, status filter, and sort
+- **Grouping + kanban** — Group tasks by date (Overdue/Today/This week/Later/No due) or priority; list view with collapsible groups, or kanban board with one column per group
+- **Task write-back** — Check a task in the All Tasks or Calendar view and it updates the checkbox in the source note
+- **Due dates & priority** — Reads `⏰`, `[due::]`, `📅` due dates and `[priority::]` priorities
+- **Calendar section** — New section type: native month grid of every dated task across the vault, with a compact in-column view and a full-screen calendar modal; multi-day events (`[start::]`/`[end::]`) span across days
+- **Exclude folders** — All Tasks and Calendar sections can exclude vault folders (e.g. Archive/Templates) from aggregation
 
 ### 1.2.7
-- **缩略图尺寸切换** — 图片/视频网格视图工具栏新增 S/M/L 尺寸切换（中 = 原尺寸）
-- **反向链接** — 图片/视频列表与表格视图显示引用/嵌入该文件的笔记；点击标签在就地编辑弹窗打开该笔记
-- **每页数量选择** — 图片/视频分区可选每页 20 / 50 / 100 项
-- **移动端笔记弹窗** — 移动端点击文档链接和双链现在会弹出就地笔记编辑器（与桌面一致；此前会打开新标签页）
-- **分区增高 + 工具栏布局** — 图片/视频分区默认更高；文件数量与每页选择器移到工具栏最右侧
-- **修复重叠** — 图片/视频分区增高后不再与下方内容重叠
+- **Thumbnail size toggle** — Images/videos grid view has an S/M/L size toggle in the toolbar (medium = previous size)
+- **Backlinks** — Images/videos list & table views show which notes link to / embed each file; click a chip to open that note in the in-place editor popover
+- **Per-page selector** — Images/videos sections: choose 20 / 50 / 100 items per page
+- **Mobile note popover** — On mobile, clicking document links and wikilinks now opens the in-place note editor popover (matching desktop; previously it opened a new tab)
+- **Taller sections + toolbar layout** — Images/videos sections are taller by default; the file count and per-page selector sit at the far right of the toolbar
+- **Overlap fixed** — Images/videos sections no longer overlap the content below after the height increase
 
 ### 1.2.6
-- **媒体分页** — 图片/视频分区的分页现与数据库分区一致：居中、显示多个页码（含首末页与省略号），不再是单一的上/下一页
-- **媒体文件夹选择** — 筛选漏斗的文件夹字段新增「浏览」按钮，点击弹出模糊搜索文件夹（与文件夹分区配置一致），无需手动输入路径
+- **Media pagination** — Images/videos sections pagination now matches the database section: centered, with multiple page numbers (first/last + ellipsis), instead of a single prev/next
+- **Media folder picker** — The filter funnel's folder field now has a "Browse" button that opens a fuzzy folder search (same as the folder section config), instead of typing the path manually
 
 ### 1.2.5
-- **移除漏斗的标签筛选** — 数据库/文件夹分区的筛选（漏斗）弹窗不再有标签筛选（冗余），只保留日期筛选。文件夹分区齿轮配置里的标签筛选不变
+- **Tag filter removed from toolbar funnel** — The database/folder section's filter (funnel) popup no longer has a tag filter (it was redundant); it does date filtering only. The folder section's tag filter in its gear config dialog is unchanged
 
 ### 1.2.4
-- **媒体筛选漏斗** — 图片/视频分区新增工具栏筛选漏斗：可按创建/修改时间范围和文件夹路径筛选（含子文件夹）；已选筛选项以可删除的标签显示
-- **表格名称列固定宽度** — 图片/视频表格视图的名称列改为固定宽度加省略号，不再随长文件名变宽
+- **Media filter funnel** — Images/videos sections gained a toolbar filter funnel: filter by created/modified date range and by folder path (subfolders included); active filters show as removable chips
+- **Fixed-width Name column** — Images/videos table view Name column is now a fixed width with ellipsis, instead of growing with long filenames
 
 ### 1.2.3
-- **媒体列表与表格视图** — 图片/视频分区新增列表和表格视图（除网格缩略图墙外），工具栏可切换
-- **重命名媒体文件** — 在表格视图双击文件名即可重命名，`![[嵌入]]` 和 `[[双链]]` 自动更新
-- **删除媒体文件** — 网格/列表/表格每个媒体项都有删除按钮（带确认弹窗），删除后进入 Obsidian 回收站（可恢复）
-- **修复番茄钟周/月统计** — 周/月统计改用自然边界（周一到周日 / 1 号到月底），不再用滚动 7/30 天窗口
-- **修复媒体灯箱** — 图片/视频现在在视口内正确居中、完整显示
+- **Media list & table views** — Images/videos sections now support list and table views (in addition to the grid thumbnail wall) via a toolbar toggle
+- **Rename media files** — Double-click a file's name in the table view to rename it; `![[embeds]]` and `[[links]]` update automatically
+- **Delete media files** — A trash button (with confirmation) on every media item in grid/list/table; deleted files go to Obsidian's trash (recoverable)
+- **Pomodoro week/month stats fixed** — Week/month now use calendar boundaries (Mon→Sun / 1st→end) instead of a rolling 7/30-day window
+- **Media lightbox fixed** — Images/videos now fill and center correctly in the viewport
 
 ### 1.2.2
-- **标签筛选移到漏斗** — 数据库分区的标签筛选从配置弹窗移到工具栏漏斗弹窗（与日期筛选并列）
-- **属性值搜索框位置调整** — 数据库配置：属性值搜索框移到属性下拉右侧（同一行）
-- **文件夹卡片标签数量限制** — 文件夹分区网格卡片最多显示 2 个标签（多余用 +N 徽标），单行显示，卡片不再因标签多而变高
+- **Tag filter moved to toolbar funnel** — The database section's tag filter moved from the config dialog to the funnel popup (alongside the date filter)
+- **Value search repositioned** — Database config: the property value search box now sits to the right of the property dropdown (same row) instead of below it
+- **Folder card tag limit** — Folder section grid cards show at most 2 tags (+N badge) on a single non-wrapping line, so cards no longer grow taller with many tags
 
 ### 1.2.1
-- **图片分区** — 新分区类型，扫描全仓库图片文件（png/jpg/jpeg/gif/svg/webp/bmp），以缩略图墙展示；点击打开全屏灯箱（←/→ 翻页，Esc 关闭）
-- **视频分区** — 同样的视频分区（mp4/mov/mkv/avi/webm/m4v）；网格显示首帧 + 播放图标，点击内联播放
-- 两者均支持搜索、排序、分页
+- **Images section** — A new section type that scans the whole vault for images (png/jpg/jpeg/gif/svg/webp/bmp) and shows them as a thumbnail wall; click any thumbnail to open a full-screen lightbox (←/→ to browse, Esc to close)
+- **Videos section** — Same idea for videos (mp4/mov/mkv/avi/webm/m4v); the grid shows the first frame with a play badge, click to play inline in the lightbox
+- Both sections support search, sort, and pagination
 
 ### 1.2.0
-- **编辑快捷操作** — 悬停自定义快捷链接/命令气泡显示编辑按钮（左上角）；可重命名和选择新图标。仅桌面端
-- **删除分区** — 每个分区头部都有删除按钮，可删除整个分区（带确认弹窗）
-- **修复「创建日记」** — 现走 Obsidian 命令系统，生成的日记遵守核心日记插件的文件夹/格式/模板设置
+- **Edit quick actions** — Hover a custom quick link/command chip to reveal an edit button (top-left); click to rename it and pick a new icon. Desktop only
+- **Delete section** — Every section header now has a trash button that removes the whole section after a confirmation dialog
+- **"New Journal" fixed** — The quick action now goes through Obsidian's command system, so the created daily note honors the core Daily notes plugin's folder, date format, and template settings
 
 ### 1.1.9
-- **文件夹卡片显示标签** — 文件夹分区网格卡片改为显示文件标签（chips）而非文件夹路径
-- **属性值搜索框** — 数据库配置：每个属性值选择器新增搜索框，可过滤标签列表
-- **看板默认按标签分组** — 数据库配置「分组依据」默认使用标签
+- **Folder cards show tags** — Folder section grid cards now show the file's tags (as chips) instead of the folder path on the meta row
+- **Value search box** — Database config: each property value picker now has a search box to filter the chip list
+- **Kanban defaults to tags** — Database config "Group by" now defaults to tags (with a hint)
 
 ### 1.1.8
-- **标签筛选** — 文件夹和数据库分区新增专门的标签筛选区（可点选切换；文件含任一选中标签即显示）
+- **Tag filter** — Folder and database sections gained a dedicated Tags filter section (toggleable chips; a file shows if it has any selected tag)
 
 ### 1.1.7
-- **文件夹分区** — 新分区类型，列出指定仓库文件夹下的所有文档（含子文件夹）；可输入路径或用模糊选择器浏览；复用数据库分区的网格/列表/表格/看板视图，支持排序、搜索、分页
+- **Folder section** — A new section type that lists every document under a chosen vault folder (including subfolders). Pick a folder by typing the path or browsing with a fuzzy picker; the display reuses the database section's grid/list/table/kanban views with sort, search, and pagination
 
 ### 1.1.6
-- **保存待办到日记** — 每张待办卡新增保存按钮，把任务（含完成状态和嵌套）写入当天日记开头（通过核心日记插件设置定位）
-- **归档已完成任务** — 待办分区头部新增归档按钮，把已勾选任务移到累积归档文件（带时间戳日志）
-- **任务归档路径设置** — 新增归档文件路径设置（默认 `归档/已完成.md`）
+- **Save todo to daily note** — A new save button on each todo card writes its tasks (with completion state and nesting preserved) to the top of today's daily note (located via the core Daily notes plugin settings)
+- **Archive completed tasks** — A new archive button on the todo section header moves every checked task into a single accumulating archive file as a timestamped log
+- **Task archive path setting** — New setting for the archive file path (defaults to `归档/已完成.md`)
 
 ### 1.1.5
-- **链接悬停预览** — 按住 Ctrl/Cmd 并将鼠标悬停在文档链接或 `[[双链]]` 上，即可在不离开仪表盘的情况下查看原生页面预览浮窗。覆盖项目/笔记卡片的文档列表、备忘录与待办里的双链、以及数据库（library）分区
-- **就地编辑笔记弹窗** — 单击链接即弹出居中窗口，内嵌完整的 Obsidian Markdown 编辑器（实时预览，并提供「阅读/源码」切换且记住上次选择），无需打开新标签页即可在仪表盘内直接阅读和编辑笔记；需要完整编辑时可点「在标签页打开」
-- **数据库分区支持** — 库分区文件（网格、列表、表格、看板）现支持悬停预览与就地编辑弹窗，与项目分区体验一致
-- **移动端保持不变** — 移动端链接仍维持原有的「打开标签页」行为
+- **Hover preview for links** — Hold Ctrl/Cmd and hover over any document link or `[[wikilink]]` to see a native page-preview popover without leaving the dashboard. Works across project/note card doc lists, inline wikilinks in memos and todos, and the database (library) section
+- **In-place note editor popup** — Click a link to open a centered popup that embeds a full Obsidian Markdown editor (Live Preview, plus a reading/source toggle that remembers your last choice). Read and edit the note right inside the dashboard instead of opening a new tab; an "Open in tab" button is available when you want the full editor
+- **Database section support** — Library files in grid, list, table, and kanban views now support hover preview and the in-place edit popup, matching the project section experience
+- **Mobile unchanged** — On mobile, links keep their original open-in-tab behavior
 
 ### 1.1.4
-- **子任务折叠** — 含子任务的任务现可折叠其子项，折叠状态持久化保存，重开 Obsidian 后保持。仅含子项的父任务显示折叠箭头，叶子任务不再有左侧占位空白，列表更紧凑
-- **项目卡片文档嵌套（子文档）与折叠** — 项目卡片的文档链接现支持像待办子任务一样拖拽嵌套：拖拽一个文档到另一个上即可嵌套为子文档（置前 / 置后 / 嵌套三种落点），含子文档的项可折叠。以缩进 Markdown 嵌套列表保存，链接在任何 Obsidian 视图下都保持有效（不会因缩进变代码块而失效）
-- **嵌套任务（子任务）** — 任务现支持多层级嵌套，以缩进 Markdown 持久化保存。拖拽任务到另一任务上即可嵌套（支持置前 / 置后 / 嵌套三种落点），可重排顺序或跨卡片移动。移动端长按拖拽、横向滑动嵌套/取消嵌套。勾选父任务会联动勾选其所有子任务
-- **新增两款主题：墨白与曜黑** — 新增 Mono（墨白，纯黑白极简；现更名为「朱砂」，墨韵极简：宣纸松烟墨配朱砂印章点睛）和 Onyx（曜黑，纯黑配柠檬黄强调色，明暗模式完全一致）。同时移除了春日（Prism）主题
-- **热力图小组件增强** — 侧边栏热力图现可从可配置的日记文件夹解析每日日记，支持自定义显示标题，并提供两种范围模式：滚动（最近 N 天）或周期（当月/当季/当年）
-- **侧边栏日历自动刷新** — 侧边栏星期日历现会在午夜后自动更新"今天"高亮和日期，即使工作台视图保持固定打开（此前会停留在首次打开那一天的日期）
-- **快捷操作自定义命名** — 添加文件或命令类快捷操作时，可在确认步骤设置自定义显示名称（并选择图标），不再只能使用默认名称
-- **修复手机端拖放文字残影** — 长按卡片拖动时，若触摸被系统中断（边缘手势、通知下拉、滚动抢占），不再在屏幕上留下永久的文字残影。新增 touchcancel 处理来清理拖拽幽灵元素，重渲染时清扫残留幽灵，并禁用幽灵与拖拽卡片的过渡动画以消除拖尾
-- **备忘录另存为笔记** — 备忘录卡片新增"另存为笔记"按钮，可将内容保存为独立的笔记文件，保存路径可在设置中配置（memoSavePath）
+- **Collapsible subtasks** — Tasks with subtasks can now be collapsed; the collapsed state persists across reloads. Only items with children show a toggle arrow, so leaf items carry no extra left padding and lists stay compact
+- **Nested document links (sub-documents) in project cards** — Document links in project cards now support nesting just like subtasks: drag one onto another to nest it (before / after / nest drop zones), and collapse a parent's sub-documents. Saved as indented Markdown nested lists so links stay valid in every Obsidian view (no code-block breakage from indentation)
+- **Nested tasks (subtasks)** — Tasks now support multi-level nesting, persisted as indented Markdown. Drag a task onto another to nest it (before / after / nest drop zones), reorder tasks, or move them across cards. On mobile, long-press to drag and swipe horizontally to nest/unnest. Checking a parent task checks all of its children
+- **Two new themes: Mono & Onyx** — Added Mono (pure black/white minimal; since renamed to Vermilion — ink minimalism with a cinnabar seal accent) and Onyx (pure black with a lemon accent, identical in light & dark). Removed the Spring (Prism) theme
+- **Heatmap widget enhancements** — The sidebar heatmap can now resolve daily journal files from a configurable folder, supports a custom display title, and offers two range modes: rolling (last N days) or period (current month / quarter / year)
+- **Sidebar calendar auto-refresh** — The sidebar week calendar now updates its "today" highlight and dates automatically after midnight, even when the dashboard view is pinned open (previously it stayed frozen on the day it was first opened)
+- **Quick action custom naming** — When adding a file or command quick action, you can now set a custom display name (and choose an icon) on the confirm step, instead of being stuck with the default name
+- **Mobile drag afterimage fix** — Long-pressing a card to drag on mobile no longer leaves a permanent text afterimage on screen when the touch is interrupted by the system (edge gestures, notifications, scroll hijack). A touchcancel handler now cleans up the drag ghost, stranded ghosts are swept on re-render, and transitions on the ghost clone and dragging card are disabled to remove trailing afterimages
+- **Save memo as note** — Memo cards can be saved as standalone notes in your vault via a new "Save as note" button, with a configurable save folder (memoSavePath setting)
 
 ### 1.1.3
-- **移动端小组件栏重构** — 将覆盖在 Banner 上的标签按钮改为 Banner 下方的可折叠横条。点击横条展开书签标签（番茄钟、阅读、农历），再点击标签展开对应的小组件面板
-- **主题自适应标签颜色** — 标签图标从灰色（未激活）过渡到主题主文字颜色（激活），同时适配亮色和暗色主题
-- **更宽的标签按钮** — 标签按钮宽度增加，更易点击
-- **更新小组件图标** — 番茄钟使用沙漏图标，农历使用月亮图标，视觉识别更清晰
-- **自定义对话框** — 用 Obsidian 风格的自定义弹窗替代原生浏览器对话框
-- **类名规范化** — 清理内部类命名约定
-- **样式优化** — 多处视觉打磨和一致性修复
+- **Mobile widget bar redesign** — Replaced the overlapping tab buttons with a collapsible strip below the banner. Tap the strip to reveal wider bookmark tabs (Pomodoro, Reading, Lunar), then tap a tab to expand its widget panel
+- **Theme-aware tab colors** — Tab icons now transition from gray (inactive) to the theme primary text color (active), adapting to both light and dark themes
+- **Updated widget icons** — Pomodoro uses hourglass icon, Lunar uses moon icon for clearer visual identity
+- **Custom dialogs** — Replaced native browser dialogs with Obsidian-styled custom modals
+- **Class rename** — Cleaned up internal class naming conventions
+- **Style improvements** — Various visual polish and consistency fixes
 
 ### 1.1.2
-- **Obsidian 插件审核修复** — 回应官方 Obsidian 插件审核流程的反馈
-- **MIT 许可证** — 许可证从 ISC 更改为 MIT
+- **Obsidian plugin review fixes** — Addressed feedback from the official Obsidian plugin review process
+- **MIT license** — Changed license from ISC to MIT
 
 ### v1.1.1
-- **Library 配置持久化** — 修复关键 Bug：数据库分区的配置（筛选条件、视图模式、排序设置、每页数量）在重启 Obsidian 后丢失。YAML 解析器现在能正确处理列定义中的嵌套对象
-- **网格位置持久化** — 修复网格定位值（gcol/grow）从未被保存到 dashboard 文件的问题，导致卡片位置在重载后重置
-- **写入竞态修复** — 修复快速连续更新时文件监视器可能用旧数据覆盖新数据的竞态条件
+- **Library config persistence** — Fixed a critical bug where library section configurations (filters, view mode, sort settings, page size) were lost after restarting Obsidian. The YAML parser now correctly handles nested objects in column definitions
+- **Grid position persistence** — Fixed grid position (gcol/grow) values never being saved to the dashboard file, causing card positions to reset on reload
+- **Write race condition fix** — Fixed a race condition where rapid updates could cause the file watcher to overwrite newer data with older content
+
+### v1.1.0
+- **Reading Tracker widget** — Full reading session management in the sidebar: add books from Douban search or manual input, start/pause/stop reading timer, and save sessions with page progress
+- **Book cards** — Each active book displays cover image, title, author, reading progress bar, and today's reading time. Cover images support both web URLs and local vault paths
+- **Edit book info** — Hover a book card to reveal edit (pencil) and remove (x) buttons. Edit modal supports changing title, author, total pages, and cover image URL/path
+- **Reading statistics** — Full stats page with total reading time, today's reading, book count, streak days, book list by time range (week/month/year), and recent session records. Delete individual records or entire book histories
+- **Pomodoro activity selector** — Activity selector moved to the timer title position with a dropdown picker for categorizing focus sessions
+- **Pomodoro donut chart** — Visual breakdown of today's focus sessions by activity, displayed as a donut chart in the stats view
+
+### v1.0.8
+- **Sidebar weather widget** — Real-time weather with current temperature, feels-like temperature, humidity, wind speed, and a 5-day forecast (daily icons + high/low). Powered by Open-Meteo, no API key required
+- **Sidebar heatmap widget** — GitHub-style contribution heatmap for tracking daily frontmatter data (mood, sleep, weight, etc.)
+- **Heatmap summary** — Configurable stats below the heatmap: streak days (⚡), completion rate (✅), both, or off
+- **Week calendar strip** — Compact 7-day strip in the sidebar highlighting today
+- **City search** — Geocoding autocomplete when configuring the weather city in settings
+- **Dashboard weather cards** — Weather card widgets in the main dashboard also show feels-like, humidity, and wind
+- **i18n** — All sidebar widget settings now support both English and Chinese
+- **5 new themes** — Matcha (green tea warmth), Lilac (soft purple), Sakura (cherry blossom pink), Eclipse (dark mode), Moonlight (silver blue)
 
 ### v1.0.7
-- **任务提醒** — 为每个任务设置提醒时间。点击任务旁的铃铛图标，通过日历弹窗选择日期和时间
-- **日历选择器** — 可视化月历弹窗，支持翻月、点选日期、小时和分钟下拉选择（无需手动输入日期）
-- **过期提醒** — 过期任务的铃铛图标变红并带脉冲动画
-- **Obsidian 通知** — 60 秒定时检查，任务到期时弹出 Obsidian Notice 通知
-- **Markdown 内联存储** — 提醒以 `⏰ YYYY-MM-DD HH:MM` 格式存储在任务文本中，可在 Markdown 文件中直接查看和编辑
-- **岛屿主题** — 全新动物森友会风格柔和色调主题，森林绿分区配海洋蓝点缀
-- **国际化** — 提醒 UI 支持中英文
-- **分区卡片拖拽伸缩** — 所有分区卡片支持拖拽调整宽度，带最小/最大宽度约束，尺寸自动持久化
-- **可伸缩侧边栏** — 左侧边栏可自由伸缩调整宽度，点击图钉按钮可固定侧边栏
-- **6 款新主题** — 苔原（鼠尾草绿极光）、花漾（玫瑰柔光透明分区）、薄雾（烟雾蓝雾玻璃质感）、余烬（暖烟篝火渐变）、暮霞（紫色暮光薄雾）、翡翠（翠绿竹雾）
-- **透明分区** — 苔原、花漾、薄雾、余烬、暮霞、翡翠均采用无边框透明分区，卡片悬浮显示
-- **Banner 遮罩移除** — Banner 图片不再被半透明滤镜覆盖
-- **加速轮播** — 名言每小时轮换，图片每 30 分钟轮换
+- **Task reminders** — Set per-task reminders with a calendar popup. Click the bell icon on any task to pick a date and time
+- **Calendar picker** — Visual month calendar with navigation, day selection, and hour/minute dropdowns (no manual date typing)
+- **Overdue indicator** — Overdue task bell icon turns red with a pulse animation
+- **Obsidian notifications** — 60-second periodic checker triggers an Obsidian Notice when a task is due
+- **Inline markdown storage** — Reminders stored as `⏰ YYYY-MM-DD HH:MM` in task text, fully readable and editable in the markdown file
+- **Island theme** — New Animal Crossing-inspired pastel theme with forest green sections and ocean blue accents
+- **i18n** — Reminder UI supports both English and Chinese
+- **Resizable section cards** — Drag to resize any card within a section, with min/max width constraints and persistent sizing
+- **Collapsible sidebar** — Left sidebar is now resizable; click the pin button to fix it in place
+- **6 new themes** — Tundra (sage green aurora), Blossom (rose glass, transparent sections), Haze (smoky blue mist, glass transparency), Ember (warm campfire smoke), Dusk (purple twilight mist), Jade (green bamboo mist)
+- **Transparent sections** — Tundra, Blossom, Haze, Ember, Dusk, and Jade feature borderless transparent sections with floating cards
+- **Banner overlay removed** — Banner images no longer covered by a dark overlay filter
+- **Faster banner rotation** — Quotes rotate every 1 hour, images every 30 minutes
 
 ### v1.0.6
-- **多名言轮播** — Banner 支持存储多条名人名言，可在编辑弹窗中添加、编辑和删除
-- **背景图轮播** — 支持添加多张背景图片，每 2 小时自动切换，带淡入淡出过渡效果
-- **名言自动轮播** — 名言每 2 小时自动切换（与背景图错开 1 小时，不会同时切换）
-- **双击重命名分区** — 双击任意分区标题即可内联编辑名称（Enter 保存，Escape 取消）
-- **分区折叠** — 点击分区标题左侧的倒三角可折叠/展开分区，折叠状态跨会话保留
-- **跨卡片拖拽** — 支持在 Projects/Notes 卡片之间拖拽文档链接，在 Todo 卡片之间拖拽任务项
-- **卡片排序修复** — 修复所有分区（待办、项目、笔记）的卡片拖放定位问题，卡片现在会精确放置到拖放位置
-- **空卡片交互** — 清空所有项目后的卡片仍可通过拖拽或输入框添加新内容
+- **Multi-quote banner** — Store multiple quotes in the banner, each with its own author. Add, edit, and delete quotes in the edit modal
+- **Banner image rotation** — Add multiple background images that rotate every 2 hours with a smooth fade transition
+- **Quote auto-rotation** — Quotes rotate every 2 hours (offset 1 hour from image rotation so they never swap simultaneously)
+- **Double-click rename sections** — Double-click any section title to rename it inline (Enter to save, Escape to cancel)
+- **Collapsible sections** — Click the triangle indicator on section headers to collapse/expand sections. Collapse state persists across sessions
+- **Cross-card drag & drop** — Drag document links between project/note cards, and drag task items between todo cards
+- **Card reordering fix** — Fixed card drag-and-drop positioning in all sections (Todo, Projects, Notes). Cards now land exactly where you drop them instead of always moving to the first position
+- **Empty card interaction** — Cards with all items removed can now receive new items via drag-and-drop or the add input
+- **Mobile improvements** — Memo color picker button hidden on mobile, mobile drawer uses solid background for all themes, taller quick actions list
 
 ### v1.0.5
-- **移动端优化** — 隐藏备忘录调色板按钮、抽屉使用实色背景适配所有主题、快捷操作列表加高显示
-- **分区类型颜色** — 四种分区类型（备忘、待办、项目、笔记）各有独立的倒三角颜色
-- **横幅弹窗按钮尺寸** — 编辑横幅弹窗中的「添加名言」和「添加图片」按钮改为自适应宽度，不再撑满整行
-- **项目卡片默认宽度** — 修复新建项目卡片拉伸占满整个分区的问题，卡片现在使用 280px 默认宽度
-- **分区类型加固** — 三层防御体系确保分区类型不丢失：frontmatter type 字段、名称推断、卡片类型分布分析。支持手动编辑文件、重命名标题、调换位置等场景
-- **项目卡片类型持久化** — `type: project` 现在会写入文件并在保存/重载后保留，防止卡片类型回退为 generic
-- **默认模板修复** — Projects 和 Library 分区在默认模板和列定义中现在包含 sectionType
+- **Distinct toggle colors** — Each section type (Memo, Todo, Projects, Notes) has its own triangle indicator color
+- **Banner modal button sizing** — "Add quote" and "Add image" buttons in the banner edit modal now use fit-content width instead of stretching full width
+- **Projects card default width** — Fixed new project cards stretching across the entire section; cards now have a proper default width (280px)
+- **Section type robustness** — Three-layer defense for section type preservation: frontmatter `type:` field, name-based heuristics, and card type distribution analysis. Section types survive manual file edits, heading renames, and position swaps
+- **Project card type persistence** — `type: project` is now written to the file and preserved across save/reload cycles, preventing cards from reverting to generic type
+- **Default template fix** — Projects and Library sections now include `sectionType` in the default template and column definitions
 
 ### v1.0.4
-- **快捷操作** — 快捷链接升级为快捷操作，支持文件链接和 Obsidian 命令快捷方式
-- **添加操作弹窗** — 双标签页（文件/命令）添加自定义操作，内置新建日记和新建笔记预设
-- **4 种分区类型** — Memo、Todo、Projects、Notes，每种类型拥有独立布局和行为
-- **多格式文档支持** — 在项目卡片中管理 Markdown、PDF、图片（PNG、JPG、GIF、SVG、WebP）、音频（MP3、M4A）和视频（MP4、MOV）
-- **双向链接** — Memo 和 Todo 卡片将 `[[双链]]` 渲染为可点击链接，支持 basename 回退
-- **日记路径设置** — 配置新建日记的保存路径
-- **UI 优化** — 桌面端隐藏垂直滚动条、主题色水平滚动条、Notes 分区布局优化
-- **Bug 修复** — 修复备忘录卡片双链点击、快捷链接重命名竞态条件、插件卸载时重命名监听器清理
+- **Quick Actions** — Quick Links upgraded to Quick Actions, supporting both file links and Obsidian command shortcuts
+- **Add Action modal** — Two tabs (File / Command) for adding custom actions, with built-in presets for New Journal and New Note
+- **4 Section types** — Memo, Todo, Projects, and Notes, each with its own layout and behavior
+- **Multi-format document support** — Manage Markdown, PDF, images (PNG, JPG, GIF, SVG, WebP), audio (MP3, M4A), and video (MP4, MOV) in project cards
+- **Bidirectional links** — Memo and Todo cards render `[[wikilinks]]` as clickable links with basename fallback
+- **Journal path setting** — Configure where new diary entries are saved
+- **UI polish** — Vertical scrollbars hidden on desktop, theme-colored horizontal scrollbar, notes section layout optimization
+- **Bug fixes** — Fixed wiki link clicks in memo cards, quick link rename race condition, rename listener cleanup on plugin unload
 
 ### v1.0.3
-- **双链支持** — Memo 和 Todo 卡片现在会将 `[[双链]]` 渲染为可点击链接
-- **分区类型选择** — 创建新分区时可选择分区类型
-- **移动端侧边栏抽屉** — 移动端导航采用滑入动画
-- **分区创建体验优化** — 移动端分区创建增加确认按钮，新增"添加新分区"命令快捷方式
-- **Bug 修复** — 卡片拖拽限制在标题/封面区域，修复移动端横幅编辑按钮和抽屉对齐问题
+- **Wikilink support** — Memo and Todo cards now render `[[wikilinks]]` as clickable links
+- **Section type selector** — Choose section type when creating new sections
+- **Mobile sidebar drawer** — Slide-in animation for mobile navigation
+- **Section creation UX** — Confirm button for mobile section creation, 'Add new section' command shortcut
+- **Bug fixes** — Card drag restricted to header/cover area, mobile banner edit button, drawer alignment
 
 ### v1.0.2
-- **分区管理** — 支持手动删除分区、分区类型选择器
-- **移动端优化** — 改善卡片滚动和移动端布局
-- **Bug 修复** — 遵循正文分区顺序，防止表单意外重置
+- **Section management** — Manual section deletion, section type selector
+- **Mobile improvements** — Better card scrolling and mobile layout
+- **Bug fixes** — Respect body section order, form reset prevention
 
-## 兼容性
+## Compatibility
 
 - Obsidian v0.15.0+
-- 桌面端和移动端
-- 所有主题均适配亮色和暗色模式
+- Desktop and mobile
+- All themes work in both light and dark Obsidian modes
 
-## 许可证
+## License
 
 0BSD
 
-### 网易云账号登录与隐私
+### NetEase account login and privacy
 
-在桌面版的「设置 → Apex Dashboard → 小组件 → 音乐」选择「手机号 / 网易云登录」，在官方页面选择手机号登录并完成验证；如网易云限制手机号入口，请按官方页面使用扫码登录。此入口不提供独立短信发送接口。登录成功后返回音乐小组件播放。会员有效期、单独购曲及地区版权均由网易云校验，试听片段不会作为完整歌曲播放。
+On desktop, open Settings → Apex Dashboard → Widgets → Music and select Phone / NetEase sign in. Complete phone login on the official site if offered; NetEase may require QR login. There is no separate SMS endpoint in this plugin. Membership, purchases and regional rights are checked by NetEase; trial clips are not played as full tracks.
 
-手机号、密码或验证码直接提交给网易云官方页面。插件仅使用网易云登录会话请求账号和音乐地址；凭据保存在本机 Obsidian 的独立 Electron 会话中，不写入 data.json，也不随仓库同步。退出登录会停止播放并清除该本机会话。登录失效时请重新登录。无需第三方代理服务。
+Credentials are submitted directly to NetEase. The plugin uses the local session for account and playback URL requests. Cookies remain in an isolated local Obsidian Electron session, outside data.json and vault sync. Sign out stops playback and clears that local session. Sign in again if it expires. No third-party proxy is used.
 
-### 跨分区移动卡片
+### Move cards between sections
 
-拖动卡片标题栏，可在待办清单、备忘录和便利贴之间移动卡片。有封面及无封面的笔记卡片也可移入这三个分区。
-
-- 移入备忘录：变为备忘卡片，显示原文字、任务、勾选状态及笔记链接。
-- 移入待办清单：变为待办卡片，原有任务保留；其他文字按非空行转成未完成条目，笔记链接也作为条目保留。
-- 移入便利贴：保留原形态；笔记卡片保留有封面／无封面的区别。
-
-跨区后会重新绘制卡片并更新操作入口，保存、重新打开仍保持转换结果。移动的是工作台卡片，不移动或删除其链接的笔记文件。
+Drag a card header between Todo, Memo and Sticky sections. Notes with or without covers can also move into these sections. Memo destinations show the original text, tasks and links as a memo. Todo destinations keep existing tasks and turn other non-empty text lines and note links into unchecked items. Sticky destinations preserve the original card appearance, including whether a note has a cover. Changes persist across reloads. Moving a board card does not move or delete linked vault files.

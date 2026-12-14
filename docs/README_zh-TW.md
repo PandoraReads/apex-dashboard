@@ -6,7 +6,7 @@
 
 ![Apex Dashboard 工作台](../assets/dashboard-hero.png)
 
-**語言 / Language**: [English](README_EN.md) | [简体中文](../README.md) | **繁體中文** | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
+**語言 / Language**: [English](README_EN.md) | [简体中文](README_zh.md) | **繁體中文** | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
 
 ## 兩種檢視可選
 
@@ -190,7 +190,7 @@
 - **微信讀書書架微調** — 所有書籍下方都顯示進度條與百分比（未開始 = 0%，已讀完 = 100%）；搜尋框去除輸入框自帶的灰色底
 - **官方插件評審 lint 項全部清理** — 多餘型別斷言、未使用的匯入與變數、正則多餘轉義、硬編碼 .obsidian 配置目錄（改用 Vault#configDir）、懸空 Promise、棄用的 querySelectorAll、Electron require 型別安全、styles.css 一處多餘括號
 
-### 3.9.14
+### 3.9.15
 - **修復 styles.css 括號錯誤** — 統計面板區域兩處多餘閉括號導致部分佈局規則失效（工作台塌成單列的問題），已修復並全檔案括號平衡校驗
 - **主題更名** — 「新粗野」系列中文顯示名簡化為「櫻桃 / 紙白 / 洋紅 / 淡粉」，主題 id 與已保存的選擇不受影響
 

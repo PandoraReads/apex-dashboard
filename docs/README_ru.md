@@ -6,7 +6,7 @@
 
 ![Apex Dashboard](../screenshot1.png)
 
-**Язык / Language**: [English](README_EN.md) | [简体中文](../README.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | **Русский** | [ไทย](README_th.md)
+**Язык / Language**: [English](README_EN.md) | [简体中文](README_zh.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | **Русский** | [ไทย](README_th.md)
 
 ## Возможности
 
@@ -188,7 +188,7 @@
 - **Полка WeRead: шлифовка** — под каждой книгой полоса прогресса + проценты (не начато = 0%, прочтено = 100%); поле поиска избавилось от серого фона
 - **Все пункты lint обзора устранены** — лишние утверждения типов, неиспользуемые импорты/переменные, лишние экранирования regex, захардкоженный каталог .obsidian (теперь Vault#configDir), висячие Promise, устаревший querySelectorAll, типобезопасный require Electron и лишняя скобка в styles.css
 
-### 3.9.14
+### 3.9.15
 - **Исправлена ошибка скобок в styles.css** — две лишние закрывающие скобки в блоке плиток статистики отключали последующие правила компоновки (проблема «рабочей области в одну колонку»); исправлено с проверкой баланса скобок по всему файлу
 - **Переименование тем** — китайские отображаемые названия семейства Brutal упрощены до 桜/紙白/洋紅/淡粉; id тем и сохранённые выборы не затронуты
 

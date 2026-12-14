@@ -6,7 +6,7 @@
 
 ![Apex Dashboard](../screenshot1.png)
 
-**言語 / Language**: [English](README_EN.md) | [简体中文](../README.md) | [繁體中文](README_zh-TW.md) | **日本語** | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
+**言語 / Language**: [English](README_EN.md) | [简体中文](README_zh.md) | [繁體中文](README_zh-TW.md) | **日本語** | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
 
 ## 機能
 
@@ -188,7 +188,7 @@ Apex Dashboard があなたの毎日の Obsidian ワークフローをより快�
 - **WeRead 本棚の微調整** — すべての本の下に進捗バーとパーセントを表示（未読 = 0%、読了 = 100%）；検索欄のインライン灰色背景を除去
 - **公式レビューの lint 項目をすべて解消** — 余分な型アサーション、未使用の import/変数、正規表現の不要エスケープ、ハードコードされた .obsidian 設定ディレクトリ（Vault#configDir に変更）、未待機の Promise、非推奨の querySelectorAll、Electron require の型安全、styles.css の余分な括弧
 
-### 3.9.14
+### 3.9.15
 - **styles.css の括弧エラーを修正** — 統計タイル部分の余分な閉じ括弧が以降のレイアウトルールを無効化していた（ワークベンチが1列化される問題）を修正し、全ファイルの括弧バランスを検証
 - **テーマ名変更** — 「Brutal」系の中国語表示名を 桜 / 紙白 / マゼンタ / 淡粉 に簡略化。テーマidと保存済みの選択には影響しません
 

@@ -6,7 +6,7 @@
 
 ![Apex Dashboard](../screenshot1.png)
 
-**Sprache / Language**: [English](README_EN.md) | [简体中文](../README.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | **Deutsch** | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
+**Sprache / Language**: [English](README_EN.md) | [简体中文](README_zh.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | **Deutsch** | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
 
 ## Funktionen
 
@@ -188,7 +188,7 @@ Wenn Apex Dashboard deinen täglichen Obsidian-Workflow reibungsloser macht, spe
 - **WeRead-Regal-Feinschliff** — jedes Buch zeigt Balken + Prozent unter dem Cover (unbegonnen = 0 %, beendet = 100 %); das Suchfeld verliert seinen grauen Eingabe-Hintergrund
 - **Alle Lint-Punkte des Obsidian-Reviews bereinigt** — überflüssige Typ-Assertions, ungenutzte Imports/Variablen, unnötige Regex-Escapes, hartkodierter .obsidian-Config-Ordner (jetzt Vault#configDir), schwebende Promises, veraltetes querySelectorAll, typsicheres Electron-require, eine überzählige Klammer in styles.css
 
-### 3.9.14
+### 3.9.15
 - **Klammerfehler in styles.css behoben** — zwei überzählige schließende Klammern im Statistik-Kachelblock无效ierten die nachfolgenden Layout-Regeln (das Einspalten-Problem des Workbenches); mit Brace-Balance-Prüfung über die ganze Datei behoben
 - **Theme-Umbenennung** — die chinesischen Anzeigenamen der Brutal-Familie zu 桜/紙白/洋紅/淡粉 vereinfacht; Theme-ids und gespeicherte Auswahlen bleiben unberührt
 

@@ -6,7 +6,7 @@
 
 ![Apex Dashboard](../screenshot1.png)
 
-**ภาษา / Language**: [English](README_EN.md) | [简体中文](../README.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | **ไทย**
+**ภาษา / Language**: [English](README_EN.md) | [简体中文](README_zh.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | **ไทย**
 
 ## ฟีเจอร์
 
@@ -188,7 +188,7 @@
 - **ปรับชั้นหนังสือ WeRead** — ทุกเล่มแสดงแถบความคืบหน้า + เปอร์เซ็นต์ใต้ปก (ยังไม่เริ่ม = 0%, จบแล้ว = 100%); ช่องค้นหาลบพื้นเทาของ input ออก
 - **เคลียร์รายการ lint จากการรีวิวอย่างเป็นทางการครบ** — type assertion ที่ไม่จำเป็น, import/ตัวแปรที่ไม่ใช้, escape ส่วนเกินของ regex, โฟลเดอร์ .obsidian ที่ hardcode (ใช้ Vault#configDir), promise ค้าง, querySelectorAll ที่ deprecated, Electron require แบบมี type และวงเล็บเกินใน styles.css
 
-### 3.9.14
+### 3.9.15
 - **แก้ข้อผิดพลาดวงเล็ปปีกกาใน styles.css** — วงเล็ปปีกกาปิดส่วนเกินสองจุดในบล็อกกระดานสถิติทำให้กฎเลย์เอาต์ต่อจากนั้นใช้ไม่ได้ (ปัญหาหน้าจอรวมเป็นคอลัมน์เดียว) แก้ไขพร้อมตรวจสอบความสมดุลของวงเล็ปทั้งไฟล์
 - **เปลี่ยนชื่อธีม** — ชื่อภาษาจีนของตระกูล Brutal ย่อยเหลือ 桜/紙白/洋紅/淡粉; id ธีมและการเลือกที่บันทึกไว้ไม่ได้รับผลกระทบ
 
