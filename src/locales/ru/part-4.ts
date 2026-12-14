@@ -91,6 +91,8 @@ export const part4: Record<string, string> = {
 	"settings.disableNotePopoverDesc": "Пропустите редактор на панели управления: нажатие на карточку документа открывает заметку на вкладке. Выкл. сохраняет всплывающее окно «щелкни, а затем открой».",
 	"settings.rssReadRetention": "Сохранение маркера чтения RSS",
 	"settings.rssReadRetentionDesc": "Маркеры чтения старше этого значения автоматически удаляются; сохранение их навсегда позволяет rss.json расти с годами.",
+	"settings.autoCollapseObsidianSidebars": "Сворачивать боковые панели Obsidian в рабочей панели",
+	"settings.autoCollapseObsidianSidebarsDesc": "Сворачивает обе боковые панели при переходе в рабочую панель и разворачивает их при выходе.",
 	"settings.rssRetentionDays": "{count} дней",
 	"settings.rssRetentionForever": "Сохранить навсегда",
 	"settings.ticktickGetCookie": "Получить cookie",

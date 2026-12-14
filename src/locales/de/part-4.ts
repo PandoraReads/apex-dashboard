@@ -91,6 +91,8 @@ export const part4: Record<string, string> = {
 	"settings.disableNotePopoverDesc": "Überspringen Sie den In-Dashboard-Editor: Durch Klicken auf eine Dokumentkarte wird die Notiz in einer Registerkarte geöffnet. Bei „Aus“ bleibt das „Klicken-dann-Öffnen“-Popover erhalten.",
 	"settings.rssReadRetention": "Beibehaltung der RSS-Lesemarkierung",
 	"settings.rssReadRetentionDesc": "Lesemarkierungen, die älter sind, werden automatisch bereinigt; Wenn man sie für immer behält, kann rss.json im Laufe der Jahre wachsen.",
+	"settings.autoCollapseObsidianSidebars": "Obsidian-Seitenleisten im Dashboard einklappen",
+	"settings.autoCollapseObsidianSidebarsDesc": "Beide Seitenleisten beim Wechsel zum Dashboard einklappen und beim Verlassen ausklappen.",
 	"settings.rssRetentionDays": "{count} Tage",
 	"settings.rssRetentionForever": "Für immer behalten",
 	"settings.ticktickGetCookie": "Cookie holen",

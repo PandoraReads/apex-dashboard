@@ -91,6 +91,8 @@ export const part4: Record<string, string> = {
 	"settings.disableNotePopoverDesc": "Ignore o editor no painel: clicar em um cartão de documento abre a nota em uma guia. Off mantém o popover clique e abra.",
 	"settings.rssReadRetention": "Retenção de marcador de leitura RSS",
 	"settings.rssReadRetentionDesc": "Marcadores de leitura anteriores a este são removidos automaticamente; mantê-los para sempre permite que o rss.json cresça ao longo dos anos.",
+	"settings.autoCollapseObsidianSidebars": "Recolher as barras laterais do Obsidian no painel",
+	"settings.autoCollapseObsidianSidebarsDesc": "Recolhe as duas barras laterais ao entrar no painel e as expande ao sair.",
 	"settings.rssRetentionDays": "{count} dias",
 	"settings.rssRetentionForever": "Mantenha para sempre",
 	"settings.ticktickGetCookie": "Pegue o biscoito",

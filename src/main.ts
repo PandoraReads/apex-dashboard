@@ -132,6 +132,7 @@ export default class DashboardPlugin extends Plugin {
 	/** True only on the very first install (no data.json has ever existed);
 	 *  gates the onboarding tour's auto-start. */
 	private freshInstall = false;
+	private dashboardSidebarsActive = false;
 
 	async onload(): Promise<void> {
 			await this.loadSettings();
@@ -321,6 +322,17 @@ export default class DashboardPlugin extends Plugin {
 		});
 
 		this.addSettingTab(new DashboardSettingTab(this.app, this));
+
+		if (Platform.isDesktopApp) {
+			const { workspace } = this.app;
+			const syncSidebars = () => this.syncDashboardSidebars();
+			this.registerEvent(workspace.on('active-leaf-change', syncSidebars));
+			this.registerEvent(workspace.on('layout-change', syncSidebars));
+			this.registerEvent(workspace.on('file-open', syncSidebars));
+			let loaded = true;
+			this.register(() => { loaded = false; });
+			workspace.onLayoutReady(() => { if (loaded) syncSidebars(); });
+		}
 
 		this.maybeShowDataviewGuide();
 
@@ -570,6 +582,33 @@ export default class DashboardPlugin extends Plugin {
 	async saveSettings(): Promise<void> {
 		await this.saveData(this.settings);
 		setRssReadRetentionDays(this.settings.rssReadRetentionDays);
+		this.syncDashboardSidebars();
+	}
+
+	private syncDashboardSidebars(): void {
+		const { workspace } = this.app;
+		if (!Platform.isDesktopApp || !workspace.layoutReady) return;
+		if (!this.settings.autoCollapseObsidianSidebars) {
+			this.dashboardSidebarsActive = false;
+			return;
+		}
+
+		// Clicking a dock tab leaves the most recently active main tab in view.
+		const activeLeaf = workspace.activeLeaf;
+		const leaf = activeLeaf?.getRoot() === workspace.rootSplit
+			? activeLeaf
+			: workspace.getMostRecentLeaf(workspace.rootSplit);
+		const inDashboard = leaf?.getViewState().type === DASHBOARD_VIEW_TYPE;
+		if (inDashboard === this.dashboardSidebarsActive) return;
+
+		this.dashboardSidebarsActive = inDashboard;
+		if (inDashboard) {
+			workspace.leftSplit.collapse();
+			workspace.rightSplit.collapse();
+		} else {
+			workspace.leftSplit.expand();
+			workspace.rightSplit.expand();
+		}
 	}
 
 	refreshAllDashboards(): void {

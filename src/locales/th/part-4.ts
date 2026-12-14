@@ -91,6 +91,8 @@ export const part4: Record<string, string> = {
 	"settings.disableNotePopoverDesc": "ข้ามเครื่องมือแก้ไขในแดชบอร์ด: การคลิกการ์ดเอกสารจะเปิดบันทึกย่อในแท็บ ปิด เก็บป๊อปโอเวอร์แบบคลิกแล้วเปิด",
 	"settings.rssReadRetention": "RSS การเก็บรักษาเครื่องหมายอ่าน",
 	"settings.rssReadRetentionDesc": "อ่านเครื่องหมายที่เก่ากว่านี้จะถูกตัดโดยอัตโนมัติ การรักษามันไว้ตลอดไปทำให้ rss.json เติบโตตลอดหลายปีที่ผ่านมา",
+	"settings.autoCollapseObsidianSidebars": "พับแถบด้านข้างของ Obsidian ในแดชบอร์ด",
+	"settings.autoCollapseObsidianSidebarsDesc": "พับแถบด้านข้างทั้งสองเมื่อเข้าแดชบอร์ด และขยายเมื่อออกจากแดชบอร์ด",
 	"settings.rssRetentionDays": "{count} วัน",
 	"settings.rssRetentionForever": "เก็บไว้ตลอดไป",
 	"settings.ticktickGetCookie": "รับคุกกี้",

@@ -91,6 +91,8 @@ export const part4: Record<string, string> = {
 	"settings.disableNotePopoverDesc": "ダッシュボード内エディターをスキップします。ドキュメント カードをクリックすると、タブでメモが開きます。オフにすると、クリックして開くポップオーバーが維持されます。",
 	"settings.rssReadRetention": "RSS 読み取りマーカーの保持",
 	"settings.rssReadRetentionDesc": "これより古い読み取りマーカーは自動的に削除されます。永久に保存しておくと、rss.json が何年にもわたって成長します。",
+	"settings.autoCollapseObsidianSidebars": "ダッシュボードで Obsidian のサイドバーを折りたたむ",
+	"settings.autoCollapseObsidianSidebarsDesc": "ダッシュボードを開くと左右のサイドバーを折りたたみ、離れると展開します。",
 	"settings.rssRetentionDays": "{count} 日",
 	"settings.rssRetentionForever": "永久保存",
 	"settings.ticktickGetCookie": "クッキーを取得",

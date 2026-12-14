@@ -91,6 +91,8 @@ export const part4: Record<string, string> = {
 	"settings.disableNotePopoverDesc": "Ignorer l'éditeur du tableau de bord : cliquer sur une fiche de document ouvre la note dans un onglet. Désactivé conserve le popover « cliquer puis ouvrir ».",
 	"settings.rssReadRetention": "Rétention des marqueurs de lecture RSS",
 	"settings.rssReadRetentionDesc": "Les marqueurs de lecture plus anciens sont automatiquement supprimés ; les garder pour toujours permet à rss.json de croître au fil des ans.",
+	"settings.autoCollapseObsidianSidebars": "Replier les barres latérales d’Obsidian dans le tableau de bord",
+	"settings.autoCollapseObsidianSidebarsDesc": "Replie les deux barres latérales en entrant dans le tableau de bord et les déplie en le quittant.",
 	"settings.rssRetentionDays": "{count} jours",
 	"settings.rssRetentionForever": "À conserver pour toujours",
 	"settings.ticktickGetCookie": "Obtenir un cookie",
