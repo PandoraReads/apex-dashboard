@@ -183,6 +183,11 @@ If Apex Dashboard makes your daily Obsidian workflow smoother, consider buying m
 
 ## What's New
 
+### 3.9.14
+- **New-theme button fix completed** — active toggle buttons (cards/gantt), filter buttons/tags and the expense stats actives still painted accent-on-accent; they now use the button-ink token
+- **WeRead shelf polish** — every book now shows a progress bar + percent under the cover (not started = 0%, finished = 100%); the search field sheds its native gray input background
+- **Obsidian review lint items all cleared** — unnecessary type assertions, unused imports/variables, needless regex escapes, the hardcoded .obsidian config dir (now Vault#configDir), floating promises, deprecated querySelectorAll, typed Electron require, and a stray brace in styles.css
+
 ### 3.9.13
 - **5 new themes** — Settings → Style theme adds “Iceland”, “Brutal”, “Brutal Paper”, “Brutal Paper · Magenta” and “Brutal Paper · Rose”, each calibrated separately for light and dark
 - **New-theme button contrast fixed** — fixes the unreadable buttons across the five new themes (iceland / brutal family): some buttons painted dark-on-dark or white-on-yellow. A single button-ink token (--db-btn-ink) now drives 32 buttons/chips/pagers/badges, and every theme pairs its solid surfaces with the proper inverse text in both light and dark

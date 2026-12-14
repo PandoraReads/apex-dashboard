@@ -183,6 +183,11 @@ Se o Apex Dashboard torna seu fluxo de trabalho diário no Obsidian mais fluido,
 
 ## Novidades
 
+### 3.9.14
+- **Cores de botões pendentes corrigidas** — alternadores ativos (cartões/gantt), botões/etiquetas de filtro e estatísticas ativas ainda pintavam destaque sobre destaque; agora usam o token de tinta
+- **Ajuste da estante WeRead** — todos os livros exibem barra + percentual sob a capa (não iniciado = 0%, concluído = 100%); o campo de busca perde o fundo cinza nativo
+- **Todos os pontos de lint do review resolvidos** — asserções desnecessárias, imports/variáveis não usados, escapes de regex supérfluos, diretório .obsiano hardcoded (agora Vault#configDir), promises flutuantes, querySelectorAll obsoleto, require do Electron tipado e uma chave extra no styles.css
+
 ### 3.9.13
 - **5 novos temas** — Ajustes → Tema adiciona “Iceland”, “Brutal”, “Brutal Paper”, “Brutal Paper · Magenta” e “Brutal Paper · Rose”, calibrados separadamente no claro e no escuro
 - **Contraste dos botões corrigido nos novos temas** — corrige botões ilegíveis nos cinco novos temas (família iceland/brutal): escuro sobre escuro e branco sobre amarelo. Um token de tinta (--db-btn-ink) governa 32 botões/chips/paginadores/selos, e cada tema pareia suas superfícies com o texto inverso correto no claro e no escuro

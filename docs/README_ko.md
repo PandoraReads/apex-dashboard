@@ -183,6 +183,11 @@ Apex Dashboard가 여러분의 일상적인 Obsidian 워크플로우를 더 부�
 
 ## 새 소식
 
+### 3.9.14
+- **새 테마 버튼 색 누락 수정** — 카드/간트 전환, 필터 버튼/태그, 통계 active 상태가 여전히 ‘강조 바탕 + 강조 글자’였던 부분을 버튼 잉크 토큰으로 통일
+- **WeRead 서재 조정** — 모든 책 아래 진행률 바와 백분율 표시(읽지 않음 = 0%, 완독 = 100%)；검색창의 입력 회색 배경 제거
+- **공식 리뷰 lint 항목 전부 해결** — 불필요한 타입 단언, 미사용 import/변수, 정규식 불필요 이스케이프, 하드코딩된 .obsidian 설정 디렉터리(Vault#configDir 사용), 미대기 Promise, 폐기된 querySelectorAll, Electron require 타입 안전, styles.css 잉여 괄호
+
 ### 3.9.13
 - **5개의 새 테마** — 설정 → 스타일 테마에 ‘Iceland’, ‘Brutal’, ‘Brutal Paper’, ‘Brutal Paper · Magenta’, ‘Brutal Paper · Rose’ 추가, 라이트/다크 각각 검증
 - **새 테마 버튼 대비 수정** — iceland / brutal 계열 5개 새 테마에서 어두운 바탕에 어두운 글자, 노란 바탕에 흰 글자로 보이지 않던 버튼을 수정했습니다. 버튼 잉크 토큰(--db-btn-ink)을 도입해 32개 버튼/칩/페이저/배지의 글자색이 테마 반색을 따르며 라이트·다크 모두 검증

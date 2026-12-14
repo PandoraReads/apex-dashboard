@@ -183,6 +183,11 @@ Si Apex Dashboard rend votre quotidien Obsidian plus fluide, pensez à m'offrir 
 
 ## Nouveautés
 
+### 3.9.14
+- **Couleurs de boutons manquantes corrigées** — les bascules actives (cartes/gantt), boutons/étiquettes de filtre et statistiques actives restaient accent-sur-accent ; ils utilisent désormais le jeton d’encre
+- **Étagère WeRead ajustée** — chaque livre affiche une barre + un pourcentage sous la couverture (non commencé = 0 %, terminé = 100 %) ; le champ de recherche perd son fond gris natif
+- **Tous les points de lint du review résolus** — assertions inutiles, imports/variables non utilisés, échappements regex superflus, dossier .obsidian codé en dur (désormais Vault#configDir), promesses non attendues, querySelectorAll déprécié, require Electron typé, accolade superflue dans styles.css
+
 ### 3.9.13
 - **5 nouveaux thèmes** — Réglages → Thème ajoute « Iceland », « Brutal », « Brutal Paper », « Brutal Paper · Magenta » et « Brutal Paper · Rose », calibrés séparément en clair et en sombre
 - **Contraste des boutons corrigé dans les nouveaux thèmes** — répare les boutons illisibles des cinq nouveaux thèmes (famille iceland/brutal) : sombre-sur-sombre et blanc-sur-jaune. Un jeton d’encre (--db-btn-ink) pilote 32 boutons/chips/pagineurs/badges, chaque thème associe ses surfaces à la bonne couleur inverse, clair comme sombre

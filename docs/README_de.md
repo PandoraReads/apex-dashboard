@@ -183,6 +183,11 @@ Wenn Apex Dashboard deinen täglichen Obsidian-Workflow reibungsloser macht, spe
 
 ## Was ist neu
 
+### 3.9.14
+- **Übersehene Button-Farben neuer Themes fixiert** — aktive Umschalter (Karten/Gantt), Filter-Buttons/Tags und die Statistik-actives waren weiterhin Akzent-auf-Akzent; jetzt über das Button-ink-Token
+- **WeRead-Regal-Feinschliff** — jedes Buch zeigt Balken + Prozent unter dem Cover (unbegonnen = 0 %, beendet = 100 %); das Suchfeld verliert seinen grauen Eingabe-Hintergrund
+- **Alle Lint-Punkte des Obsidian-Reviews bereinigt** — überflüssige Typ-Assertions, ungenutzte Imports/Variablen, unnötige Regex-Escapes, hartkodierter .obsidian-Config-Ordner (jetzt Vault#configDir), schwebende Promises, veraltetes querySelectorAll, typsicheres Electron-require, eine überzählige Klammer in styles.css
+
 ### 3.9.13
 - **5 neue Themes** — Einstellungen → Stil-Theme ergänzt „Iceland“, „Brutal“, „Brutal Paper“, „Brutal Paper · Magenta“ und „Brutal Paper · Rose“, hell wie dunkel separat kalibriert
 - **Buttonkontrast der neuen Themes repariert** — behebt die unlesbaren Buttons in den fünf neuen Themes (iceland / brutal-Familie): dunkel-auf-dunkel und weiß-auf-gelb. Ein Button-ink-Token (--db-btn-ink) steuert jetzt 32 Buttons/Chips/Pager/Badges, jeder Theme kombiniert seine Flächen mit der richtigen Gegenfarbe, hell wie dunkel
