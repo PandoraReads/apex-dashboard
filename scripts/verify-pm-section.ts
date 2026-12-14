@@ -16,6 +16,7 @@ import type { App, CachedMetadata, TFile } from 'obsidian';
 import { El, findByClass } from './mini-dom';
 import { Menu } from 'obsidian';
 import { renderPmSection } from '../src/pm-section';
+import { pmAddExtraGroup } from '../src/pm-section';
 import { setLanguage } from '../src/i18n';
 import type { DashboardColumn, PmConfig } from '../src/types';
 
@@ -115,34 +116,34 @@ const app = makeApp([
 	assert.equal(findByClass(el, 'dashboard-pmsec-progress-pct')[0]?.textContent, '50%', 'big percentage numeral');
 	assert.equal(findByClass(el, 'dashboard-pmsec-progress-label')[0]?.textContent, '1/2', 'counts label');
 	assert.ok(hasText(el, '官网改版，11月交付'), 'intro');
-	// Invoice-style field rows: every value carries its label.
-	assert.equal(findByClass(el, 'dashboard-pmsec-field').length, 6, 'six labeled field rows (income/payment live in the money strip)');
-	for (const label of ['客户', '状态', '项目周期', '关键日期', '交付物摘要', '下一步']) {
-		assert.ok(hasText(el, label), `field label rendered: ${label}`);
-	}
-	assert.ok(hasText(el, 'Acme'), 'client value');
-	assert.ok(hasText(el, '等客户素材'), 'status value');
-	assert.ok(hasText(el, '09.01 – 11.30 · 91d'), 'cycle value');
-	assert.ok(hasText(el, '发初稿'), 'next-step value');
-	assert.ok(hasText(el, '5 页官网'), 'deliverables value');
+	// 卡B「全览卡」: the three collapsible sections REPLACE the old invoice
+	// grid — management (milestones / todos / files) happens on the card.
+	assert.equal(findByClass(el, 'dashboard-pmsec-cardsecs').length, 1, 'card-B section block renders');
+	const csecs = findByClass(el, 'dashboard-pmsec-csec');
+	assert.equal(csecs.length, 3, 'milestones + todos + files sections');
+	assert.ok(hasText(csecs[0]!, '里程碑'), 'milestone section titled');
+	assert.ok(csecs[0]!.textContent.includes('1/2'), 'milestone count reads the cache');
+	assert.ok(hasText(csecs[1]!, '待办'), 'todo section titled');
+	assert.ok(csecs[1]!.textContent.includes('1'), 'open-todo count');
+	assert.ok(hasText(csecs[2]!, '项目文件'), 'files section titled');
+	// Head click folds the body away (and back).
+	const tdHead = findByClass(csecs[1]!, 'dashboard-pmsec-csec-head')[0]!;
+	tdHead.click();
+	assert.ok(!csecs[1]!.hasClass('is-open'), 'section folds on head click');
+	tdHead.click();
+	assert.ok(csecs[1]!.hasClass('is-open'), 'section unfolds on second click');
 
-	assert.equal(findByClass(el, 'dashboard-pmsec-field--overdue').length, 1, 'past key date flagged overdue');
+	// Money and the invoice grid left the card (schema/monies moved to the
+	// board modal): neither renders in any size anymore.
+	assert.equal(findByClass(el, 'dashboard-pmsec-field').length, 0, 'invoice field grid gone from the card');
+	assert.equal(findByClass(el, 'dashboard-pmsec-money').length, 0, 'money strip gone from the card');
 
-	// Money strip: invoice footer with labels.
-	const money = findByClass(el, 'dashboard-pmsec-money');
-	assert.equal(money.length, 1, 'money strip rendered');
-	assert.ok(hasText(money[0]!, '¥12,000'), 'income value');
-	assert.ok(hasText(money[0]!, '尾款 30% 未收'), 'payment value');
-
-	// showMoney: false drops the strip (sections without any money); the
-	// labeled field grid and the foot row stay untouched.
 	{
 		const elM = new El('div');
 		renderPmSection(elM as unknown as HTMLElement, column({ ...config, showMoney: false }), app);
 		assert.equal(findByClass(elM, 'dashboard-pmsec-money').length, 0, 'money strip hidden by showMoney: false');
 		assert.equal(findByClass(elM, 'dashboard-pmsec-money-value').length, 0, 'no money values either');
-		assert.equal(findByClass(elM, 'dashboard-pmsec-field').length, 6, 'field grid unaffected');
-		assert.ok(hasText(elM, 'Acme'), 'field values still render');
+		assert.equal(findByClass(elM, 'dashboard-pmsec-cardsecs').length, 1, 'card-B sections unaffected');
 		assert.equal(findByClass(elM, 'dashboard-pmsec-foot-btn').length, 2, 'foot buttons unaffected');
 	}
 
@@ -239,26 +240,46 @@ const app = makeApp([
 	assert.equal(findByClass(el3, 'dashboard-toolbar-dropdown').length, 2, 'filter + sort dropdowns only');
 	assert.equal(findByClass(el3, 'dashboard-pmsec-size-toggle').length, 0, 'size toggle removed');
 	assert.ok(findByClass(el3, 'dashboard-pmsec-kanban-toggle').length === 1, 'kanban toggle present');
-	// N/A：丙无收入无尾款 → 两个 N/A
-	const cards3 = findByClass(el3, 'dashboard-pmsec-card');
-	const naCard = cards3.find(c => c.dataset.path === '项目/甲.md')!;
-	assert.equal(findByClass(naCard, 'dashboard-pmsec-money-value--na').length >= 0 ? findByClass(naCard, 'dashboard-pmsec-money-value--na').length : 0, findByClass(naCard, 'dashboard-pmsec-money-value--na').length, 'na values rendered');
 	// 分组视图渲染（直配）
 	const el4 = new El('div');
 	renderPmSection(el4 as unknown as HTMLElement, column({ ...config, groupView: 'blocks' }), app3);
 	const heads = findByClass(el4, 'dashboard-pmsec-grouphead').map(h => h.textContent);
 	assert.ok(heads.some(x => x.includes('数字花园')), 'named group head renders');
 	assert.ok(heads[heads.length - 1]!.includes('未分组'), 'ungrouped bucket last');
-	// 看板视图：横向列 + 强制紧凑卡（无字段无金额，有 intro/foot）
+	// 看板视图：横向列 + K1 列头；默认跟随卡片样式 = 全览卡（卡B），
+	// 手写 cardSize: compact 时回退紧凑卡（带 K1 徽标行）
 	const el5 = new El('div');
 	renderPmSection(el5 as unknown as HTMLElement, column({ ...config, groupView: 'kanban' }), app3);
 	assert.ok(findByClass(el5, 'dashboard-pmsec-kanban').length === 1, 'kanban board renders');
 	const kcols = findByClass(el5, 'dashboard-pmsec-kcol');
 	assert.ok(kcols.length >= 1, 'one column per group');
-	const cc = findByClass(el5, 'dashboard-pmsec-card')[0]!;
-	assert.equal(findByClass(el5, 'dashboard-pmsec-fields').length, 0, 'kanban cards are compact: no field grid');
-	assert.equal(findByClass(el5, 'dashboard-pmsec-money').length, 0, 'kanban cards are compact: no money strip');
-	assert.ok(findByClass(cc, 'dashboard-pmsec-intro').length === 1 && findByClass(cc, 'dashboard-pmsec-foot-actions').length === 1, 'kanban card keeps head + actions');
+	// 列头精简（Rae）：只有组名 + 数量，居左；无统计行、无进度条、无建卡按钮
+	const khead = findByClass(el5, 'dashboard-pmsec-grouphead')[0]!;
+	assert.equal(findByClass(khead, 'dashboard-pmsec-grouphead-stat').length, 0, 'stats row removed');
+	assert.ok(findByClass(khead, 'dashboard-pmsec-grouphead-bar').length === 0, 'completion hairline removed');
+	assert.ok(findByClass(khead, 'dashboard-pmsec-grouphead-add').length === 0, 'quick-add button removed');
+	assert.ok(findByClass(el5, 'dashboard-pmsec-kcol--newgroup').length === 1, 'board ends with the 新建分组 tile');
+	assert.equal(findByClass(el5, 'dashboard-pmsec-cardsecs').length, 3, 'kanban renders the full overview cards by default (three sections)');
+	assert.equal(findByClass(el5, 'dashboard-pmsec-kbadges').length, 0, 'no badge rows on the default kanban cards');
+	// 占位分组列：注册一个运行时分组后再渲染，应出现 ghost 列
+	{
+		pmAddExtraGroup('项目管理', '短期变现');
+		const el5b = new El('div');
+		renderPmSection(el5b as unknown as HTMLElement, column({ ...config, groupView: 'kanban' }), app3);
+		const ghosts = findByClass(el5b, 'dashboard-pmsec-kcol--ghost');
+		assert.equal(ghosts.length, 1, 'placeholder group renders its own column');
+		assert.ok(ghosts[0]!.textContent.includes('短期变现'), 'ghost column carries the group name');
+		assert.ok(findByClass(ghosts[0]!, 'dashboard-pmsec-grouphead-add').length === 1, 'ghost column has the remove button');
+	}
+	// 紧凑逃生口：cardSize: compact → 徽标行回来、卡B 分节消失
+	const el5b = new El('div');
+	renderPmSection(el5b as unknown as HTMLElement, column({ ...config, groupView: 'kanban', cardSize: 'compact' }), app3);
+	const ccb = findByClass(el5b, 'dashboard-pmsec-card')[0]!;
+	assert.equal(findByClass(el5b, 'dashboard-pmsec-cardsecs').length, 0, 'compact kanban: no card-B sections');
+	assert.equal(findByClass(el5b, 'dashboard-pmsec-money').length, 0, 'compact kanban: no money strip');
+	assert.ok(findByClass(ccb, 'dashboard-pmsec-kbadges').length === 1, 'compact card carries the K1 badge row');
+	assert.equal(findByClass(ccb, 'dashboard-pmsec-kbadge').length, 3, 'badges: open todos + milestones left + files');
+	assert.ok(findByClass(ccb, 'dashboard-pmsec-intro').length === 1 && findByClass(ccb, 'dashboard-pmsec-foot-actions').length === 1, 'kanban card keeps head + actions');
 	console.log('4 toolbar views: ok');
 }
 
@@ -338,10 +359,12 @@ const app = makeApp([
 	})();
 }
 
-// --- 8. Field schema (Rae, 2026-12-01): gating, label overrides, customs ----
+// --- 8. Field schema on the CARD (Rae, 2026-12-01): stage + intro gating ----
+// The invoice grid and money strip moved to the board modal (卡B redesign);
+// the schema's card-side surface is now the stage badge and the intro text.
 {
-	// Budget on the note for the custom field; rename 客户; hide 状态 and
-	// both money fields; stage badge + intro stay schema-controlled.
+	// Budget on the note for the custom field; hide 状态; disable stage + intro
+	// in the last variant.
 	const appF = makeApp([
 		{
 			file: fakeFile('项目/A官网.md'),
@@ -360,30 +383,11 @@ const app = makeApp([
 	];
 	const elF = new El('div');
 	renderPmSection(elF as unknown as HTMLElement, column({ ...config, fields }), appF);
-	// status dropped from the grid; client renamed; budget appended.
-	assert.equal(findByClass(elF, 'dashboard-pmsec-field').length, 6, 'disabled status drops out; custom budget joins');
-	// The card grid keeps its pre-schema row order (the schema gates and
-	// relabels; it does not reorder) — review 2026-12-01: per-face order.
-	assert.deepEqual(
-		findByClass(elF, 'dashboard-pmsec-field-label').map(el => el.textContent),
-		['甲方', '项目周期', '关键日期', '交付物摘要', '下一步', 'budget'],
-		'card rows keep the legacy order with customs last',
-	);
-	assert.ok(hasText(elF, '甲方'), 'label override renders');
-	assert.ok(!hasText(elF, '客户'), 'default client label replaced');
+	// No card-side invoice grid in any schema shape (board modal owns it now —
+	// verify-pm-fields-ui covers the modal's schema behavior).
+	assert.equal(findByClass(elF, 'dashboard-pmsec-field').length, 0, 'no invoice grid on cards under any schema');
 	assert.ok(!hasText(elF, '等客户素材'), 'disabled status value never renders');
-	assert.ok(hasText(elF, '30000'), 'custom field value renders');
-	// Both money fields disabled → strip gone entirely (showMoney default).
-	assert.equal(findByClass(elF, 'dashboard-pmsec-money').length, 0, 'fully-disabled money fields drop the strip');
-
-	// Only payment disabled: income block alone survives.
-	const paymentOff = fields.map(f => f.key === 'payment' ? { key: 'payment', enabled: false } : f)
-		.map(f => f.key === 'income' ? { key: 'income' } : f);
-	const elP = new El('div');
-	renderPmSection(elP as unknown as HTMLElement, column({ ...config, fields: paymentOff }), appF);
-	assert.equal(findByClass(elP, 'dashboard-pmsec-money').length, 1, 'strip survives with income enabled');
-	assert.ok(hasText(elP, '¥12,000'), 'income block present');
-	assert.ok(!hasText(elP, '尾款'), 'payment block hidden alone');
+	assert.ok(hasText(elF, '执行中'), 'enabled stage still badges');
 
 	// Stage + intro disabled: badge gone (board machinery untouched), intro
 	// text hidden while the reserved box keeps layout height.

@@ -19,11 +19,19 @@
  * Run: `npm run test:weread-progress`
  */
 import { strict as assert } from 'node:assert';
-import { parseShelf, progressDetailsFromGetProgress, progressFromGetProgress } from '../src/weread-service';
+import {
+	parseShelf,
+	parseShareInfo,
+	parseBooklists,
+	hasPayload,
+	progressDetailsFromGetProgress,
+	progressFromGetProgress,
+} from '../src/weread-service';
 import { generateDefaultMarkdown, parse, serialize } from '../src/parser';
 import type { WereadWidget } from '../src/types';
 import {
 	applyWereadProgressEntry,
+	applyWereadShareInfo,
 	filterWereadBooks,
 	groupWereadBooks,
 	mergeNotebookStats,
@@ -91,8 +99,8 @@ const now = Date.UTC(2026, 8, 9, 12);
 const facetShelf = parseShelf({
 	books: [
 		{ bookId: 'reading', title: 'Reading book', author: 'a', readPercent: 35, lastReadTime: now / 1000 - 2 * 86400 },
-		{ bookId: 'finished', title: 'Finished book', author: 'a', finishReading: 1, updateTime: now / 1000 - 15 * 86400 },
-		{ bookId: 'old', title: 'Old book', author: 'a', readPercent: 10, updateTime: now / 1000 - 60 * 86400 },
+		{ bookId: 'finished', title: 'Finished book', author: 'a', finishReading: 1, readUpdateTime: now / 1000 - 15 * 86400 },
+		{ bookId: 'old', title: 'Old book', author: 'a', readPercent: 10, readUpdateTime: now / 1000 - 60 * 86400 },
 		{ bookId: 'never', title: 'Never read', author: 'a' },
 	],
 	albums: [{ albumInfo: { albumId: 'audio', name: 'Audio title', authorName: 'speaker' } }],
@@ -103,6 +111,19 @@ assert.equal(facetShelf.find(b => b.bookId === 'reading')?.contentType, 'book', 
 assert.equal(facetShelf.find(b => b.bookId === 'audio')?.contentType, 'audio', 'albums[] -> audio');
 assert.equal(facetShelf.find(b => b.bookId === 'article')?.contentType, 'article', 'mp -> article');
 assert.equal(facetShelf.find(b => b.bookId === 'reading')?.lastReadTime, now - 2 * 86400_000, 'seconds timestamp -> milliseconds');
+// The shelf's `updateTime` is NOT a reading signal (live check 2026-12: it
+// outranked readUpdateTime for 54/58 books — re-orders and metadata syncs
+// bump it too), so a book touched only by updateTime counts as "never read"
+// and the recency facet stops lying.
+assert.equal(
+	facetShelf.find(b => b.bookId === 'finished')?.lastReadTime,
+	now - 15 * 86400_000,
+	'readUpdateTime is the last-read timestamp',
+);
+{
+	const onlyUpdate = parseShelf({ books: [{ bookId: 'u', title: 'Only updateTime', author: 'a', updateTime: now / 1000 }] });
+	assert.equal(onlyUpdate[0]?.lastReadTime, undefined, 'updateTime alone is not a reading timestamp');
+}
 
 const faceted = mergeNotebookStats(facetShelf, [
 	{ bookId: 'reading', noteCount: 3, bookmarkCount: 0, reviewCount: 0 },
@@ -136,35 +157,26 @@ assert.deepEqual(
 console.log('weread shelf facets: PASS');
 
 // ---------- 3b. enrichment targeting (rate-limit request budget) ----------
-// Only books whose progress the shelf cannot already answer get a
-// /book/getprogress call — the gateway rate limits that endpoint hard.
+// With the shareInfo pass applied first, ONLY the small reading subset gets
+// a /book/getprogress call — the gateway rate limits that endpoint hard, and
+// the whole-shelf burst is exactly what kept the limit armed before.
 assert.equal(
-	needsProgressFetch({ contentType: 'book', readingState: 'reading', readingTime: 3600 }),
+	needsProgressFetch({ contentType: 'book', readingState: 'reading' }),
 	true,
 	'actively reading book is fetched',
 );
 assert.equal(
-	needsProgressFetch({ contentType: 'book', readingState: 'reading', readingTime: 0 }),
-	true,
-	'book marked reading (dipped into) is fetched even without shelf reading time',
-);
-assert.equal(
-	needsProgressFetch({ contentType: 'book', readingState: 'finished', readingTime: 99999 }),
+	needsProgressFetch({ contentType: 'book', readingState: 'finished' }),
 	false,
-	'finished book (finishReading from shelf) needs no fetch',
+	'finished book needs no fetch',
 );
 assert.equal(
-	needsProgressFetch({ contentType: 'book', readingState: 'notStarted', readingTime: 0 }),
+	needsProgressFetch({ contentType: 'book', readingState: 'notStarted' }),
 	false,
 	'never-opened book needs no fetch',
 );
 assert.equal(
-	needsProgressFetch({ contentType: 'book', readingState: 'notStarted', readingTime: 120 }),
-	true,
-	'notStarted but has reading time (opened, no percent yet) is fetched',
-);
-assert.equal(
-	needsProgressFetch({ contentType: 'audio', readingState: 'reading', readingTime: 500 }),
+	needsProgressFetch({ contentType: 'audio', readingState: 'reading' }),
 	false,
 	'audio items carry no percent to fetch',
 );
@@ -174,6 +186,36 @@ assert.equal(
 	'article items carry no percent to fetch',
 );
 console.log('needsProgressFetch: PASS');
+
+// ---------- 3b'. account-level state truth (shareInfo) ----------
+// The shelf payload has NO progress fields; the /readdata/detail shareInfo
+// sets are the only authoritative 在读/已读 source (verified live 2026-12:
+// 58 shelf books = 读完 1 · 在读 4 · 未读 53, where the shelf alone showed
+// 1 · 0 · 57 — a book read to 95% rendered as 未读 0%).
+{
+	const share = { hadReadingBookIds: ['r1', 'r2', 'f1'], finishReadingBookIds: ['f1', 'f2'] };
+	const shelfBooks = [
+		{ bookId: 'r1', contentType: 'book' as const, readingState: 'notStarted' as const, progress: 0 },
+		{ bookId: 'r2', contentType: 'book' as const, readingState: 'notStarted' as const, progress: 0 },
+		{ bookId: 'f1', contentType: 'book' as const, readingState: 'notStarted' as const, progress: 0 },
+		{ bookId: 'f2', contentType: 'book' as const, readingState: 'notStarted' as const, progress: 0 },
+		{ bookId: 'u1', contentType: 'book' as const, readingState: 'notStarted' as const, progress: 0 },
+		// Shelf-side finished verdict survives (never downgraded).
+		{ bookId: 'sf', contentType: 'book' as const, readingState: 'finished' as const, progress: 100 },
+		// Non-book items untouched.
+		{ bookId: 'au', contentType: 'audio' as const, readingState: 'notStarted' as const, progress: 0 },
+	];
+	const patched = applyWereadShareInfo(shelfBooks, share);
+	assert.equal(patched.find(b => b.bookId === 'r1')?.readingState, 'reading', 'hadReading → reading');
+	assert.equal(patched.find(b => b.bookId === 'r2')?.readingState, 'reading', 'hadReading → reading (2nd)');
+	assert.equal(patched.find(b => b.bookId === 'f1')?.readingState, 'finished', 'finishReading → finished');
+	assert.equal(patched.find(b => b.bookId === 'f1')?.progress, 100, 'finished gets a full bar');
+	assert.equal(patched.find(b => b.bookId === 'f2')?.readingState, 'finished', 'finished without hadReading still finished');
+	assert.equal(patched.find(b => b.bookId === 'u1')?.readingState, 'notStarted', 'unlisted book stays notStarted');
+	assert.equal(patched.find(b => b.bookId === 'sf')?.readingState, 'finished', 'shelf finished verdict survives');
+	assert.equal(patched.find(b => b.bookId === 'au')?.readingState, 'notStarted', 'albums are not patched');
+	assert.equal(patched.find(b => b.bookId === 'r1')?.progress, 0, 'reading keeps its (pre-fetch) progress');
+}
 
 // ---------- 3c. cross-session progress store ----------
 // weread-progress.json: normalize junk safely, merge by newest fetch ts
@@ -256,5 +298,50 @@ assert.deepEqual(
 	'four facets and grouping survive save/reload',
 );
 console.log('weread config round-trip: PASS');
+
+// ---------- 5. account-level shareInfo + booklists parsing ----------
+{
+	const share = parseShareInfo({
+		shareInfo: {
+			hadReadingBookIds: ['a', 'b', 'c'],
+			finishReadingBookIds: ['a', 'b'],
+			hadReadingCount: 32,
+			finishReadingCount: 27,
+			totalReadingDay: 34,
+			notesCount: 19,
+		},
+	});
+	assert.ok(share, 'shareInfo parses');
+	assert.deepEqual(share!.hadReadingBookIds, ['a', 'b', 'c'], 'hadReading ids verbatim');
+	assert.equal(share!.finishReadingCount, 27, 'finish count kept');
+	assert.equal(share!.totalReadingDay, 34, 'reading days kept');
+	assert.equal(share!.notesCount, 19, 'note count kept');
+	assert.equal(parseShareInfo({}), null, 'missing shareInfo → null');
+	assert.equal(parseShareInfo({ shareInfo: {} }), null, 'empty shareInfo → null');
+
+	const lists = parseBooklists({
+		archive: [
+			{ archiveId: 'ar1', name: '产品书单', bookIds: ['b1', 'b2'], albumIds: ['a1'] },
+			{ archiveId: 'ar2' },
+			{ name: 'no id' },
+		],
+	});
+	assert.equal(lists.length, 1, 'malformed archives drop out');
+	assert.equal(lists[0]!.name, '产品书单', 'booklist name kept');
+	assert.deepEqual(lists[0]!.bookIds, ['b1', 'b2'], 'booklist members kept');
+	assert.deepEqual(lists[0]!.albumIds, ['a1'], 'booklist album members kept');
+	assert.deepEqual(parseBooklists({}), [], 'missing archive → empty');
+}
+
+// ---------- 6. payload-carrying upgrade notices are NON-blocking ----------
+// Observed live (2026-12, skill 1.0.6 out while the plugin pinned 1.0.5):
+// the gateway returns upgrade_info ALONGSIDE valid data. The old request()
+// threw on any upgrade_info, killing the whole render.
+assert.equal(hasPayload({ books: [{ bookId: 'x' }], upgrade_info: { version: '1.0.6' } }), true, 'data + notice → payload present');
+assert.equal(hasPayload({ upgrade_info: { message: '请升级至 1.0.6' } }), false, 'notice only → no payload');
+assert.equal(hasPayload({ upgrade_info: {}, errcode: 0, errmsg: '' }), false, 'envelope-only fields are not payload');
+assert.equal(hasPayload({ finished: [] }), false, 'empty arrays are not payload');
+assert.equal(hasPayload({ books: [] }), false, 'empty arrays are not payload (named)');
+assert.equal(hasPayload({}), false, 'empty object → no payload');
 
 console.log('weread progress: ALL PASS');

@@ -15,15 +15,15 @@ import type {
  *
  *   POST https://i.weread.qq.com/api/agent/gateway
  *   Authorization: Bearer wrk-...
- *   { "api_name": "/shelf/sync", "skill_version": "1.0.5", ...params }
+ *   { "api_name": "/shelf/sync", "skill_version": "1.0.6", ...params }
  *
  * Responses are wrapped as { ok, api_name, data }. We surface `data` and throw
- * on `data.errcode` / `data.upgrade_info` / non-ok. requestUrl bypasses CORS, so
- * this works on both desktop and mobile.
+ * on `data.errcode` / a payload-less `data.upgrade_info` / non-ok.
+ * requestUrl bypasses CORS, so this works on both desktop and mobile.
  */
 
 const GATEWAY_URL = 'https://i.weread.qq.com/api/agent/gateway';
-const SKILL_VERSION = '1.0.5';
+const SKILL_VERSION = '1.0.6';
 const MAX_RETRIES = 3;
 
 /**
@@ -91,6 +91,24 @@ export function resetLearnedSkillVersionForTests(): void {
 	learnedSkillVersion = null;
 }
 
+/**
+ * Does a gateway reply carry usable payload beyond the envelope fields
+ * (`upgrade_info` / `errcode` / `errmsg`)? An upgrade notice may arrive
+ * alongside real data; only a notice-only reply counts as blocking.
+ */
+export function hasPayload(data: unknown): boolean {
+	if (!data || typeof data !== 'object') return false;
+	for (const [key, value] of Object.entries(data as Record<string, unknown>)) {
+		if (key === 'upgrade_info' || key === 'errcode' || key === 'errmsg') continue;
+		if (value === null || value === undefined) continue;
+		if (Array.isArray(value) && value.length === 0) continue;
+		if (typeof value === 'object' && Object.keys(value).length === 0) continue;
+		if (typeof value === 'string' && value.trim() === '') continue;
+		return true;
+	}
+	return false;
+}
+
 /** Per-endpoint rate-limit cooldowns (circuit breaker state, app-session scope). */
 const cooldowns = new Map<string, number>();
 const RATE_LIMIT_COOLDOWN_MS = 5 * 60_000;
@@ -131,6 +149,11 @@ export interface WereadBook extends WereadFacetedBook {
 	lastReadTime?: number;
 	/** Top-level book category/genre, if present in the shelf payload. */
 	category?: string;
+	/** Web-reader link from the shelf payload ("在微信读书打开"). */
+	readerLink?: string;
+	/** Pinned / private shelf flags (rendering hints). */
+	isTop?: boolean;
+	secret?: boolean;
 }
 
 export interface WereadNotebook {
@@ -291,23 +314,24 @@ export class WereadClient {
 				const errPart = data['errmsg'] ?? data['errcode'];
 				throw new Error(`API:${typeof errPart === 'string' || typeof errPart === 'number' ? errPart : 'rejected'}`);
 			}
-			// Skill version too old. When the hint declares the required version,
-			// adopt it for the session and retry with the corrected body (the
-			// loop's attempt budget still applies); the section then heals itself
-			// instead of showing "skill needs upgrade" until the next plugin
-			// release. Otherwise carry the official message forward so the UI can
-			// show it instead of a bare "upgrade required".
+			// Skill version notice. Observed live (2026-12): the gateway returns
+			// `upgrade_info` alongside perfectly valid data when a newer skill
+			// version exists — it is a NON-blocking notice, not an error. Only
+			// treat it as blocking when the reply carries no usable payload
+			// (data holding nothing but the notice itself). In both cases adopt
+			// any declared version for the session; retry only when the reply
+			// was actually rejected, so data-carrying replies are never wasted.
 			const upgrade = data ? data['upgrade_info'] : undefined;
 			if (upgrade) {
 				const hint = parseSkillVersionHint(upgrade);
-				if (hint && hint !== effectiveSkillVersion() && attempt < MAX_RETRIES) {
-					learnedSkillVersion = hint;
-					continue;
+				if (hint && hint !== effectiveSkillVersion()) learnedSkillVersion = hint;
+				if (!hasPayload(data)) {
+					if (hint && attempt < MAX_RETRIES) continue;
+					const msg = typeof upgrade === 'object' && upgrade !== null
+						? (upgrade as Record<string, unknown>)['message']
+						: upgrade;
+					throw new Error(typeof msg === 'string' && msg ? `UPGRADE_REQUIRED:${msg}` : 'UPGRADE_REQUIRED');
 				}
-				const msg = typeof upgrade === 'object' && upgrade !== null
-					? (upgrade as Record<string, unknown>)['message']
-					: upgrade;
-				throw new Error(typeof msg === 'string' && msg ? `UPGRADE_REQUIRED:${msg}` : 'UPGRADE_REQUIRED');
 			}
 
 			this.cache.set(cacheKey, { ts: Date.now(), data });
@@ -319,6 +343,24 @@ export class WereadClient {
 	async fetchShelf(): Promise<WereadBook[]> {
 		const data = await this.request<{ books?: ShelfBookRaw[]; albums?: Array<Record<string, unknown>>; mp?: Record<string, unknown> }>('/shelf/sync');
 		return parseShelf(data);
+	}
+
+	/**
+	 * 书单 from the SAME /shelf/sync payload (same params → same response-cache
+	 * entry as fetchShelf, so this never costs a second request).
+	 */
+	async fetchBooklists(): Promise<WereadBooklist[]> {
+		const data = await this.request<{ archive?: Array<Record<string, unknown>> }>('/shelf/sync');
+		return parseBooklists(data);
+	}
+
+/**
+ * Account-level reading truth (在读/已读 sets) from /readdata/detail
+ * mode=overall. One request per TTL window; absent shareInfo → null.
+ */
+	async fetchShareInfo(): Promise<WereadShareInfo | null> {
+		const data = await this.request<Record<string, unknown>>('/readdata/detail', { mode: 'overall' });
+		return parseShareInfo(data);
 	}
 
 	/**
@@ -390,6 +432,11 @@ interface ShelfBookRaw {
 	updateTime?: number;
 	finishReadingTime?: number;
 	sort?: number;
+	/** Pinned / private shelf flags (0/1), plus the web-reader deep link. */
+	isTop?: number;
+	secret?: number;
+	readerLink?: string;
+	deepLink?: string;
 	[index: string]: unknown;
 }
 
@@ -468,32 +515,40 @@ export function parseShelf(data: { books?: ShelfBookRaw[]; albums?: Array<Record
 			progress,
 			readingState: deriveState(progress, finishedFlag),
 			contentType: 'book',
-			lastReadTime: latestTimestampMs(b.lastReadTime, b.readUpdateTime, b.updateTime, b.finishReadingTime, b.sort),
+			// `readUpdateTime` is the last READING timestamp. The old code took
+			// max(…, updateTime, sort), and the shelf bumps `updateTime` for
+			// non-reading reasons (re-order, metadata sync) — 54/58 books then
+			// looked "touched recently" and the recency facet lied. Keep the
+			// dedicated field only.
+			lastReadTime: latestTimestampMs(b.readUpdateTime, b.lastReadTime),
 			category,
 			readingTime: numOr(b.recordReadingTime ?? b.readingTime, 0),
+			readerLink: typeof b.readerLink === 'string' && b.readerLink ? b.readerLink : undefined,
+			isTop: b.isTop === 1,
+			secret: b.secret === 1,
 		});
 	}
 
-	// Audiobooks (albums): nested under albumInfo.
+	// Audiobooks (albums): nested under albumInfo; the listen timestamp lives
+	// in albumInfoExtra.lectureReadUpdateTime (albumInfo itself never carries
+	// one, which is why every album used to look never-touched).
 	for (const a of data.albums ?? []) {
 		const info = (a['albumInfo'] ?? {}) as Record<string, unknown>;
+		const extra = (a['albumInfoExtra'] ?? {}) as Record<string, unknown>;
 		const id = str(info['albumId']);
 		const title = str(info['name']);
 		if (!id || !title) continue;
+		const listenProgress = clampPct(numOr(extra['trackProgress'] ?? info['trackProgress'], 0));
+		const listenTs = latestTimestampMs(extra['lectureReadUpdateTime'], info['lectureReadUpdateTime']);
 		out.push({
 			bookId: id,
 			title,
 			author: str(info['authorName']),
 			cover: typeof info['cover'] === 'string' ? info['cover'] : undefined,
-			progress: 0,
-			readingState: 'notStarted',
+			progress: listenProgress,
+			readingState: listenProgress > 0 ? 'reading' : 'notStarted',
 			contentType: 'audio',
-			lastReadTime: latestTimestampMs(
-				a['lastReadTime'],
-				a['readUpdateTime'],
-				a['updateTime'],
-				info['updateTime'],
-			),
+			lastReadTime: listenTs,
 			category: 'Audiobook',
 		});
 	}
@@ -516,6 +571,99 @@ export function parseShelf(data: { books?: ShelfBookRaw[]; albums?: Array<Record
 	}
 
 	return out.filter(b => b.bookId.length > 0 && b.title.length > 0);
+}
+
+/** One 书单 (booklist / archive) from the shelf payload. */
+export interface WereadBooklist {
+	archiveId: string;
+	name: string;
+	bookIds: string[];
+	albumIds: string[];
+}
+
+/** Parse the shelf payload's `archive[]` (书单). Tolerates shape drift. */
+export function parseBooklists(data: { archive?: Array<Record<string, unknown>> }): WereadBooklist[] {
+	const out: WereadBooklist[] = [];
+	for (const raw of data.archive ?? []) {
+		const id = str(raw['archiveId']);
+		const name = str(raw['name']);
+		if (!id || !name) continue;
+		out.push({
+			archiveId: id,
+			name,
+			bookIds: Array.isArray(raw['bookIds']) ? (raw['bookIds'] as unknown[]).map(v => str(v)).filter(Boolean) : [],
+			albumIds: Array.isArray(raw['albumIds']) ? (raw['albumIds'] as unknown[]).map(v => str(v)).filter(Boolean) : [],
+		});
+	}
+	return out;
+}
+
+/**
+ * The /readdata/detail (mode=overall) account-level truth: which books the
+ * account has EVER read / finished. This is the only authoritative source for
+ * 在读/已读 — the shelf payload carries neither field, which is exactly why
+ * every unfinished book used to render as 未读 0%. The sets use the same
+ * bookIds as /shelf/sync (verified live), so membership is a plain lookup.
+ */
+export interface WereadShareInfo {
+	hadReadingBookIds: string[];
+	finishReadingBookIds: string[];
+	hadReadingCount: number;
+	finishReadingCount: number;
+	/** Effective reading days (server rule: >= 1 minute). */
+	totalReadingDay: number;
+	notesCount: number;
+}
+
+export function parseShareInfo(data: Record<string, unknown>): WereadShareInfo | null {
+	const raw = data['shareInfo'];
+	if (!raw || typeof raw !== 'object') return null;
+	const s = raw as Record<string, unknown>;
+	const ids = (v: unknown): string[] =>
+		Array.isArray(v) ? (v as unknown[]).map(x => str(x)).filter(Boolean) : [];
+	const hadReading = ids(s['hadReadingBookIds']);
+	const finishReading = ids(s['finishReadingBookIds']);
+	if (hadReading.length === 0 && finishReading.length === 0) return null;
+	return {
+		hadReadingBookIds: hadReading,
+		finishReadingBookIds: finishReading,
+		hadReadingCount: numOr(s['hadReadingCount'], hadReading.length),
+		finishReadingCount: numOr(s['finishReadingCount'], finishReading.length),
+		totalReadingDay: numOr(s['totalReadingDay'], 0),
+		notesCount: numOr(s['notesCount'], 0),
+	};
+}
+
+/**
+ * Session-scoped shareInfo memo shared by the shelf and stats widgets (both
+ * need the same account-level sets; the client's own 60s cache would still
+ * re-fire per widget on the periodic re-renders). Fresh for 24h — the sets
+ * move slowly. On failure the last known-good value stays memoized and the
+ * retry waits 5 minutes (a rate-limit ban lasts 30-60, so hammering is worse
+ * than slightly stale states).
+ */
+const SHARE_INFO_FRESH_MS = 24 * 60 * 60_000;
+const SHARE_INFO_RETRY_MS = 5 * 60_000;
+let shareInfoMemo: { ts: number; data: WereadShareInfo | null } | null = null;
+
+/** Test seam. */
+export function resetShareInfoMemoForTests(): void {
+	shareInfoMemo = null;
+}
+
+export async function fetchShareInfoMemo(client: WereadClient, force = false): Promise<WereadShareInfo | null> {
+	const now = Date.now();
+	if (!force && shareInfoMemo && now - shareInfoMemo.ts < SHARE_INFO_FRESH_MS) {
+		return shareInfoMemo.data;
+	}
+	try {
+		const data = await client.fetchShareInfo();
+		shareInfoMemo = { ts: now, data };
+	} catch {
+		// Keep the previous value (may be null) but back the retry off.
+		shareInfoMemo = { ts: now - SHARE_INFO_FRESH_MS + SHARE_INFO_RETRY_MS, data: shareInfoMemo?.data ?? null };
+	}
+	return shareInfoMemo.data;
 }
 
 function deriveState(progress: number, finishedFlag: boolean): WereadReadingState {

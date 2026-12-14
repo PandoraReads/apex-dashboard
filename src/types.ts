@@ -1230,6 +1230,27 @@ export interface PmSkill {
  *  project is a vault note (frontmatter `type: project`) under rootFolder —
  *  metadata on the card, the full editable "project board" in a modal. Work
  *  notes live in a per-project subfolder `<root>/<project name>/`. */
+/**
+ * Per-便利贴分区 overrides for where the section's memos and tasks land
+ * (Rae, 2026-12: the four global save/archive settings — memoSavePath,
+ * memoTemplatePath, taskArchiveTarget, taskArchivePath — become
+ * section-configurable). Every field OPTIONAL: unset = the global setting
+ * applies; both unset = the built-in default (memo folder = vault root,
+ * archive file = 归档/已完成.md, or the daily note when the target is
+ * daily). Empty strings count as unset and are dropped at save time.
+ */
+export interface StickyConfig {
+	/** Folder for this section's 备忘录「保存为笔记」('' = unset). */
+	memoFolder?: string;
+	/** Template note applied to this section's memo→note saves ('' = unset,
+	 *  falls back to the global template, then the built-in default). */
+	memoTemplate?: string;
+	/** Archive destination override: fixed file or today's daily note. */
+	taskArchiveTarget?: 'file' | 'daily';
+	/** Archive file path override (applies when the target is 'file'). */
+	taskArchivePath?: string;
+}
+
 export interface PmConfig {
 	viewMode?: 'cards' | 'gantt';
 	ganttScale?: 'day' | 'week' | 'month';
@@ -1429,6 +1450,9 @@ export interface DashboardColumn {
 	skillsConfig?: SkillsSectionConfig;
 	/** PM section config (sectionType 'pm'). */
 	pmConfig?: PmConfig;
+	/** Sticky (便利贴) section config (sectionType 'sticky'): per-section
+	 *  overrides for the memo/task save & archive paths. */
+	stickyConfig?: StickyConfig;
 	/** Notes (projects) sections: render the cover strip on cards. Default
 	 *  true; false reproduces the retired standalone 'notes' (无封面) section
 	 *  type, which migrates to projects + showCover:false at parse time.

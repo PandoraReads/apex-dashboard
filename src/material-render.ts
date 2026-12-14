@@ -31,6 +31,7 @@ import { MATERIAL_DROPZONE_CLASS, wireMaterialDrop } from './material-drop';
 import { wireMaterialFolderMove } from './material-dnd';
 import { DocCoverCache, defaultDocCoverResolver, type DocCover, type DocCoverResolver } from './material-covers';
 import type { MaterialFolderPage, MaterialLibraryConfig, MaterialSkillButton } from './types';
+import { recallUiPage, recallUiState, rememberUiPage, rememberUiState } from './ui-state';
 import {
 	assignWaterfall,
 	buildMaterialItems,
@@ -227,7 +228,7 @@ export function renderMaterialLibrary(
 	/** Favorites-only view toggle (heart button in the toolbar). */
 	let favoritesOnly = false;
 	let pageSize = 50;
-	let currentPage = 1;
+	let currentPage = recallUiPage('material#page');
 	const density: { value: MaterialDensity } = { value: readStoredDensity(app) };
 	/** Card look: 'plain' = cover-only tiles (the original style), 'polaroid'
 	 *  = Pin paper cards. Toolbar button flips it; persisted per device. */
@@ -259,6 +260,11 @@ export function renderMaterialLibrary(
 		cls: 'dashboard-library-search',
 		attr: { type: 'text', placeholder: t('library.searchPlaceholder') },
 	});
+	// Search + page survive the view's vault-event re-renders (deleting an
+	// asset must not wipe the filter mid-cleanup) — module state, per view.
+	const qKey = 'material#q';
+	const pageKey = 'material#page';
+	searchInput.value = recallUiState(qKey);
 
 	/** Type filter as ONE dropdown button (Rae): four always-visible pills spent
 	 *  a whole toolbar segment on a choice that changes rarely. The scope now
@@ -1821,6 +1827,8 @@ export function renderMaterialLibrary(
 		mountGroupRail([]);
 		const { page, items, totalPages } = paginateMaterial(sorted, currentPage, pageSize);
 		currentPage = page;
+		rememberUiPage(pageKey, currentPage);
+		currentPage = page;
 		for (const item of items) lastItems.set(item.path, item);
 		const opener = makeLightboxOpener(items);
 		renderTilesBlock(resultArea, items, opener);
@@ -1834,7 +1842,7 @@ export function renderMaterialLibrary(
 		}
 	}
 
-	searchInput.addEventListener('input', () => { currentPage = 1; render(); });
+	searchInput.addEventListener('input', () => { rememberUiState(qKey, searchInput.value.trim()); currentPage = 1; render(); });
 	sortSelect.addEventListener('change', () => {
 		sortBy = sortSelect.value as MaterialSortBy;
 		app.saveLocalStorage(SORT_STORAGE_KEY, sortBy);

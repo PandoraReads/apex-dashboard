@@ -1978,7 +1978,18 @@ export function renderDashboard(
 	}
 
 	for (const column of data.columns) {
-		const section = renderSection(column, callbacks, app, data, settings);
+		// Fail-visible (Rae): one broken section must not blank the whole
+		// board — the error card names the section and carries the message.
+		let section: HTMLElement;
+		try {
+			section = renderSection(column, callbacks, app, data, settings);
+		} catch (err) {
+			console.error(`[Dashboard] section "${column.name}" failed to render:`, err);
+			section = container.createDiv({ cls: 'dashboard-render-error' });
+			const message = err instanceof Error ? err.message : String(err);
+			section.createDiv({ cls: 'dashboard-render-error-title', text: `${t('renderer.renderFailed')} · ${column.name}` });
+			section.createEl('pre', { cls: 'dashboard-render-error-stack', text: message });
+		}
 		container.appendChild(section);
 	}
 
@@ -2414,6 +2425,18 @@ export function renderSection(column: DashboardColumn, callbacks: RenderCallback
 	// card seeded with its tasks); plain cards come from the type chooser
 	// (onCardAdd -> StickyCardTypeModal).
 	if (sectionType === 'sticky') {
+		// Per-section save/archive config (Rae): the gear opens the sticky
+		// config dialog (memo folder / template / archive target + path).
+		const configBtn = headerActions.createEl('button', {
+			cls: 'dashboard-section-add-btn',
+			attr: { 'aria-label': t('sticky.cfg.title') },
+		});
+		setIcon(configBtn, 'settings');
+		configBtn.addEventListener('click', () => {
+			const event = new CustomEvent('dashboard-library-config', { detail: { columnName: column.name }, bubbles: true });
+			el.dispatchEvent(event);
+		});
+
 		const archiveBtn = headerActions.createEl('button', {
 			cls: 'dashboard-section-add-btn',
 			attr: { 'aria-label': t('renderer.archiveTasks') },

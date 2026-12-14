@@ -1,10 +1,12 @@
 import { App, Notice, setIcon, TFile } from 'obsidian';
 import type { DashboardColumn, WereadConfig, WereadWidget } from './types';
 import { t } from './i18n';
-import { WereadClient, sharedWereadClient, wereadErrorMessage } from './weread-service';
+import { WereadClient, sharedWereadClient, wereadErrorMessage, fetchShareInfoMemo } from './weread-service';
+import type { WereadBooklist } from './weread-service';
 import { renderWereadStats } from './weread-stats';
 import {
 	applyWereadProgressEntry,
+	applyWereadShareInfo,
 	filterWereadBooks,
 	groupWereadBooks,
 	mergeNotebookStats,
@@ -42,6 +44,7 @@ export function renderWereadSection(
 	// Cross-session progress cache (weread-progress.json): after a restart,
 	// fresh persisted entries stand in for the getprogress burst entirely.
 	const store = getWereadProgressStore(app);
+	deskClient = client;
 	const host = el.createDiv({ cls: 'dashboard-weread-widgets' });
 	const pageState: Record<string, number> = {};
 
@@ -116,6 +119,14 @@ function drawShelf(content: HTMLElement, w: WereadWidget, books: WereadBookLike[
 	}
 
 	const groupBy = w.groupBy ?? 'readingState';
+	// The default grouping IS the new desk: state lanes mirror the shelf's
+	// physical layout (在读 → 未读 → 读完) and every other grouping keeps the
+	// legacy grouped-grid path for the users who picked it.
+	if (groupBy === 'readingState') {
+		void renderShelfDesk(content, w, books);
+		return;
+	}
+
 	const orderedBooks = groupWereadBooks(books, groupBy).flatMap(group => group.books);
 	const pageSize = computeShelfCapacity(content);
 	// If the page size changed (window/section resized), start from page 1 so
@@ -143,6 +154,324 @@ function drawShelf(content: HTMLElement, w: WereadWidget, books: WereadBookLike[
 	}
 }
 
+// ── The desk (书架): state lanes over the physical shelf metaphor ────────────
+
+/** UI state of one desk render (chips / search / category / expansion). */
+interface DeskState {
+	filter: 'all' | 'reading' | 'notStarted' | 'finished' | 'audio';
+	query: string;
+	category: string;
+	expanded: boolean;
+}
+const deskStates = new Map<string, DeskState>();
+
+/** The section's client, injected by renderWereadSection for the desk's async
+ *  needs (account-lifetime line, 书单). WereadClients are shared per key, so a
+ *  single slot covers every weread section in the app. */
+let deskClient: WereadClient;
+/** Memoized account-lifetime caption so re-renders don't flash empty. */
+let deskAccText = '';
+/** 书单 cache for the desk lane (same /shelf/sync payload → client-cached). */
+let booklistsCache: WereadBooklist[] = [];
+
+const byRecency = (a: WereadBookLike, b: WereadBookLike): number => (b.lastReadTime ?? 0) - (a.lastReadTime ?? 0);
+
+/**
+ * The desk layout (design sample C「书架」): a state-chip toolbar with search
+ * and the account-lifetime line, then one lane per state — the books stand on
+ * a shelf and the reading lane's WATER LEVEL is the progress. 53 unread books
+ * become one horizontally scrollable lane with category chips instead of a
+ * wall of 0% cards; 听书 and 书单 get their own lanes at the bottom.
+ */
+async function renderShelfDesk(content: HTMLElement, w: WereadWidget, books: WereadBookLike[]): Promise<void> {
+	const client = deskClient;
+	// 书单 rides the same /shelf/sync payload (client-cached) — free on re-renders.
+	if (client) {
+		try { booklistsCache = await client.fetchBooklists(); } catch { /* keep the previous lists */ }
+	}
+	const state = deskStates.get(w.id) ?? { filter: 'all', query: '', category: '', expanded: false };
+
+	const audio = books.filter(b => b.contentType === 'audio').sort(byRecency);
+	const bks = books.filter(b => b.contentType === 'book');
+	const reading = bks.filter(b => b.readingState === 'reading').sort(byRecency);
+	const finished = bks.filter(b => b.readingState === 'finished').sort(byRecency);
+	const unread = bks.filter(b => b.readingState === 'notStarted').sort(byRecency);
+	const match = (b: WereadBookLike): boolean =>
+		!state.query
+		|| b.title.toLowerCase().includes(state.query)
+		|| b.author.toLowerCase().includes(state.query);
+
+	const draw = (): void => {
+		content.empty();
+		const desk = content.createDiv({ cls: 'dashboard-weread-desk' });
+
+		// Toolbar: state chips (with counts), search, account-lifetime line.
+		const bar = desk.createDiv({ cls: 'dashboard-weread-desk-bar' });
+		const chips = bar.createDiv({ cls: 'dashboard-weread-desk-chips' });
+		const chip = (key: DeskState['filter'], label: string, count: number): void => {
+			const btn = chips.createEl('button', {
+				cls: 'dashboard-weread-desk-chip' + (state.filter === key ? ' is-on' : ''),
+				attr: { type: 'button', 'aria-pressed': String(state.filter === key) },
+			});
+			btn.createSpan({ text: label });
+			btn.createSpan({ cls: 'dashboard-weread-desk-chip-n', text: String(count) });
+			btn.addEventListener('click', () => { state.filter = state.filter === key ? 'all' : key; draw(); });
+		};
+		chip('all', t('weread.allBooks'), books.length);
+		chip('reading', t('weread.progressReading'), reading.length);
+		chip('finished', t('weread.progressFinished'), finished.length);
+		chip('notStarted', t('weread.progressNotStarted'), unread.length);
+		if (audio.length > 0) chip('audio', t('weread.contentAudio'), audio.length);
+
+		const search = bar.createDiv({ cls: 'dashboard-weread-desk-search' });
+		setIcon(search.createSpan({ cls: 'dashboard-weread-desk-search-icon' }), 'search');
+		const input = search.createEl('input', {
+			cls: 'dashboard-weread-desk-search-input',
+			attr: { type: 'text', placeholder: t('weread.searchShelf'), 'aria-label': t('weread.searchShelf') },
+		});
+		input.value = state.query;
+		input.addEventListener('input', () => {
+			state.query = input.value.trim().toLowerCase();
+			draw();
+			// draw() rebuilt the DOM — put the caret back into the fresh input.
+			content.querySelector<HTMLInputElement>('.dashboard-weread-desk-search-input')?.focus();
+		});
+
+		// Account-lifetime counters — a DIFFERENT scope from the shelf (27 of
+		// the 32 read books have left the shelf), so it must be labelled apart.
+		const acc = bar.createDiv({ cls: 'dashboard-weread-desk-acc', attr: { 'data-acc': w.id } });
+		if (deskAccText) acc.setText(deskAccText);
+		else void fetchShareInfoMemo(client).then(share => {
+			if (!share) return;
+			deskAccText = t('weread.accLine', { had: String(share.hadReadingCount), done: String(share.finishReadingCount) });
+			const el = content.querySelector<HTMLElement>(`[data-acc="${w.id}"]`);
+			if (el) el.setText(deskAccText);
+		});
+
+		// Lane visibility follows the chip filter (a second click clears it).
+		const lanes: Array<() => void> = [];
+		if (state.filter === 'all' || state.filter === 'reading') lanes.push(() => renderReadingLane(desk, reading.filter(match)));
+		if (state.filter === 'all' || state.filter === 'notStarted') lanes.push(() => renderUnreadLane(desk, w, unread.filter(match), state, draw));
+		if (state.filter === 'all' || state.filter === 'finished') lanes.push(() => renderFinishedLane(desk, finished.filter(match)));
+		if (state.filter === 'all' || state.filter === 'audio') lanes.push(() => renderAudioLane(desk, audio.filter(match)));
+		for (const lane of lanes) lane();
+		if (state.filter === 'all' && booklistsCache.length > 0) renderBooklistsLane(desk, w, booklistsCache, books);
+
+		if (lanes.length === 0) renderHint(desk, t('weread.empty'), '');
+	};
+	draw();
+}
+
+/** Book cover. Progress is NOT painted on the cover (Rae: 水位盖住封面不好
+ *  看) — {@link deskProgress} renders bar + percent under the book instead.
+ *  Click opens the book in WeRead (readerLink). */
+function deskCover(parent: HTMLElement, book: WereadBookLike, size: 'md' | 'sm'): HTMLElement {
+	const cover = parent.createDiv({ cls: `dashboard-weread-desk-cover dashboard-weread-desk-cover--${size}` });
+	if (book.cover) cover.style.backgroundImage = `url("${book.cover}")`;
+	else cover.addClass('dashboard-weread-desk-cover--placeholder');
+	cover.createDiv({ cls: 'dashboard-weread-desk-cover-title', text: book.title });
+	if (book.readingState === 'finished') {
+		cover.createDiv({ cls: 'dashboard-weread-desk-flag dashboard-weread-desk-flag--done', text: t('weread.progressFinished') });
+	}
+	if (book.secret) cover.createDiv({ cls: 'dashboard-weread-desk-flag dashboard-weread-desk-flag--secret', text: '私' });
+	return cover;
+}
+
+/** Progress bar + percent UNDER every book (Rae: 所有书籍都显示进度条，未开
+ *  始的就是 0%) — replaces the cover water level. */
+function deskProgress(parent: HTMLElement, book: WereadBookLike): void {
+	if (book.contentType !== 'book') return;
+	const pct = Math.round(Math.max(0, Math.min(100, book.progress)));
+	const row = parent.createDiv({ cls: 'dashboard-weread-desk-progress' });
+	row.createDiv({ cls: 'dashboard-weread-desk-progress-bar' })
+		.createDiv({ cls: 'dashboard-weread-desk-progress-fill' })
+		.style.width = `${pct}%`;
+	row.createSpan({ cls: 'dashboard-weread-desk-progress-pct', text: `${pct}%` });
+}
+
+function openInWeread(book: WereadBookLike): void {
+	if (!book.readerLink) return;
+	window.open(book.readerLink, '_blank');
+}
+
+function wireBookClick(card: HTMLElement, book: WereadBookLike): void {
+	if (!book.readerLink) return;
+	card.addClass('is-linkable');
+	card.setAttribute('title', t('weread.openInWeread'));
+	card.addEventListener('click', () => openInWeread(book));
+}
+
+/** 正在阅读 lane — md covers, water level = progress, most recent first. */
+function renderReadingLane(desk: HTMLElement, books: WereadBookLike[]): void {
+	if (books.length === 0) return;
+	const lane = desk.createDiv({ cls: 'dashboard-weread-desk-lane' });
+	const head = lane.createDiv({ cls: 'dashboard-weread-desk-lane-head' });
+	const pill = head.createDiv({ cls: 'dashboard-weread-desk-pill dashboard-weread-desk-pill--reading' });
+	pill.createSpan({ cls: 'dashboard-weread-desk-pill-dot' });
+	pill.createSpan({ text: t('weread.progressReading') });
+	head.createSpan({ cls: 'dashboard-weread-desk-lane-n', text: String(books.length) });
+	head.createSpan({ cls: 'dashboard-weread-desk-lane-hint', text: t('weread.deskWaterHint') });
+	const shelf = lane.createDiv({ cls: 'dashboard-weread-desk-shelf' });
+	for (const book of books) {
+		const cell = shelf.createDiv({ cls: 'dashboard-weread-desk-cell' });
+		deskCover(cell, book, 'md');
+		cell.createDiv({ cls: 'dashboard-weread-desk-cell-name', text: book.title });
+		deskProgress(cell, book);
+		wireBookClick(cell, book);
+	}
+}
+
+/** 尚未阅读 lane — small spines behind category chips; the long tail stays one
+ *  scrollable shelf with a「其余 n 本」expander instead of flooding the board. */
+function renderUnreadLane(desk: HTMLElement, w: WereadWidget, books: WereadBookLike[], state: DeskState, redraw: () => void): void {
+	if (books.length === 0) return;
+	const lane = desk.createDiv({ cls: 'dashboard-weread-desk-lane' });
+	const head = lane.createDiv({ cls: 'dashboard-weread-desk-lane-head' });
+	const pill = head.createDiv({ cls: 'dashboard-weread-desk-pill' });
+	pill.createSpan({ text: t('weread.progressNotStarted') });
+	head.createSpan({ cls: 'dashboard-weread-desk-lane-n', text: String(books.length) });
+
+	// Category chips (counts over the whole unread set; one active at a time).
+	const cats = new Map<string, number>();
+	for (const b of books) cats.set(b.category ?? '', (cats.get(b.category ?? '') ?? 0) + 1);
+	const catList = [...cats.entries()].filter(([name]) => name).sort((a, b) => b[1] - a[1]);
+	if (catList.length > 1) {
+		const catChips = head.createDiv({ cls: 'dashboard-weread-desk-cats' });
+		const catChip = (key: string, label: string, count?: number): void => {
+			const btn = catChips.createEl('button', {
+				cls: 'dashboard-weread-desk-cat' + (state.category === key ? ' is-on' : ''),
+				attr: { type: 'button' },
+			});
+			btn.createSpan({ text: label });
+			if (count !== undefined) btn.createSpan({ cls: 'dashboard-weread-desk-chip-n', text: String(count) });
+			btn.addEventListener('click', () => { state.category = state.category === key ? '' : key; redraw(); });
+		};
+		catChip('', t('weread.allBooks'));
+		for (const [name, count] of catList.slice(0, 8)) catChip(name, name, count);
+	}
+
+	const filtered = state.category ? books.filter(b => (b.category ?? '') === state.category) : books;
+	const SHELF_LIMIT = 40;
+	const shown = state.expanded ? filtered : filtered.slice(0, SHELF_LIMIT);
+	const shelf = lane.createDiv({ cls: 'dashboard-weread-desk-shelf dashboard-weread-desk-shelf--dim' });
+	for (const book of shown) {
+		const cell = shelf.createDiv({ cls: 'dashboard-weread-desk-cell' });
+		deskCover(cell, book, 'md');
+		cell.createDiv({ cls: 'dashboard-weread-desk-cell-name', text: book.title });
+		wireBookClick(cell, book);
+	}
+	if (filtered.length > SHELF_LIMIT && !state.expanded) {
+		const more = lane.createEl('button', {
+			cls: 'dashboard-weread-desk-more',
+			attr: { type: 'button' },
+		});
+		more.createSpan({ text: t('weread.restBooks', { count: String(filtered.length - SHELF_LIMIT) }) });
+		more.createSpan({ cls: 'dashboard-weread-desk-more-hint', text: catList.slice(0, 6).map(([n, c]) => `${n} ${c}`).join(' · ') });
+		more.addEventListener('click', () => { state.expanded = true; redraw(); });
+	}
+}
+
+/** 已读完 lane — shelf members only; the account's other finishes are noted
+ *  so the two scopes (书架内 vs 账号累计) never read as contradictory. */
+function renderFinishedLane(desk: HTMLElement, books: WereadBookLike[]): void {
+	if (books.length === 0) return;
+	const lane = desk.createDiv({ cls: 'dashboard-weread-desk-lane' });
+	const head = lane.createDiv({ cls: 'dashboard-weread-desk-lane-head' });
+	const pill = head.createDiv({ cls: 'dashboard-weread-desk-pill dashboard-weread-desk-pill--done' });
+	pill.createSpan({ text: t('weread.progressFinished') });
+	head.createSpan({ cls: 'dashboard-weread-desk-lane-n', text: String(books.length) });
+	head.createSpan({ cls: 'dashboard-weread-desk-lane-hint', text: t('weread.shelfOnlyHint') });
+	const shelf = lane.createDiv({ cls: 'dashboard-weread-desk-shelf' });
+	for (const book of books) {
+		const cell = shelf.createDiv({ cls: 'dashboard-weread-desk-cell' });
+		deskCover(cell, book, 'md');
+		cell.createDiv({ cls: 'dashboard-weread-desk-cell-name', text: book.title });
+		wireBookClick(cell, book);
+	}
+}
+
+/** 听书 lane — albums carry a listen timestamp, not a page percent, so the
+ *  caption is "最近收听 <relative time>" instead of a fake bar. */
+function renderAudioLane(desk: HTMLElement, albums: WereadBookLike[]): void {
+	if (albums.length === 0) return;
+	const lane = desk.createDiv({ cls: 'dashboard-weread-desk-lane' });
+	const head = lane.createDiv({ cls: 'dashboard-weread-desk-lane-head' });
+	const pill = head.createDiv({ cls: 'dashboard-weread-desk-pill dashboard-weread-desk-pill--audio' });
+	setIcon(pill.createSpan({ cls: 'dashboard-weread-desk-pill-icon' }), 'headphones');
+	pill.createSpan({ text: t('weread.contentAudio') });
+	head.createSpan({ cls: 'dashboard-weread-desk-lane-n', text: String(albums.length) });
+	const shelf = lane.createDiv({ cls: 'dashboard-weread-desk-shelf' });
+	for (const album of albums) {
+		const cell = shelf.createDiv({ cls: 'dashboard-weread-desk-cell' });
+		deskCover(cell, album, 'md');
+		cell.createDiv({ cls: 'dashboard-weread-desk-cell-name', text: album.title });
+		const meta = cell.createDiv({ cls: 'dashboard-weread-desk-cell-meta' });
+		meta.setText(album.lastReadTime ? t('weread.listened', { when: relativeDay(album.lastReadTime) }) : '—');
+	}
+}
+
+/** 书单 lane — the shelf payload's archive[]; stacks show the member covers
+ *  that are actually on the shelf, click expands the member grid inline. */
+async function renderBooklistsLane(desk: HTMLElement, w: WereadWidget, lists: WereadBooklist[], books: WereadBookLike[]): Promise<void> {
+	if (lists.length === 0) return;
+	const byId = new Map(books.map(b => [b.bookId, b]));
+	const lane = desk.createDiv({ cls: 'dashboard-weread-desk-lane' });
+	const head = lane.createDiv({ cls: 'dashboard-weread-desk-lane-head' });
+	const pill = head.createDiv({ cls: 'dashboard-weread-desk-pill dashboard-weread-desk-pill--list' });
+	setIcon(pill.createSpan({ cls: 'dashboard-weread-desk-pill-icon' }), 'list');
+	pill.createSpan({ text: t('weread.booklists') });
+	head.createSpan({ cls: 'dashboard-weread-desk-lane-n', text: String(lists.length) });
+	const shelf = lane.createDiv({ cls: 'dashboard-weread-desk-shelf' });
+	for (const list of lists) {
+		const members = [...list.bookIds, ...list.albumIds].map(id => byId.get(id)).filter((b): b is WereadBookLike => !!b);
+		const readCount = members.filter(b => b.readingState !== 'notStarted').length;
+		const cell = shelf.createDiv({ cls: 'dashboard-weread-desk-booklist' });
+		const stack = cell.createDiv({ cls: 'dashboard-weread-desk-stack' });
+		for (const member of members.slice(0, 4)) {
+			const mini = stack.createDiv({ cls: `dashboard-weread-desk-cover dashboard-weread-desk-cover--${members.length > 2 ? 'xs' : 'sm'}` });
+			if (member.cover) mini.style.backgroundImage = `url("${member.cover}")`;
+			else mini.addClass('dashboard-weread-desk-cover--placeholder');
+		}
+		if (members.length === 0) setIcon(stack, 'layers');
+		cell.createDiv({ cls: 'dashboard-weread-desk-cell-name', text: list.name });
+		cell.createDiv({
+			cls: 'dashboard-weread-desk-cell-meta',
+			text: t('weread.booklistMeta', { books: String(list.bookIds.length + list.albumIds.length), read: String(readCount) }),
+		});
+		if (members.length > 0) {
+			let expanded = false;
+			const grid = lane.createDiv({ cls: 'dashboard-weread-desk-listgrid is-hidden' });
+			cell.addEventListener('click', () => {
+				expanded = !expanded;
+				if (expanded && grid.dataset.loaded !== 'true') {
+					grid.dataset.loaded = 'true';
+					for (const member of members) {
+						const item = grid.createDiv({ cls: 'dashboard-weread-desk-cell' });
+						deskCover(item, member, 'sm');
+						item.createDiv({ cls: 'dashboard-weread-desk-cell-name', text: member.title });
+						deskProgress(item, member);
+						wireBookClick(item, member);
+					}
+				}
+				grid.toggleClass('is-hidden', !expanded);
+			});
+		}
+	}
+}
+
+/** 「n 天前」-style relative day label for listen/list timestamps. */
+function relativeDay(ts: number): string {
+	const now = new Date();
+	const d = new Date(ts);
+	const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+	const startThat = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+	const days = Math.round((startToday - startThat) / 86_400_000);
+	if (days <= 0) return t('weread.dayToday');
+	if (days === 1) return t('weread.dayYesterday');
+	if (days < 30) return t('weread.dayAgo', { n: String(days) });
+	return `${d.getMonth() + 1}-${d.getDate()}`;
+}
+
 /**
  * Estimate how many book cards fit the section right now: columns from the
  * section's actual width, rows from its max-height (the drag-resized value or
@@ -168,17 +497,18 @@ function renderHint(content: HTMLElement, title: string, hint: string): void {
 }
 
 /**
- * Fetch per-book progress (concurrency-limited) and set progress + readingState.
- * A shelf-side `finished` verdict (finishReading) survives: getprogress reports
- * the last reading position, which can sit below 100 even for finished books.
+ * Make every shelf book's state + progress trustworthy.
  *
- * Request budget: only books whose progress the shelf cannot already answer
- * (see needsProgressFetch) are fetched, a fresh persisted entry (cross-session
- * cache) stands in for the call unless `force`, and the first RATE_LIMITED
- * aborts the remaining batches — every request during a gateway ban extends
- * it, so the circuit breaker in WereadClient plus this stop keep re-renders
- * from feeding the ban. Aborted books fall back to any (even stale) persisted
- * entry, then shelf-derived values.
+ * 1) ACCOUNT-LEVEL TRUTH FIRST — one memoized /readdata/detail (mode=overall)
+ *    call returns which books the account has ever read / finished. The shelf
+ *    payload itself carries NO progress fields, so without this pass every
+ *    unfinished book rendered as 未读 0% (including books read to 95%).
+ * 2) PAGE-LEVEL PRECISION — only the (small) reading subset identified by
+ *    that pass gets a /book/getprogress call, so the request budget stays
+ *    orders of magnitude below the old whole-shelf burst.
+ * 3) NOTHING GETS DROPPED — a rate-limited batch leaves its books on their
+ *    shareInfo/shelf state, and fetched entries persist PER BATCH, so a ban
+ *    mid-run keeps everything collected so far.
  */
 async function enrichProgress(
 	client: WereadClient,
@@ -187,49 +517,52 @@ async function enrichProgress(
 	force = false,
 ): Promise<WereadBookLike[]> {
 	await store.load();
-	const enriched: WereadBookLike[] = [];
+	let current = books;
+	try {
+		const share = await fetchShareInfoMemo(client, force);
+		if (share) current = applyWereadShareInfo(books, share);
+	} catch {
+		// shareInfo unavailable — shelf flags + persisted entries still work
+	}
+
+	const targets = current.filter(needsProgressFetch);
 	const fetched: Record<string, WereadProgressEntry> = {};
 	const limit = 8;
 	let rateLimited = false;
-	for (let i = 0; i < books.length && !rateLimited; i += limit) {
-		const batch = books.slice(i, i + limit);
-		const next = await Promise.all(batch.map(async (book): Promise<WereadBookLike> => {
-			if (!needsProgressFetch(book)) return book;
+	for (let i = 0; i < targets.length && !rateLimited; i += limit) {
+		await Promise.all(targets.slice(i, i + limit).map(async book => {
 			if (!force) {
 				const cached = store.freshEntry(book.bookId);
-				if (cached) return applyWereadProgressEntry(book, cached);
+				if (cached) {
+					fetched[book.bookId] = cached;
+					return;
+				}
 			}
 			try {
 				const details = await client.fetchProgressDetails(book.bookId);
-				const readingState = details.progress >= 100 || book.readingState === 'finished'
-					? 'finished'
-					: details.progress > 0 ? 'reading' : 'notStarted';
 				fetched[book.bookId] = {
 					progress: details.progress,
-					readingState,
+					readingState: details.progress >= 100 || book.readingState === 'finished'
+						? 'finished'
+						: 'reading',
 					readingTime: details.readingTime,
 					lastReadTime: details.lastReadTime,
 					ts: Date.now(),
-				};
-				return {
-					...book,
-					progress: details.progress,
-					readingState,
-					readingTime: details.readingTime ?? book.readingTime,
-					lastReadTime: details.lastReadTime ?? book.lastReadTime,
 				};
 			} catch (err) {
 				if (err instanceof Error && err.message === 'RATE_LIMITED') rateLimited = true;
 				// A stale persisted entry still beats a blank shelf bar.
 				const stale = store.entry(book.bookId);
-				return stale ? applyWereadProgressEntry(book, stale) : book;
+				if (stale) fetched[book.bookId] = stale;
 			}
 		}));
-		enriched.push(...next);
-		if (!rateLimited && i + limit < books.length) await sleepMs(200);
+		store.put(fetched);
+		if (!rateLimited && i + limit < targets.length) await sleepMs(200);
 	}
-	store.put(fetched);
-	return enriched;
+	return current.map(book => {
+		const entry = fetched[book.bookId];
+		return entry ? applyWereadProgressEntry(book, entry) : book;
+	});
 }
 
 function sleepMs(ms: number): Promise<void> {
@@ -493,6 +826,9 @@ type WereadBookLike = {
 	noteCount?: number;
 	bookmarkCount?: number;
 	reviewCount?: number;
+	/** Web-reader link ("在微信读书打开") + private-shelf flag. */
+	readerLink?: string;
+	secret?: boolean;
 };
 type WereadNotebookLike = { bookId: string; title: string; author: string; noteCount: number; bookmarkCount: number; reviewCount: number };
 type WereadBookmarkLike = { bookId: string; chapterUid?: number; markText: string };

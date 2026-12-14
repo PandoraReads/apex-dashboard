@@ -1,18 +1,23 @@
 import { renderPmGantt } from './pm-gantt-section';
-import { App, Notice, setIcon } from 'obsidian';
+import { App, Notice, setIcon, TFile } from 'obsidian';
 import type { DashboardColumn } from './types';
 import { t } from './i18n';
 import { captureScrollStates, restoreScrollStates } from './scroll-preserve';
 import {
 	collectPmProjects, orderPmProjects, pmField, pmGroupName, pmIncome, pmCycleText, pmKeyDate, isKeyDateOverdue,
 	pmStageColor, sortPmProjects, pmFieldEnabled, pmFieldLabelOr, pmFaceFields, pmRawField,
+	pmLinkedFiles, parseProjectBody, projectFolderFilesCached, insertProjectTask,
 	type PmBuiltInField, type PmProject,
 } from './pm-model';
 import { createToolbarDropdown, type ToolbarDropdownItem } from './toolbar-dropdown';
 import {
 	PmBoardModal, createPmWorkNote, archivePmProject, deletePmProject,
-	dispatchPmSkill, pmSkillVars,
+	dispatchPmSkill, pmSkillVars, notifyPmChanged,
 } from './pm-board-modal';
+import { toggleTaskLine } from './pipeline-model';
+import { locateScheduleTask } from './pm-schedule';
+import { iconForExtension } from './file-types';
+import { openVaultFile } from './open-file';
 
 /**
  * PM section renderer: a flat list of project cards (one per note) with the
@@ -176,20 +181,19 @@ export function renderPmSection(
 		kanbanToggle.addEventListener('click', () => {
 			savePrefs({ groupView: cfg.groupView === 'kanban' ? undefined : 'kanban' });
 		});
-		// Card size is GONE as a control (Rae): kanban view always renders
-		// compact cards; flat/stacked stay full. The WHOLE row packs RIGHT
-		// (Rae, final): count first, then the controls, all flush right.
+		// Card size rides the config again (overview default, compact via the
+		// parse-level setting). The WHOLE row packs RIGHT (Rae, final): count
+		// first, then the controls, all flush right.
 		toolbar.prepend(countPill);
 
-		// Belt-and-braces: strip cardSize here — the in-memory config (set via
-		// updatePmConfig before any parse round-trip) could still carry the
-		// retired value. Only the kanban branch re-injects compact.
+		// Belt-and-braces gone: cardSize is a first-class parse-level setting
+		// again (compact = the tight cards, everywhere; default = overview).
 		// Progressive render (library idiom): first PM_PAGE_SIZE cards, then a
 		// load-more pill — a section with 100+ projects must not build every
 		// card up front.
 		const limit = pmRenderLimits.get(column.name) ?? PM_PAGE_SIZE;
 		const visible = lastProjects.slice(0, limit);
-		renderProjectList(content, visible, app, { ...cfg, cardSize: undefined }, column.name);
+		renderProjectList(content, visible, app, cfg, column.name);
 		if (lastProjects.length > limit) {
 			const more = content.createDiv({
 				cls: 'dashboard-library-load-more',
@@ -223,22 +227,175 @@ function renderKanbanGroups(
 	}
 	const names = [...buckets.keys()].filter(n => n).sort((a, b) => a.localeCompare(b));
 	if (buckets.has('')) names.push('');
-	const board = el.createDiv({ cls: 'dashboard-pmsec-kanban' });
-	if (projects.length === 0) return;
-	for (const name of names) {
-		const members = buckets.get(name)!;
-		const col = board.createDiv({ cls: 'dashboard-pmsec-kcol' });
-		const head = col.createDiv({ cls: 'dashboard-pmsec-grouphead' });
-		head.createSpan({ cls: 'dashboard-pmsec-grouphead-name', text: name || t('pm.ungroupedGroup') });
-		head.createSpan({ cls: 'dashboard-pmsec-grouphead-count', text: String(members.length) });
-		const list = col.createDiv({ cls: 'dashboard-pmsec-list dashboard-pmsec-list--col dashboard-pmsec-list--compact' });
-		list.dataset.pmList = columnName;
-		const kanbanCfg = { ...cfg, cardSize: 'compact' as const };
-		for (const project of members) {
-			renderProjectCard(list, project, app, kanbanCfg, el, columnName);
-		}
-		wirePmListDrop(list, el, columnName);
+	// Runtime placeholder groups (新建分组): rendered even with no members,
+	// so a card can be dragged into them; they persist only once a member
+	// lands (groups are DERIVED from the cards' `group` field — nothing else
+	// stores them), and disappear on reload while still empty.
+	const extras = pmExtraGroupsFor(columnName);
+	for (const extra of extras) {
+		if (!names.includes(extra)) names.push(extra);
 	}
+	const board = el.createDiv({ cls: 'dashboard-pmsec-kanban' });
+	for (const name of names) {
+		const members = buckets.get(name) ?? [];
+		const ghost = !buckets.has(name);
+		const col = board.createDiv({ cls: 'dashboard-pmsec-kcol' + (ghost ? ' dashboard-pmsec-kcol--ghost' : '') });
+		// K1 column head: name + count, LEFT aligned; double-click a named
+		// group renames it (rewrites every member's frontmatter `group`).
+		const head = col.createDiv({ cls: 'dashboard-pmsec-grouphead' });
+		const headRow = head.createDiv({ cls: 'dashboard-pmsec-grouphead-row' });
+		const nameEl = headRow.createSpan({
+			cls: 'dashboard-pmsec-grouphead-name',
+			text: name || t('pm.ungroupedGroup'),
+			attr: ghost ? {} : { title: t('pm.groupRenameHint') },
+		});
+		headRow.createSpan({ cls: 'dashboard-pmsec-grouphead-count', text: String(members.length) });
+		if (ghost) {
+			const del = headRow.createEl('button', {
+				cls: 'dashboard-pmsec-grouphead-add',
+				attr: { type: 'button', 'aria-label': t('common.delete'), title: t('common.delete') },
+			});
+			setIcon(del, 'x');
+			del.addEventListener('click', (e) => {
+				e.stopPropagation();
+				pmRemoveExtraGroup(columnName, name);
+				el.dispatchEvent(new CustomEvent('dashboard-pm-prefs', { detail: { columnName, prefs: {} }, bubbles: true }));
+			});
+			nameEl.addEventListener('dblclick', (e) => {
+				e.stopPropagation();
+				void renameExtraGroup(app, el, columnName, name);
+			});
+		} else if (name) {
+			nameEl.addEventListener('dblclick', (e) => {
+				e.stopPropagation();
+				void (async () => {
+					const { showPromptDialog } = await import('./prompt-dialog');
+					const next = (await showPromptDialog(app, { title: t('pm.groupRename'), defaultValue: name }))?.trim();
+					if (!next || next === name) return;
+					for (const project of members) {
+						await app.fileManager.processFrontMatter(project.file, fm => {
+							(fm as Record<string, unknown>)['group'] = next;
+						});
+					}
+					notifyPmChanged();
+				})();
+			});
+		}
+		const compact = cfg.cardSize === 'compact';
+		const list = col.createDiv({ cls: 'dashboard-pmsec-list dashboard-pmsec-list--col' + (compact ? ' dashboard-pmsec-list--compact' : '') });
+		list.dataset.pmList = columnName;
+		list.dataset.pmGroup = name;
+		for (const project of members) {
+			renderProjectCard(list, project, app, cfg, el, columnName);
+		}
+		if (ghost) wireGhostGroupDrop(list, el, columnName, name);
+		else wireKanbanDrop(list, el, columnName, name, projects);
+	}
+	// 「+ 分组」: prompts for a name and parks an empty column at the end that
+	// accepts dragged cards (the drop writes their `group` field).
+	const newCol = board.createDiv({ cls: 'dashboard-pmsec-kcol dashboard-pmsec-kcol--newgroup' });
+	const newBtn = newCol.createEl('button', {
+		cls: 'dashboard-pmsec-newgroup-btn',
+		text: `+ ${t('pm.groupNew')}`,
+		attr: { type: 'button', 'aria-label': t('pm.groupNew'), title: t('pm.groupNewHint') },
+	});
+	newBtn.addEventListener('click', () => { void addExtraGroupFlow(app, el, columnName); });
+}
+
+// ── Group management (Rae: 双击重命名分组、新建分组) ────────────────────────
+/** Runtime placeholder groups per PM column (see renderKanbanGroups). */
+const pmExtraGroups = new Map<string, Set<string>>();
+
+/** Test seam + UI: register an empty placeholder group for a column. */
+export function pmAddExtraGroup(columnName: string, group: string): void {
+	const trimmed = group.trim();
+	if (!trimmed) return;
+	const set = pmExtraGroups.get(columnName) ?? new Set<string>();
+	set.add(trimmed);
+	pmExtraGroups.set(columnName, set);
+}
+
+export function pmRemoveExtraGroup(columnName: string, group: string): void {
+	const set = pmExtraGroups.get(columnName);
+	if (!set) return;
+	set.delete(group);
+	if (set.size === 0) pmExtraGroups.delete(columnName);
+}
+
+export function pmExtraGroupsFor(columnName: string): string[] {
+	return [...(pmExtraGroups.get(columnName) ?? [])];
+}
+
+/** Prompt → placeholder group + in-place refresh. The group only becomes
+ *  permanent once a card is dropped into it (groups are derived). */
+async function addExtraGroupFlow(app: App, el: HTMLElement, columnName: string): Promise<void> {
+	const { showPromptDialog } = await import('./prompt-dialog');
+	const name = (await showPromptDialog(app, { title: t('pm.groupNew'), defaultValue: '' }))?.trim();
+	if (!name) return;
+	pmAddExtraGroup(columnName, name);
+	el.dispatchEvent(new CustomEvent('dashboard-pm-prefs', { detail: { columnName, prefs: {} }, bubbles: true }));
+}
+
+async function renameExtraGroup(app: App, el: HTMLElement, columnName: string, name: string): Promise<void> {
+	const { showPromptDialog } = await import('./prompt-dialog');
+	const next = (await showPromptDialog(app, { title: t('pm.groupRename'), defaultValue: name }))?.trim();
+	if (!next || next === name) return;
+	pmRemoveExtraGroup(columnName, name);
+	pmAddExtraGroup(columnName, next);
+	el.dispatchEvent(new CustomEvent('dashboard-pm-prefs', { detail: { columnName, prefs: {} }, bubbles: true }));
+}
+
+/** Drag a card into a placeholder column → writes the card's `group`. */
+function wireGhostGroupDrop(list: HTMLElement, el: HTMLElement, columnName: string, group: string): void {
+	list.addEventListener('dragover', ev => {
+		const e = ev;
+		if (!e.dataTransfer?.types?.includes(PM_DRAG_TYPE)) return;
+		e.preventDefault();
+		e.dataTransfer.dropEffect = 'move';
+	});
+	list.addEventListener('drop', ev => {
+		const e = ev;
+		const dragged = e.dataTransfer?.getData(PM_DRAG_TYPE) ?? '';
+		if (!dragged) return;
+		e.preventDefault();
+		e.stopPropagation();
+		el.dispatchEvent(new CustomEvent('dashboard-pm-group', {
+			detail: { columnName, path: dragged, group },
+			bubbles: true,
+		}));
+	});
+}
+
+/** Kanban drop: into ANOTHER group → change the card's group; within the
+ *  same group → the historical reorder flow. */
+function wireKanbanDrop(list: HTMLElement, el: HTMLElement, columnName: string, groupName: string, projects: readonly PmProject[]): void {
+	list.addEventListener('dragover', ev => {
+		const e = ev;
+		if (!e.dataTransfer?.types?.includes(PM_DRAG_TYPE)) return;
+		e.preventDefault();
+		e.dataTransfer.dropEffect = 'move';
+	});
+	list.addEventListener('drop', ev => {
+		const e = ev;
+		const dragged = e.dataTransfer?.getData(PM_DRAG_TYPE) ?? '';
+		if (!dragged) return;
+		e.preventDefault();
+		e.stopPropagation();
+		const source = projects.find(p => p.file.path === dragged);
+		const from = source ? pmGroupName(source.frontmatter) : groupName;
+		if (from !== groupName) {
+			el.dispatchEvent(new CustomEvent('dashboard-pm-group', {
+				detail: { columnName, path: dragged, group: groupName },
+				bubbles: true,
+			}));
+			return;
+		}
+		const paths = Array.from(list.querySelectorAll('.dashboard-pmsec-card'))
+			.map(card => (card as HTMLElement).dataset.path!)
+			.filter(p => p && p !== dragged);
+		paths.push(dragged);
+		savePmOrder(el, columnName, paths);
+	});
 }
 
 /** Flat list or grouped blocks (frontmatter `group` buckets, 未分组 last). */
@@ -480,9 +637,16 @@ function renderProjectCard(
 		progRow.createSpan({ cls: 'dashboard-pmsec-progress-label', text: `${done}/${total}` });
 	}
 
-	// Compact size (Rae): head + actions only — the invoice grid and the
-	// money strip drop out, cards shrink to the essentials.
-	if (cfg.cardSize !== 'compact') renderPmCardBody(card, fm, cfg);
+	// Full card = 卡B「全览卡」(Rae pick): the three collapsible sections
+	// (named milestones / top open todos with a quick-add / related files in
+	// ANY format) replace the old invoice grid — management happens on the
+	// card, the board modal stays for deep editing. Kanban keeps compact
+	// cards and gets the K1 badge row instead.
+	if (cfg.cardSize !== 'compact') {
+		renderCardSections(card, project, app);
+	} else {
+		renderCompactBadges(card, project, app, cfg);
+	}
 
 	// Bottom action row (always visible): work note + skill buttons —
 	// these are the project's working tools, they belong in plain sight.
@@ -542,86 +706,228 @@ function renderProjectCard(
 	deleteBtn.addEventListener('click', () => { void deletePmProject(app, project.file); });
 }
 
-/** The card grid's fixed row order — the exact pre-schema layout, so a
- *  configured section renders like the default one minus hidden fields. */
-const CARD_FIELD_ORDER: readonly PmBuiltInField[] = ['client', 'status', 'cycle', 'keyDate', 'deliverables', 'nextStep'];
+// ── 卡B「全览卡」: the card manages without opening the modal ────────────────
 
-/** The card's mid+money body: labeled field grid (with the armed alarm on
- *  the key date) and the money strip. Unfilled values show N/A (Rae) so the
- *  layout never shifts up when data is missing; sections whose projects carry
- *  no money at all can hide the strip via showMoney: false. Rows follow the
- *  section's field schema (Rae, 2026-12-01): disabled fields drop out,
- *  labels can be overridden, custom frontmatter-key fields render as plain
- *  rows. */
-function renderPmCardBody(
-	card: HTMLElement,
-	fm: Record<string, unknown>,
-	cfg: NonNullable<DashboardColumn['pmConfig']>,
-): void {
-	const fields = card.createDiv({ cls: 'dashboard-pmsec-fields' });
-	const field = (icon: string, label: string, value: string, extraCls = ''): void => {
-		if (!value) return;
-		const row = fields.createDiv({ cls: `dashboard-pmsec-field ${extraCls}`.trim() });
-		setIcon(row.createSpan({ cls: 'dashboard-pmsec-field-icon' }), icon);
-		row.createSpan({ cls: 'dashboard-pmsec-field-label', text: label });
-		row.createSpan({ cls: 'dashboard-pmsec-field-value', text: value });
+/** How many open tasks each card section previews before the「还有 n 项」line. */
+const CARD_TASK_PREVIEW = 3;
+
+/** How many file rows the card's files section lists (type chips carry the
+ *  full picture; the board modal lists every file). */
+const CARD_FILE_PREVIEW = 2;
+
+interface CardFileEntry {
+	path: string;
+	file: TFile | null;
+	linked: boolean;
+}
+
+/** Linked files (frontmatter, resolved at ANY extension) first, then the
+ *  card folder's own contents — the same merge the board modal renders. */
+function cardFileEntries(app: App, project: PmProject): CardFileEntry[] {
+	const linked = pmLinkedFiles(project.frontmatter);
+	const linkedSet = new Set(linked);
+	const entries: CardFileEntry[] = linked.map(path => ({
+		path,
+		file: app.vault.getFileByPath(path) ?? null,
+		linked: true,
+	}));
+	for (const file of projectFolderFilesCached(app, project.file)) {
+		if (!linkedSet.has(file.path)) entries.push({ path: file.path, file, linked: false });
+	}
+	return entries;
+}
+
+/** Write a body edit straight from the card (toggle / quick-add), then
+ *  refresh the sections in place via the pm-changed event → section rerender. */
+async function cardMutateBody(app: App, file: TFile, transform: (content: string) => string): Promise<void> {
+	try {
+		await app.vault.process(file, transform);
+	} catch (error) {
+		new Notice(error instanceof Error ? error.message : String(error));
+	}
+}
+
+/**
+ * 卡B's three collapsible sections. Milestone/todo BODIES load async from the
+ * note (cachedRead — the render itself stays cache-driven so a board rebuild
+ * never blocks on disk); toggles and the quick-add write through the SAME
+ * body-edit helpers the board modal uses, then the vault event re-renders
+ * the section in place.
+ */
+function renderCardSections(card: HTMLElement, project: PmProject, app: App): void {
+	const wrap = card.createDiv({ cls: 'dashboard-pmsec-cardsecs' });
+
+	// Section scaffold: head (icon + title + count + chevron) + body. The head
+	// click toggles; stopPropagation keeps the card's own click-to-open-board
+	// gesture out of the way.
+	const section = (
+		icon: string,
+		title: string,
+		count: string,
+		open: boolean,
+	): { body: HTMLElement; setCount(n: string): void } => {
+		const sec = wrap.createDiv({ cls: 'dashboard-pmsec-csec' + (open ? ' is-open' : '') });
+		const head = sec.createDiv({ cls: 'dashboard-pmsec-csec-head' });
+		setIcon(head.createSpan({ cls: 'dashboard-pmsec-csec-icon' }), icon);
+		head.createSpan({ cls: 'dashboard-pmsec-csec-title', text: title });
+		const countEl = head.createSpan({ cls: 'dashboard-pmsec-csec-count', text: count });
+		const chevron = head.createSpan({ cls: 'dashboard-pmsec-csec-chevron' });
+		setIcon(chevron, 'chevron-down');
+		const body = sec.createDiv({ cls: 'dashboard-pmsec-csec-body' });
+		head.addEventListener('click', (ev) => {
+			ev.stopPropagation();
+			sec.toggleClass('is-open', !sec.hasClass('is-open'));
+		});
+		return {
+			body,
+			setCount(n: string): void { countEl.setText(n); },
+		};
 	};
-	for (const view of pmFaceFields(cfg.fields, CARD_FIELD_ORDER)) {
-		switch (view.key) {
-			case 'client':
-				field('user', view.label, pmField(fm, 'client'));
-				break;
-			case 'status':
-				field('clipboard-list', view.label, pmField(fm, 'status'));
-				break;
-			case 'cycle':
-				field('calendar-range', view.label, pmCycleText(fm));
-				break;
-			case 'keyDate': {
-				const keyDate = pmKeyDate(fm);
-				if (keyDate) {
-					field('target', view.label, keyDate.date, isKeyDateOverdue(keyDate) ? 'dashboard-pmsec-field--overdue' : '');
-					// Reminder armed → the same bare red alarm-clock rides the value.
-					if (fm['remind'] === true) {
-						const row = fields.lastElementChild as HTMLElement | null;
-						const bell = row?.createSpan({ cls: 'dashboard-pmsec-remind is-armed', attr: { 'aria-label': t('pm.remindToggle') } });
-						if (bell) setIcon(bell, 'alarm-clock');
-					}
-				}
-				break;
+
+	// ── 里程碑 ──
+	const ms = section('target', t('pm.board.milestones'), `${project.milestones.done}/${project.milestones.total}`, true);
+	if (project.milestones.total > 0) {
+		const bar = ms.body.createDiv({ cls: 'dashboard-pmsec-csec-bar' });
+		bar.createDiv({ cls: 'dashboard-pmsec-csec-bar-fill' })
+			.style.width = `${Math.round(project.milestones.done / project.milestones.total * 100)}%`;
+	}
+	const msRows = ms.body.createDiv({ cls: 'dashboard-pmsec-csec-rows' });
+	const fillMilestones = async (): Promise<void> => {
+		try {
+			const tasks = parseProjectBody(await app.vault.cachedRead(project.file)).milestones;
+			msRows.empty();
+			const open = tasks.filter(task => !task.checked);
+			const preview = (open.length > 0 ? open : tasks).slice(0, CARD_TASK_PREVIEW);
+			for (const task of preview) {
+				appendCardTaskRow(msRows, app, project.file, task, fillMilestones);
 			}
-			case 'deliverables':
-				field('package', view.label, pmField(fm, 'deliverables'));
-				break;
-			case 'nextStep':
-				field('footprints', view.label, pmField(fm, 'nextStep'));
-				break;
-			default:
-				field('tag', view.label, pmRawField(fm, view.key));
-				break;
+			const more = open.length - preview.length;
+			if (more > 0) msRows.createDiv({ cls: 'dashboard-pmsec-csec-more', text: t('pm.cardMore', { count: String(more) }) });
+			if (tasks.length === 0) msRows.createDiv({ cls: 'dashboard-pmsec-csec-empty', text: '—' });
+		} catch {
+			msRows.empty();
+		}
+	};
+	void fillMilestones();
+
+	// ── 待办 ──
+	const openTodos = project.todos.total - project.todos.done;
+	const td = section('clipboard-list', t('pm.board.todos'), String(openTodos), true);
+	const tdRows = td.body.createDiv({ cls: 'dashboard-pmsec-csec-rows' });
+	const fillTodos = async (): Promise<void> => {
+		try {
+			const tasks = parseProjectBody(await app.vault.cachedRead(project.file)).todos;
+			tdRows.empty();
+			const open = tasks.filter(task => !task.checked);
+			for (const task of open.slice(0, CARD_TASK_PREVIEW)) {
+				appendCardTaskRow(tdRows, app, project.file, task, fillTodos);
+			}
+			const more = open.length - CARD_TASK_PREVIEW;
+			if (more > 0) tdRows.createDiv({ cls: 'dashboard-pmsec-csec-more', text: t('pm.cardMore', { count: String(more) }) });
+			if (open.length === 0) tdRows.createDiv({ cls: 'dashboard-pmsec-csec-empty', text: t('pm.cardAllDone') });
+		} catch {
+			tdRows.empty();
+		}
+	};
+	void fillTodos();
+	// Quick-add: writes straight into ## 待办 — the path a PM repeats most.
+	const addRow = td.body.createDiv({ cls: 'dashboard-pmsec-csec-add' });
+	setIcon(addRow.createSpan({ cls: 'dashboard-pmsec-csec-add-icon' }), 'plus');
+	const addInput = addRow.createEl('input', {
+		cls: 'dashboard-pmsec-csec-add-input',
+		attr: { type: 'text', placeholder: t('pm.cardQuickAdd'), 'aria-label': t('pm.addTodo') },
+	});
+	addInput.addEventListener('keydown', (ev) => {
+		const e = ev as KeyboardEvent;
+		if (e.key !== 'Enter' || e.isComposing) return;
+		e.preventDefault();
+		const text = addInput.value.trim();
+		if (!text) return;
+		addInput.value = '';
+		void cardMutateBody(app, project.file, content => insertProjectTask(content, 'todo', text));
+	});
+
+	// ── 相关文件 ──
+	const entries = cardFileEntries(app, project);
+	const fl = section('paperclip', t('pm.board.files'), String(entries.length), true);
+	const chips = fl.body.createDiv({ cls: 'dashboard-pmsec-filechips' });
+	const byExt = new Map<string, number>();
+	for (const entry of entries) {
+		const ext = (entry.file?.extension ?? entry.path.split('.').pop() ?? '').toLowerCase();
+		byExt.set(ext, (byExt.get(ext) ?? 0) + 1);
+	}
+	for (const [ext, n] of [...byExt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6)) {
+		const chip = chips.createSpan({ cls: 'dashboard-pmsec-filechip', attr: { title: ext.toUpperCase() } });
+		setIcon(chip.createSpan({ cls: 'dashboard-pmsec-filechip-icon' }), iconForExtension(ext));
+		chip.createSpan({ text: ext.toUpperCase() || '?' });
+		chip.createSpan({ cls: 'dashboard-pmsec-filechip-n', text: String(n) });
+	}
+	const rows = fl.body.createDiv({ cls: 'dashboard-pmsec-csec-rows' });
+	for (const entry of entries.slice(0, CARD_FILE_PREVIEW)) {
+		const row = rows.createDiv({ cls: 'dashboard-pmsec-csec-file' });
+		setIcon(row.createSpan({ cls: 'dashboard-pmsec-csec-file-icon' }),
+			entry.file ? iconForExtension(entry.file.path) : 'file-question');
+		row.createSpan({ cls: 'dashboard-pmsec-csec-file-name', text: entry.file?.basename ?? entry.path });
+		if (entry.file) {
+			row.addEventListener('click', (ev) => { ev.stopPropagation(); void openVaultFile(app, entry.file!); });
+		} else {
+			row.addClass('is-missing');
 		}
 	}
-
-	const showIncome = pmFieldEnabled(cfg.fields, 'income');
-	const showPayment = pmFieldEnabled(cfg.fields, 'payment');
-	if (cfg.showMoney === false || (!showIncome && !showPayment)) return;
-	const income = pmIncome(fm);
-	const payment = pmField(fm, 'payment');
-	const strip = card.createDiv({ cls: 'dashboard-pmsec-money' });
-	if (showIncome) {
-		const left = strip.createDiv({ cls: 'dashboard-pmsec-money-block' });
-		left.createSpan({ cls: 'dashboard-pmsec-money-label', text: pmFieldLabelOr(cfg.fields, 'income') });
-		left.createSpan({
-			cls: `dashboard-pmsec-money-value${income > 0 ? '' : ' dashboard-pmsec-money-value--na'}`,
-			text: income > 0 ? `¥${Math.round(income).toLocaleString()}` : 'N/A',
-		});
+	const rest = entries.length - CARD_FILE_PREVIEW;
+	if (rest > 0) {
+		rows.createDiv({ cls: 'dashboard-pmsec-csec-more', text: t('pm.cardMore', { count: String(rest) }) });
 	}
-	if (showPayment) {
-		const right = strip.createDiv({ cls: 'dashboard-pmsec-money-block dashboard-pmsec-money-block--right' });
-		right.createSpan({ cls: 'dashboard-pmsec-money-label', text: pmFieldLabelOr(cfg.fields, 'payment') });
-		right.createSpan({
-			cls: `dashboard-pmsec-money-value dashboard-pmsec-money-value--muted${payment ? '' : ' dashboard-pmsec-money-value--na'}`,
-			text: payment || 'N/A',
-		});
+}
+
+/** One checkbox row on a card section. The toggle writes through
+ *  locateScheduleTask + toggleTaskLine (the board's exact write path, so
+ *  [due:: …] markers and block ids survive). */
+function appendCardTaskRow(
+	rows: HTMLElement,
+	app: App,
+	file: TFile,
+	task: import('./pipeline-model').PipelineTask,
+	refresh: () => Promise<void> | void,
+): void {
+	const row = rows.createDiv({ cls: 'dashboard-pmsec-csec-task' });
+	const box = row.createEl('input', { cls: 'dashboard-pmsec-csec-box', attr: { type: 'checkbox', 'aria-label': task.text } });
+	box.checked = task.checked;
+	box.addEventListener('change', () => {
+		void cardMutateBody(app, file, content => toggleTaskLine(content, locateScheduleTask(content, task)));
+		void refresh();
+	});
+	row.createSpan({ cls: 'dashboard-pmsec-csec-task-text' + (task.checked ? ' is-done' : ''), text: task.text });
+	if (task.due) row.createSpan({ cls: 'dashboard-pmsec-csec-task-due', text: task.due });
+}
+
+/** K1 compact badges: the three numbers a kanban card should answer at a
+ *  glance (open todos / remaining milestones / files) plus a hairline
+ *  progress bar. Counts are cache-driven except the file scan, which rides
+ *  the 1s folder memo. */
+function renderCompactBadges(
+	card: HTMLElement,
+	project: PmProject,
+	app: App,
+	cfg: NonNullable<DashboardColumn['pmConfig']>,
+): void {
+	const fm = project.frontmatter;
+	const openTodos = project.todos.total - project.todos.done;
+	const msLeft = project.milestones.total - project.milestones.done;
+	const fileCount = cardFileEntries(app, project).length;
+	const badges = card.createDiv({ cls: 'dashboard-pmsec-kbadges' });
+	const badge = (icon: string, n: string): void => {
+		const cell = badges.createSpan({ cls: 'dashboard-pmsec-kbadge' });
+		setIcon(cell.createSpan({ cls: 'dashboard-pmsec-kbadge-icon' }), icon);
+		cell.createSpan({ cls: 'dashboard-pmsec-kbadge-n', text: n });
+	};
+	badge('clipboard-list', String(openTodos));
+	badge('target', msLeft > 0 ? String(msLeft) : '✓');
+	badge('paperclip', String(fileCount));
+	void cfg;
+	if (project.milestones.total > 0) {
+		const bar = card.createDiv({ cls: 'dashboard-pmsec-kbar' });
+		bar.createDiv({ cls: 'dashboard-pmsec-kbar-fill' })
+			.style.width = `${Math.round(project.milestones.done / project.milestones.total * 100)}%`;
 	}
 }

@@ -353,6 +353,11 @@ export class DashboardSettingTab extends PluginSettingTab {
 						volt: t('settings.styleVolt'),
 						magma: t('settings.styleMagma'),
 						onyx: t('settings.styleOnyx'),
+						iceland: t('settings.styleIceland'),
+						brutal: t('settings.styleBrutal'),
+						'brutal-paper': t('settings.styleBrutalPaper'),
+						'brutal-paper-magenta': t('settings.styleBrutalPaperMagenta'),
+						'brutal-rose': t('settings.styleBrutalRose'),
 					});
 				// Saved studio snapshots ride under their own optgroup, keyed
 				// `custom:<id>`; picking one applies the whole appearance bundle.

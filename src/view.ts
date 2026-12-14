@@ -4,6 +4,8 @@ import type DashboardPlugin from './main';
 import type { AppWithCommands } from './obsidian-internal';
 import type { DashboardData, DashboardCard, DashboardColumn, QuickAction, BannerData, LibraryConfig, QuickNotePreset, PinnedNote, QuickCommand, SkillShortcut, DataviewConfig, ImmersiveItem, TaskSchedulePatch } from './types';
 import { SyncEngine } from './sync';
+import { resolveStickyPaths } from './sticky-model';
+import { StickyConfigModal } from './sticky-config-modal';
 import { renderDashboard, destroyAllCharts, renderSidebarWidgets, sidebarWidgetSignature, isStackedLayout, resolveEffectiveLayout, refreshSidebarWeatherWidget, renderSidebarWeekCalendar, renderSidebarPomodoro, renderSidebarReading, refreshScanningSections, refreshMediaSections, renderSection, refreshWeatherCards, invalidateScanningSectionSignatures } from './renderer';
 import { renderImmersiveRoot, setupImmersiveDnD, attachImmersiveResizeHandle, attachImmersiveWidgetDelete, refitImmersiveGrid, openImmersiveAddMenu, setupImmersiveTileMenu, stampedRects } from './immersive';
 import { defaultWidgetSize, displaceOverlappedBy, widgetItemId } from './immersive-grid';
@@ -434,6 +436,23 @@ export class DashboardView extends ItemView implements HoverParent {
 	}
 
 	private render(data: DashboardData): void {
+		// Fail-visible (Rae): a thrown error anywhere in the pipeline shows an
+		// in-pane error card instead of a silent blank pane.
+		try {
+			this.renderInner(data);
+		} catch (err) {
+			console.error('[Dashboard] render failed:', err);
+			const message = err instanceof Error ? err.message : String(err);
+			const stack = (err instanceof Error && err.stack ? err.stack : '').split('\n').slice(1, 6).join('\n');
+			this.containerEl.empty();
+			const card = this.containerEl.createDiv({ cls: 'dashboard-render-error' });
+			card.createDiv({ cls: 'dashboard-render-error-title', text: t('renderer.renderFailed') });
+			card.createEl('pre', { cls: 'dashboard-render-error-stack', text: `${message}\n${stack}` });
+		}
+	}
+
+	/** The full pipeline body, guarded by render()'s fail-visible wrapper. */
+	private renderInner(data: DashboardData): void {
 		// Snapshot EVERY scrolled container (stacked region, board, sidebar
 		// rail, widget deck, card decks, task lists, widget internals — and the
 		// root itself, which scrolls on mobile) before any teardown. Keyed by
@@ -757,6 +776,8 @@ export class DashboardView extends ItemView implements HoverParent {
 				this.openSkillsConfigModal(columnName);
 			} else if (col?.sectionType === 'pm') {
 				this.openPmConfigModal(columnName);
+			} else if (col?.sectionType === 'sticky') {
+				this.openStickyConfigModal(columnName);
 			} else if (col?.sectionType === 'images' || col?.sectionType === 'videos') {
 				this.openMediaConfigModal(columnName);
 			} else if (col?.sectionType === 'projects') {
@@ -979,6 +1000,17 @@ export class DashboardView extends ItemView implements HoverParent {
 			const col = this.data?.columns.find(c => c.name === columnName);
 			if (!col || col.sectionType !== 'pm' || !col.pmConfig || !Array.isArray(order)) return;
 			void this.sync.updatePmConfig(columnName, { ...col.pmConfig, order }).then(() => {
+				this.refreshSectionInPlace(columnName);
+			});
+		}) as EventListener);
+
+		// Kanban group ops (drag into another column / a placeholder group):
+		// rewrite the card's frontmatter `group`, then rebuild the section so
+		// the column membership follows.
+		board.addEventListener('dashboard-pm-group', ((e: CustomEvent) => {
+			const { columnName, path, group } = e.detail as { columnName: string; path: string; group: string };
+			if (!columnName || !path) return;
+			void this.sync.updatePmCardGroup(path, group).then(() => {
 				this.refreshSectionInPlace(columnName);
 			});
 		}) as EventListener);
@@ -1793,9 +1825,13 @@ export class DashboardView extends ItemView implements HoverParent {
 
 	private async saveMemoAsNote(card: DashboardCard): Promise<void> {
 		try {
+			// Per-section paths (Rae: 每个便利贴分区可各自设置保存路径), falling
+			// back to the global settings, then the built-in defaults.
+			const column = this.data?.columns.find(c => c.cards.some(x => x.id === card.id));
+			const paths = resolveStickyPaths(column, this.plugin.settings);
 			const { path, templateMissing } = await createMemoNote(this.app, {
-				folder: this.plugin.settings.memoSavePath,
-				templatePath: this.plugin.settings.memoTemplatePath,
+				folder: paths.memoFolder,
+				templatePath: paths.memoTemplate,
 				card,
 				untitled: t('notice.memoUntitled'),
 			});
@@ -1887,7 +1923,11 @@ export class DashboardView extends ItemView implements HoverParent {
 			const appendText = `${lines.join('\n')}\n`;
 
 			let destFile: TFile;
-			if (this.plugin.settings.taskArchiveTarget === 'daily') {
+			// Per-section archive destination (Rae): the column's own setting
+			// wins, then the global one, then the built-in defaults. The
+			// column was already located above.
+			const paths = resolveStickyPaths(column, this.plugin.settings);
+			if (paths.taskArchiveTarget === 'daily') {
 				const note = await getOrCreateDailyNote(this.app, nowMoment().format('YYYY-MM-DD'));
 				if (!note) {
 					// Daily notes not configured / path unresolvable: abort BEFORE
@@ -1897,7 +1937,7 @@ export class DashboardView extends ItemView implements HoverParent {
 				}
 				destFile = note;
 			} else {
-				const configured = this.plugin.settings.taskArchivePath.trim().replace(/^\/+|\/+$/g, '');
+				const configured = paths.taskArchivePath.replace(/^\/+|\/+$/g, '');
 				const fullPath = configured || '归档/已完成.md';
 				const slash = fullPath.lastIndexOf('/');
 				const folder = slash >= 0 ? fullPath.slice(0, slash) : '';
@@ -2340,6 +2380,19 @@ export class DashboardView extends ItemView implements HoverParent {
 			this.app,
 			column?.libraryConfig,
 			(config) => { void this.sync.updateLibraryConfig(colName, config); },
+		);
+		modal.open();
+	}
+
+	/** Sticky sections: the per-section memo/task save & archive overrides
+	 *  (the four global settings, scoped to this 便利贴分区). Saving merges the
+	 *  sanitized config into the column and persists the board. */
+	private openStickyConfigModal(colName: string): void {
+		const column = this.data?.columns.find(col => col.name === colName);
+		const modal = new StickyConfigModal(
+			this.app,
+			column?.stickyConfig ?? {},
+			(config) => { void this.sync.updateStickyConfig(colName, config); },
 		);
 		modal.open();
 	}

@@ -302,6 +302,7 @@ export class El {
 	}
 
 	click(): void {
+		// dispatchEvent injects the halting stopPropagation/preventDefault.
 		this.dispatchEvent({ type: 'click', target: this });
 	}
 

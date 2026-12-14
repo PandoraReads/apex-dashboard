@@ -3,11 +3,12 @@ import {
 	buildHeatmapCells,
 	bucketLabel,
 	computeReadStreaks,
+	fetchShareInfoMemo,
 	formatReadTime,
 	wereadErrorMessage,
 } from './weread-service';
 import type { WereadClient, WereadHeatmapCell, WereadReadStats, WereadStatMode } from './weread-service';
-import { shelfStateFor } from './weread-shelf-model';
+import { applyWereadShareInfo, shelfStateFor } from './weread-shelf-model';
 import type { WereadReadingState } from './weread-shelf-model';
 import type { WereadProgressStore } from './weread-progress-store';
 import type { WereadStatItem } from './types';
@@ -148,15 +149,23 @@ interface KpiExtras {
  * 60s per-mode cache, so they are free while toggling.
  */
 async function buildKpiExtras(client: WereadClient, store: WereadProgressStore, stats: WereadReadStats): Promise<KpiExtras> {
-	// Shelf distribution — shelf sync + persisted progress overlay only, no
-	// getprogress budget (the shelf widget's enrichment already paid for it).
+	// Shelf distribution — shelf sync + the account-level shareInfo sets (one
+	// memoized call, shared with the shelf widget) + persisted progress as the
+	// fallback overlay. No getprogress budget (the shelf widget's enrichment
+	// already paid for it).
 	let shelfCounts: KpiExtras['shelfCounts'] = null;
 	try {
 		await store.load();
 		const shelf = await client.fetchShelf();
-		const counts = { finished: 0, reading: 0, notStarted: 0, total: shelf.length };
-		for (const book of shelf) {
-			counts[shelfStateFor(book, store.entry(book.bookId))]++;
+		const share = await fetchShareInfoMemo(client);
+		const books = share ? applyWereadShareInfo(shelf, share) : shelf;
+		const counts = { finished: 0, reading: 0, notStarted: 0, total: books.length };
+		for (const book of books) {
+			// With shareInfo the states are authoritative as parsed; without it,
+			// fall back to shelf flags + persisted entries (the old best guess).
+			counts[share
+				? book.readingState ?? 'notStarted'
+				: shelfStateFor(book, store.entry(book.bookId))]++;
 		}
 		if (counts.total > 0) shelfCounts = counts;
 	} catch {
@@ -218,20 +227,25 @@ function drawKpiBlock(block: HTMLElement, stats: WereadReadStats, extras: KpiExt
 	midZone.createDiv({ cls: 'dashboard-weread-stat-value', text: String(readDays) });
 	midZone.createDiv({ cls: 'dashboard-weread-kpi-caption-extra', text: t('weread.last365') });
 
-	// Right: total time on top, note count below — plain values, no ratios.
+	// Right: a stack of stat tiles (Rae: 纯数字不好看 — each number gets its
+	// own tinted card with an accent tick): total time first, then every
+	// readStat item the server returned (读过/读完/阅读/笔记), verbatim.
 	const rightZone = panel.createDiv({ cls: 'dashboard-weread-stat-panel-right' });
-	const timeCell = rightZone.createDiv({ cls: 'dashboard-weread-stat-panel-cell' });
-	timeCell.createDiv({ cls: 'dashboard-weread-stat-label', text: t('weread.totalTime') });
-	timeCell.createDiv({ cls: 'dashboard-weread-stat-value', text: formatReadTime(stats.totalReadTime) });
-
-	const notesCell = rightZone.createDiv({ cls: 'dashboard-weread-stat-panel-cell' });
-	notesCell.createDiv({ cls: 'dashboard-weread-stat-label', text: t('weread.statNotes') });
+	const tile = (label: string, value: string, index: number): void => {
+		const cell = rightZone.createDiv({ cls: 'dashboard-weread-stat-panel-cell' });
+		cell.createDiv({ cls: 'dashboard-weread-stat-label', text: label });
+		cell.createDiv({ cls: 'dashboard-weread-stat-value', text: value });
+		cell.style.setProperty('--tile-i', String(index));
+	};
+	tile(t('weread.totalTime'), formatReadTime(stats.totalReadTime), 0);
 	// readStat counts are display strings ("12条") — show verbatim, dash when
 	// the server withheld the item (data threshold not met).
-	notesCell.createDiv({
-		cls: 'dashboard-weread-stat-value',
-		text: stats.readStat.find(s => s.stat === '笔记')?.counts ?? '—',
-	});
+	const statItems = stats.readStat.slice(0, 4);
+	if (statItems.length > 0) {
+		statItems.forEach((item, i) => tile(item.stat, item.counts, i + 1));
+	} else {
+		tile(t('weread.statNotes'), '—', 1);
+	}
 }
 
 /** Intensity level 0-4 for one bucket's seconds (banner-heatmap thresholds). */

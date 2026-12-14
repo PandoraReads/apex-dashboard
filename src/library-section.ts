@@ -8,6 +8,7 @@ import { showConfirmDialog } from './confirm-dialog';
 import { normalizeExcludeFolders, isUnderExcludedFolder } from './exclude-folders';
 import { createToolbarDropdown } from './toolbar-dropdown';
 import { TableColumnsModal } from './table-columns-modal';
+import { recallUiPage, recallUiState, rememberUiPage, rememberUiState } from './ui-state';
 import { KANBAN_FILE_DRAG_TYPE } from './dnd';
 import { resolveCoverAsObjectUrl } from './book-service';
 import { applyModalTheme } from './modal-theme';
@@ -522,11 +523,16 @@ export function renderLibrarySection(
 	// Toolbar
 	const toolbar = sectionContent.createDiv({ cls: 'dashboard-library-toolbar' });
 
-	// Search
+	// Search. The typed query survives section rebuilds (Rae: 搜索后删除文件
+	// 会触发整段重建，此前每次都要重新输入) — module-level state keyed by the
+	// column name, restored here and updated by the debounced handler below.
+	const searchKey = `${column.name}#q`;
+	const pageKey = `${column.name}#page`;
 	const searchInput = toolbar.createEl('input', {
 		cls: 'dashboard-library-search',
 		attr: { type: 'text', placeholder: t('library.searchPlaceholder') },
 	});
+	searchInput.value = recallUiState(searchKey);
 
 	// Sort
 	const sortSelect = toolbar.createEl('select', { cls: 'dashboard-library-sort' });
@@ -977,7 +983,7 @@ export function renderLibrarySection(
 	// Pagination area
 	const paginationArea = sectionContent.createDiv({ cls: 'dashboard-library-pagination' });
 
-	let currentPage = 1;
+	let currentPage = recallUiPage(pageKey);
 	// Collapsed group headers (runtime state, not persisted) — keys from
 	// groupLibraryResults; toggled in place without re-querying the vault.
 	const collapsedGroups = new Set<string>();
@@ -1095,6 +1101,7 @@ export function renderLibrarySection(
 		const totalPages = skipPagination ? 1 : Math.ceil(totalResults / effectivePageSize);
 		if (currentPage > totalPages) currentPage = totalPages;
 		if (currentPage < 1) currentPage = 1;
+		rememberUiPage(pageKey, currentPage);
 
 		const startIdx = skipPagination ? 0 : (currentPage - 1) * effectivePageSize;
 		const endIdx = skipPagination ? totalResults : Math.min(startIdx + effectivePageSize, totalResults);
@@ -1267,6 +1274,7 @@ export function renderLibrarySection(
 	searchInput.addEventListener('input', () => {
 		if (searchTimer) window.clearTimeout(searchTimer);
 		searchTimer = window.setTimeout(() => {
+			rememberUiState(searchKey, searchInput.value.trim());
 			currentPage = 1;
 			renderContent(config);
 		}, 200);

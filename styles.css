@@ -2221,7 +2221,7 @@
 .dashboard-workspace-btn.active {
 	background: var(--db-accent, #6366f1);
 	border-color: transparent;
-	color: #ffffff;
+	color: var(--db-btn-ink, #ffffff);
 }
 
 .dashboard-workspace-add-btn {
@@ -3497,7 +3497,7 @@ button.dashboard-skillsec-import:hover {
 	border-color: var(--db-accent);
 	/* Check glyph tinted with the panel base so it contrasts with both
 	   bright (dark themes) and deep (light themes) accents. */
-	color: var(--db-bg);
+	color: var(--db-btn-ink, var(--db-bg));
 }
 
 .dashboard-sidebar-habit-check--done svg {
@@ -3646,7 +3646,7 @@ button.dashboard-skillsec-import:hover {
 	border-color: var(--db-accent);
 	/* Check glyph tinted with the panel base so it contrasts with both
 	   bright (dark themes) and deep (light themes) accents. */
-	color: var(--db-bg);
+	color: var(--db-btn-ink, var(--db-bg));
 }
 
 .dashboard-habit-backfill-check--done svg {
@@ -6061,7 +6061,7 @@ button.dashboard-skillsec-import:hover {
 }
 .dashboard-pomodoro-tagmanager-prompt-ok {
 	background: var(--db-accent);
-	color: var(--background-primary, #fff);
+	color: var(--db-btn-ink, var(--background-primary, #fff));
 }
 .dashboard-pomodoro-tagmanager-prompt-ok--danger {
 	background: var(--db-danger, #e74c3c);
@@ -6620,7 +6620,7 @@ button.dashboard-skillsec-import:hover {
 	border: none;
 	border-radius: 8px;
 	background: var(--db-accent);
-	color: var(--background-primary, #fff);
+	color: var(--db-btn-ink, var(--background-primary, #fff));
 	font-size: 0.72em;
 	font-weight: 600;
 	padding: 7px 18px;
@@ -6919,7 +6919,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-expense-subrange-btn--active {
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
-	color: var(--db-accent);
+	color: var(--db-btn-ink, var(--db-accent));
 	font-weight: 600;
 }
 
@@ -6947,7 +6947,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-expense-level-btn--active {
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
-	color: var(--db-accent);
+	color: var(--db-btn-ink, var(--db-accent));
 	font-weight: 600;
 }
 
@@ -6975,7 +6975,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-expense-type-btn--active {
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
-	color: var(--db-accent);
+	color: var(--db-btn-ink, var(--db-accent));
 	font-weight: 600;
 }
 
@@ -8378,7 +8378,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-reading-book-card-btn--play {
 	background: var(--db-accent, #6c5ce7);
-	color: #fff;
+	color: var(--db-btn-ink, #fff);
 }
 .dashboard-reading-book-card-btn--play:hover {
 	opacity: 0.85;
@@ -8622,7 +8622,7 @@ button.dashboard-skillsec-import:hover {
 	border-radius: 6px;
 	border: none;
 	background: var(--db-accent, #6c5ce7);
-	color: #fff;
+	color: var(--db-btn-ink, #fff);
 	font-size: 0.7em;
 	cursor: pointer;
 	flex-shrink: 0;
@@ -8967,7 +8967,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-reading-end-btn--confirm {
 	background: var(--db-accent, #6c5ce7);
-	color: #fff;
+	color: var(--db-btn-ink, #fff);
 }
 .dashboard-reading-end-btn--confirm:hover {
 	opacity: 0.9;
@@ -9059,7 +9059,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-reading-stats-range-btn--active {
 	background: var(--db-accent, #6c5ce7);
-	color: #fff;
+	color: var(--db-btn-ink, #fff);
 	font-weight: 500;
 }
 
@@ -10248,7 +10248,7 @@ button.dashboard-skillsec-import:hover {
 	margin-bottom: 8px;
 }
 
-.dashboard-qa-item {
+.dashboard-qa-item {color: var(--db-btn-ink, inherit);
 	display: flex;
 	align-items: center;
 	gap: 3px;
@@ -10285,7 +10285,7 @@ button.dashboard-skillsec-import:hover {
 	max-width: 70px;
 }
 
-.dashboard-qa-remove {
+.dashboard-qa-remove {color: var(--db-btn-ink, inherit);
 	background: var(--db-bg-btn) !important;
 	border: none !important;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15) !important;
@@ -10322,7 +10322,7 @@ button.dashboard-skillsec-import:hover {
 	opacity: 1;
 }
 
-.dashboard-qa-edit {
+.dashboard-qa-edit {color: var(--db-btn-ink, inherit);
 	background: var(--db-bg-btn) !important;
 	border: none !important;
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15) !important;
@@ -10706,7 +10706,7 @@ button.dashboard-skillsec-import:hover {
 	margin-bottom: 12px;
 }
 
-.dashboard-action-tab {
+.dashboard-action-tab {color: var(--db-btn-ink, inherit);
 	flex: 1;
 	padding: 8px;
 	border: 1px solid var(--db-border-btn);
@@ -12507,7 +12507,7 @@ button.dashboard-skillsec-import:hover {
 	cursor: pointer;
 	background: var(--db-bg-btn, var(--background-modifier-hover));
 	border: 1px solid var(--db-border-btn, var(--background-modifier-border));
-	color: var(--db-text, var(--text-normal));
+	color: var(--db-btn-ink, var(--db-text, var(--text-normal)));
 	transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
@@ -12637,7 +12637,7 @@ button.dashboard-skillsec-import:hover {
 	background: var(--db-bg-btn, rgba(255, 255, 255, 0.06)) !important;
 	border: 1px dashed var(--db-border-btn, rgba(255, 255, 255, 0.12)) !important;
 	border-radius: var(--db-radius-sm, 6px);
-	color: var(--db-text-muted, rgba(255, 255, 255, 0.5));
+	color: var(--db-btn-ink, var(--db-text-muted, rgba(255, 255, 255, 0.5)));
 	padding: 6px 14px;
 	cursor: pointer;
 	font-family: var(--db-font, var(--font-interface));
@@ -12851,7 +12851,7 @@ button.dashboard-skillsec-import:hover {
 	background: var(--db-bg-btn, rgba(255, 255, 255, 0.06)) !important;
 	border: 1px dashed var(--db-border-btn, rgba(255, 255, 255, 0.12)) !important;
 	border-radius: var(--db-radius-sm, 6px);
-	color: var(--db-text-muted, rgba(255, 255, 255, 0.5));
+	color: var(--db-btn-ink, var(--db-text-muted, rgba(255, 255, 255, 0.5)));
 	padding: 6px 14px;
 	cursor: pointer;
 	font-family: var(--db-font, var(--font-interface));
@@ -12917,7 +12917,7 @@ button.dashboard-skillsec-import:hover {
 	background: var(--db-bg-btn, rgba(255, 255, 255, 0.06)) !important;
 	border: 1px solid var(--db-border-btn, rgba(255, 255, 255, 0.12)) !important;
 	border-radius: var(--db-radius-sm, 6px);
-	color: var(--db-text-muted, rgba(255, 255, 255, 0.5));
+	color: var(--db-btn-ink, var(--db-text-muted, rgba(255, 255, 255, 0.5)));
 	padding: 6px 14px;
 	cursor: pointer;
 	font-family: var(--db-font, var(--font-interface));
@@ -13089,7 +13089,7 @@ button.dashboard-skillsec-import:hover {
 .dashboard-modal-search-item.is-selected .dashboard-modal-search-check {
 	border-color: var(--db-accent, #22d3ee);
 	background: var(--db-accent, #22d3ee);
-	color: var(--db-bg, #0c0e1a);
+	color: var(--db-btn-ink, var(--db-bg,  #0c0e1a));
 }
 
 .dashboard-modal-search-info {
@@ -13267,7 +13267,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-qa-icon-option--selected {
 	background: var(--db-accent, var(--interactive-accent));
-	color: var(--db-bg, #fff);
+	color: var(--db-btn-ink, var(--db-bg,  #fff));
 }
 
 /* ===== Empty & Loading ===== */
@@ -14885,7 +14885,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-task-reminder-popup-btns button.mod-cta {
 	background: var(--db-accent);
-	color: white;
+	color: var(--db-btn-ink, white);
 	border-color: var(--db-accent);
 }
 
@@ -15749,7 +15749,7 @@ button.dashboard-skillsec-import:hover {
 	border-radius: var(--db-radius-sm, 6px);
 	font-size: 0.75em;
 	font-weight: 500;
-	color: var(--db-text, var(--text-normal));
+	color: var(--db-btn-ink, var(--db-text, var(--text-normal)));
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
 	transition: background 0.1s ease;
 	user-select: none;
@@ -15932,7 +15932,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-library-view-btn.active {
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
-	color: var(--db-accent, var(--interactive-accent));
+	color: var(--db-btn-ink, var(--db-accent, var(--interactive-accent)));
 }
 
 /* Grouping-mode toggle inside a config modal (folder section): the toolbar
@@ -16027,7 +16027,7 @@ button.dashboard-skillsec-import:hover {
 }
 
 .dashboard-library-filter-btn.active {
-	color: var(--db-accent, var(--interactive-accent));
+	color: var(--db-btn-ink, var(--db-accent, var(--interactive-accent)));
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
 }
 
@@ -16050,7 +16050,7 @@ button.dashboard-skillsec-import:hover {
 	border-radius: 10px;
 	font-size: 0.6875em;
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
-	color: var(--db-accent, var(--interactive-accent));
+	color: var(--db-btn-ink, var(--db-accent, var(--interactive-accent)));
 	border: 1px solid transparent;
 	white-space: nowrap;
 	max-width: 160px;
@@ -16100,7 +16100,7 @@ button.dashboard-skillsec-import:hover {
 	overflow-y: auto;
 	padding-right: 2px;
 }
-.dashboard-library-filter-chip {
+.dashboard-library-filter-chip {color: var(--db-btn-ink, inherit);
 	max-width: 100%;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -16550,7 +16550,7 @@ button.dashboard-skillsec-import:hover {
 	border-radius: 10px;
 	font-size: 0.625em;
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
-	color: var(--db-text-muted, var(--text-muted));
+	color: var(--db-btn-ink, var(--db-text-muted, var(--text-muted)));
 	max-width: 100%;
 	overflow: hidden;
 }
@@ -17190,7 +17190,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-library-filter-chip.active {
 	background: var(--db-accent, var(--interactive-accent));
-	color: white;
+	color: var(--db-btn-ink, white);
 	border-color: var(--db-accent, var(--interactive-accent));
 }
 
@@ -17254,7 +17254,7 @@ button.dashboard-skillsec-import:hover {
 	border-radius: var(--db-radius-sm, 6px);
 	font-size: 0.75em;
 	font-weight: 500;
-	color: var(--db-text, var(--text-normal));
+	color: var(--db-btn-ink, var(--db-text, var(--text-normal)));
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
 	transition: background 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease, color 0.1s ease, transform 0.1s ease;
 	user-select: none;
@@ -17285,12 +17285,12 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-library-pagination-page:hover {
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
-	color: var(--db-text, var(--text-normal));
+	color: var(--db-btn-ink, var(--db-text, var(--text-normal)));
 }
 
 .dashboard-library-pagination-page.active {
 	background: var(--db-accent, var(--interactive-accent));
-	color: white;
+	color: var(--db-btn-ink, white);
 	font-weight: 600;
 	cursor: default;
 }
@@ -17356,7 +17356,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-reminder-snooze {
 	background: var(--db-accent, #6366f1) !important;
-	color: #fff !important;
+	color: var(--db-btn-ink, #fff) !important;
 	border-color: transparent !important;
 	font-weight: 500;
 }
@@ -17451,7 +17451,7 @@ button.dashboard-skillsec-import:hover {
 
 .dashboard-quicknote-guide-enable {
 	background: var(--db-accent, #6366f1) !important;
-	color: #fff !important;
+	color: var(--db-btn-ink, #fff) !important;
 	border-color: transparent !important;
 	font-weight: 500;}
 
@@ -17592,7 +17592,7 @@ button.dashboard-skillsec-import:hover {
 	border-radius: var(--db-radius-sm, 6px);
 	border: 1px solid transparent;
 	background: var(--db-accent, #6366f1);
-	color: #fff;
+	color: var(--db-btn-ink, #fff);
 	font-size: 0.8125em;
 	font-weight: 500;
 	cursor: pointer;
@@ -18013,7 +18013,7 @@ button.dashboard-skillsec-import:hover {
 }
 .dashboard-media-backlink:hover {
 	background: var(--db-accent, var(--interactive-accent));
-	color: var(--db-bg, #fff);
+	color: var(--db-btn-ink, var(--db-bg,  #fff));
 }
 .dashboard-media-backlink--more {
 	background: transparent;
@@ -19106,7 +19106,7 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 	border-radius: var(--db-radius-sm, 6px);
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
 	border: 1px solid var(--db-border-card, rgba(255, 255, 255, 0.10));
-	color: var(--db-text-muted, var(--text-muted));
+	color: var(--db-btn-ink, var(--db-text-muted, var(--text-muted)));
 	cursor: pointer;
 }
 
@@ -19480,7 +19480,32 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 4px;
+	gap: 3px;
+	/* One tinted tile per number (Rae: 纯数字不好看): soft accent wash, a
+	   colored tick on the label, and a big numeral. Tile hue cycles through
+	   the theme's accent family via --tile-i. */
+	position: relative;
+	padding: 8px 10px;
+	border-radius: var(--db-radius-sm, 8px);
+	background: color-mix(in srgb, var(--tile-c, var(--db-accent, var(--interactive-accent))) 10%, transparent);
+	border: 1px solid color-mix(in srgb, var(--tile-c, var(--db-accent, var(--interactive-accent))) 22%, transparent);
+	min-width: 0;
+}
+.dashboard-weread-stat-panel-cell::before {
+	content: "";
+	position: absolute;
+	left: 10px;
+	top: 8px;
+	width: 14px;
+	height: 3px;
+	border-radius: 2px;
+	background: var(--tile-c, var(--db-accent, var(--interactive-accent)));
+	opacity: 0.85;
+}
+.dashboard-weread-stat-panel-cell:nth-child(4n + 2) { --tile-c: var(--db-accent, var(--interactive-accent)); }
+.dashboard-weread-stat-panel-cell:nth-child(4n + 3) { --tile-c: var(--db-accent-light, var(--db-accent, var(--interactive-accent))); }
+.dashboard-weread-stat-panel-cell:nth-child(4n + 4) { --tile-c: var(--db-checkbox, var(--db-accent, var(--interactive-accent))); }
+.dashboard-weread-stat-panel-cell:nth-child(4n + 1) { --tile-c: var(--db-text-muted, var(--text-muted)); }
 	padding: 12px 10px;
 	min-width: 0;
 }
@@ -20087,7 +20112,7 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 	padding: 1px 6px;
 	border-radius: 8px;
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
-	color: var(--db-text-muted, var(--text-muted));
+	color: var(--db-btn-ink, var(--db-text-muted, var(--text-muted)));
 }
 
 .dashboard-ticktick-meta {
@@ -20240,7 +20265,7 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 	font-size: 0.72em;
 	cursor: pointer;
 	background: var(--db-bg-btn, rgba(139, 92, 246, 0.10));
-	color: var(--db-text-muted, var(--text-muted));
+	color: var(--db-btn-ink, var(--db-text-muted, var(--text-muted)));
 	border: 1px solid transparent;
 	transition: background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, color 0.12s ease, transform 0.12s ease;
 }
@@ -20251,7 +20276,7 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 
 .dashboard-weread-cfg-chip.active {
 	background: var(--db-accent, var(--interactive-accent));
-	color: #fff;
+	color: var(--db-btn-ink, #fff);
 	border-color: var(--db-accent, var(--interactive-accent));
 }
 
@@ -20904,7 +20929,7 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 	border-radius: var(--db-radius-sm, 6px);
 	border: 1px solid var(--db-border-btn, var(--background-modifier-border));
 	background: var(--db-bg-btn, transparent);
-	color: var(--db-text-muted, var(--text-muted));
+	color: var(--db-btn-ink, var(--db-text-muted, var(--text-muted)));
 	cursor: pointer;
 	font-family: var(--db-font, var(--font-interface));
 	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -22011,7 +22036,7 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 }
 .dashboard-dataview-density-chip.active {
 	background: var(--db-accent, var(--interactive-accent));
-	color: var(--db-bg, var(--text-on-accent));
+	color: var(--db-btn-ink, var(--db-bg,  var(--text-on-accent)));
 	border-color: transparent;
 }
 
@@ -22455,7 +22480,7 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 }
 .dashboard-web-zoom-chip.active {
 	background: var(--db-accent, var(--interactive-accent));
-	color: var(--db-bg, var(--text-on-accent));
+	color: var(--db-btn-ink, var(--db-bg,  var(--text-on-accent)));
 	border-color: transparent;
 }
 
@@ -22511,7 +22536,7 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 }
 .dashboard-dataview-sample-chip:hover {
 	background: var(--db-accent, var(--interactive-accent));
-	color: var(--db-bg, var(--text-on-accent));
+	color: var(--db-btn-ink, var(--db-bg,  var(--text-on-accent)));
 	border-color: transparent;
 }
 
@@ -22763,7 +22788,7 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 	border-radius: 50%;
 	background: var(--db-bg-btn, transparent);
 	border: 1px solid var(--db-border-btn, var(--background-modifier-border));
-	color: var(--db-text, var(--text-normal));
+	color: var(--db-btn-ink, var(--db-text, var(--text-normal)));
 	cursor: pointer;
 	transition: width 0.2s ease, opacity 0.15s ease, border-width 0.2s ease,
 		background 0.15s ease, transform 0.1s ease, visibility 0s;
@@ -22909,7 +22934,7 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 	border-radius: 50%;
 	background: var(--db-bg-btn, transparent);
 	border: 1px solid var(--db-border-btn, var(--background-modifier-border));
-	color: var(--db-text, var(--text-normal));
+	color: var(--db-btn-ink, var(--db-text, var(--text-normal)));
 	cursor: pointer;
 	transition: background 0.15s ease, transform 0.1s ease;
 }
@@ -26144,7 +26169,7 @@ button.dashboard-pipeline-skill-btn--reordering {
 .dashboard-pipeline-chip--prop {
 	/* Colored value chips: background arrives inline (stable per value),
 	   text always white. */
-	color: #ffffff;
+	color: var(--db-btn-ink, #ffffff);
 	font-weight: 600;
 	background: var(--db-accent, #6366f1);
 }
@@ -28054,7 +28079,7 @@ button.dashboard-capturebar-glyph:hover {
 
 .dashboard-pmsec-list {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 	gap: 10px;
 	/* stretch (not start): every card in a row shares the tallest card's
 	   height — uniform cards regardless of how much metadata each carries. */
@@ -31197,7 +31222,7 @@ button.dashboard-capturebar-glyph:hover {
 .dashboard-material-tile.is-select-mode.is-selected .dashboard-material-check {
 	background: var(--db-accent, var(--interactive-accent));
 	border-color: var(--db-accent, var(--interactive-accent));
-	color: #fff;
+	color: var(--db-btn-ink, #fff);
 }
 
 /* Hover actions (tag / move / delete) — visible on hover only. */
@@ -31327,7 +31352,7 @@ button.dashboard-capturebar-glyph:hover {
 	font-size: 0.62em;
 	font-weight: 600;
 	border-radius: 999px;
-	color: #fff;
+	color: var(--db-btn-ink, #fff);
 	background: var(--db-accent, var(--interactive-accent));
 }
 
@@ -32146,7 +32171,7 @@ button.dashboard-pipeline-view-tab.is-active {
 	/* Accent + white: the earlier text/bg token inversion rendered
 	   white-on-white in some theme pairings (Rae, 2026-11-16). */
 	background: var(--db-accent, var(--interactive-accent));
-	color: #ffffff;
+	color: var(--db-btn-ink, #ffffff);
 }
 
 /* Tablet: join the padding-reset family. */
@@ -32159,3 +32184,1606 @@ button.dashboard-pipeline-view-tab.is-active {
    one button opening its own value menu. Base look = the rail's neutral
    item, NO caret glyph (Rae, 2026-11-16 round five); a pick shows on the
    button itself. */
+
+/* ═══ 3.9.13 · WeRead desk (书架 sample C): state lanes over a shelf ═══ */
+.dashboard-weread-desk {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+}
+
+/* Toolbar: state chips + search + the account-lifetime line. */
+.dashboard-weread-desk-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	min-width: 0;
+}
+.dashboard-weread-desk-chips {
+	display: flex;
+	gap: 5px;
+	flex-wrap: wrap;
+}
+.dashboard-weread-desk-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+	padding: 7px 11px;
+	border-radius: 999px;
+	border: 1px solid var(--db-border-card, var(--background-modifier-border));
+	background: var(--db-bg-card, var(--background-primary));
+	color: var(--db-text, var(--text-normal));
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+.dashboard-weread-desk-chip:hover {
+	background: var(--db-bg-hover, var(--background-modifier-hover));
+}
+.dashboard-weread-desk-chip.is-on {
+	background: var(--db-text, var(--text-normal));
+	border-color: var(--db-text, var(--text-normal));
+	color: var(--db-bg-card, var(--background-primary));
+}
+.dashboard-weread-desk-chip-n {
+	font-size: 11px;
+	font-weight: 800;
+	opacity: 0.72;
+}
+.dashboard-weread-desk-search {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	height: 30px;
+	padding: 0 10px;
+	border-radius: 999px;
+	border: 1px solid var(--db-border-card, var(--background-modifier-border));
+	background: var(--db-bg-card, var(--background-primary));
+	color: var(--db-text-faint, var(--text-faint));
+	min-width: 160px;
+}
+.dashboard-weread-desk-search-icon {
+	display: inline-flex;
+}
+/* Some themes/global css fill lucide svgs solid — the search glyph becomes a
+   gray blob (Rae). Line-icon rendering, explicit. */
+.dashboard-weread-desk-search-icon svg {
+	width: 13px;
+	height: 13px;
+	fill: none;
+	stroke: currentColor;
+}
+/* Obsidian's native input[type=text] form chrome (gray field behind the
+   placeholder, Rae) outranks the bare class — strip it with !important. */
+.dashboard-weread-desk-search input.dashboard-weread-desk-search-input {
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.dashboard-weread-desk-search input.dashboard-weread-desk-search-input::placeholder {
+	color: var(--db-text-faint, var(--text-faint));
+	background: transparent;
+}
+.dashboard-weread-desk-search-input {
+	border: 0;
+	outline: 0;
+	background: none;
+	width: 100%;
+	font-size: 12.5px;
+	color: var(--db-text, var(--text-normal));
+}
+.dashboard-weread-desk-acc {
+	font-size: 11.5px;
+	font-weight: 700;
+	color: var(--db-text-faint, var(--text-faint));
+	white-space: nowrap;
+}
+
+/* Lanes: a state pill + count + hint, then the shelf of standing books. */
+.dashboard-weread-desk-lane {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+.dashboard-weread-desk-lane-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	flex-wrap: wrap;
+}
+.dashboard-weread-desk-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 11px;
+	font-weight: 800;
+	line-height: 20px;
+	padding: 0 9px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--db-text-faint, var(--text-faint)) 16%, transparent);
+	color: var(--db-text-muted, var(--text-muted));
+}
+.dashboard-weread-desk-pill--reading {
+	background: color-mix(in srgb, var(--db-accent, var(--interactive-accent)) 16%, transparent);
+	color: var(--db-text, var(--text-normal));
+}
+.dashboard-weread-desk-pill--done {
+	background: color-mix(in srgb, var(--db-accent-light, var(--db-accent, var(--interactive-accent))) 18%, transparent);
+	color: var(--db-text, var(--text-normal));
+}
+.dashboard-weread-desk-pill--audio,
+.dashboard-weread-desk-pill--list {
+	background: color-mix(in srgb, var(--db-accent, var(--interactive-accent)) 12%, transparent);
+	color: var(--db-text, var(--text-normal));
+}
+.dashboard-weread-desk-pill-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--db-accent, var(--interactive-accent));
+}
+.dashboard-weread-desk-pill-icon,
+.dashboard-weread-desk-pill--audio svg,
+.dashboard-weread-desk-pill--list svg {
+	display: inline-flex;
+}
+.dashboard-weread-desk-lane-n {
+	font-size: 12px;
+	font-weight: 800;
+	color: var(--db-text, var(--text-normal));
+}
+.dashboard-weread-desk-lane-hint {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--db-text-faint, var(--text-faint));
+}
+.dashboard-weread-desk-cats {
+	display: flex;
+	gap: 4px;
+	flex-wrap: wrap;
+}
+.dashboard-weread-desk-cat {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
+	padding: 4px 8px;
+	border-radius: 999px;
+	border: 1px solid var(--db-border-card, var(--background-modifier-border));
+	background: none;
+	color: var(--db-text-muted, var(--text-muted));
+	cursor: pointer;
+}
+.dashboard-weread-desk-cat.is-on {
+	background: var(--db-text, var(--text-normal));
+	color: var(--db-bg-card, var(--background-primary));
+}
+
+/* The shelf itself: books standing on a plinth (reading lane), spines laid
+   flat for the long tail. Horizontal scroll, invisible scrollbar. */
+.dashboard-weread-desk-shelf {
+	display: flex;
+	align-items: flex-end;
+	gap: 16px 14px;
+	padding: 10px 6px 12px;
+	/* Smart rows (Rae): books flow onto as many shelf rows as the section
+	   is wide — no more one endless horizontal strip. */
+	flex-wrap: wrap;
+	overflow-x: visible;
+	position: relative;
+}
+.dashboard-weread-desk-shelf:hover {
+	scrollbar-color: var(--db-border-card, var(--background-modifier-border)) transparent;
+}
+.dashboard-weread-desk-shelf::after {
+	content: "";
+	position: sticky;
+	left: -6px;
+	right: -6px;
+	bottom: -12px;
+	display: block;
+	height: 0;
+}
+.dashboard-weread-desk-cell {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	flex: none;
+	min-width: 0;
+	cursor: default;
+}
+.dashboard-weread-desk-cell.is-linkable {
+	cursor: pointer;
+}
+.dashboard-weread-desk-cell-name {
+	font-size: 12px;
+	font-weight: 700;
+	max-width: 96px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--db-text-muted, var(--text-muted));
+}
+.dashboard-weread-desk-cell-meta {
+	font-size: 10.5px;
+	font-weight: 700;
+	color: var(--db-text-faint, var(--text-faint));
+}
+.dashboard-weread-desk-shelf--dim .dashboard-weread-desk-cover {
+	filter: saturate(0.3);
+	opacity: 0.82;
+}
+
+/* Covers: real art, or a tinted placeholder; the reading lane adds the
+   WATER LEVEL fill (height = progress) with the percent riding the surface. */
+.dashboard-weread-desk-cover {
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	align-items: flex-end;
+	border-radius: 5px 10px 10px 5px;
+	box-shadow:
+		inset 3px 0 0 rgba(255, 255, 255, 0.22),
+		inset -1px 0 0 rgba(0, 0, 0, 0.2),
+		0 1px 1px rgba(0, 0, 0, 0.18),
+		0 4px 9px -3px rgba(0, 0, 0, 0.4);
+	background-size: cover;
+	background-position: center;
+	background-color: var(--db-bg-btn, var(--background-secondary));
+}
+.dashboard-weread-desk-cover--md {
+	width: 84px;
+	height: 120px;
+}
+.dashboard-weread-desk-cover--sm {
+	width: 62px;
+	height: 88px;
+}
+.dashboard-weread-desk-cover--xs {
+	width: 34px;
+	height: 48px;
+}
+.dashboard-weread-desk-cover--placeholder {
+	background-image: linear-gradient(
+		155deg,
+		color-mix(in srgb, var(--db-accent, var(--interactive-accent)) 30%, var(--db-bg-card, var(--background-secondary))),
+		color-mix(in srgb, var(--db-accent-light, var(--db-accent, var(--interactive-accent))) 24%, var(--db-bg-card, var(--background-secondary)))
+	);
+}
+.dashboard-weread-desk-cover-title {
+	font-size: 10px;
+	font-weight: 800;
+	line-height: 1.25;
+	padding: 4px;
+	color: #ffffff;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	word-break: break-all;
+	pointer-events: none;
+}
+.dashboard-weread-desk-progress {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	width: 100%;
+	max-width: 96px;
+}
+.dashboard-weread-desk-progress-bar {
+	flex: 1;
+	height: 4px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--db-text, var(--text-normal)) 10%, transparent);
+	overflow: hidden;
+	min-width: 0;
+}
+.dashboard-weread-desk-progress-fill {
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--db-progress-from, var(--db-accent, var(--interactive-accent))), var(--db-progress-to, var(--db-accent, var(--interactive-accent))));
+}
+.dashboard-weread-desk-progress-pct {
+	font-size: 10px;
+	font-weight: 800;
+	color: var(--db-text-muted, var(--text-muted));
+	flex: none;
+	font-variant-numeric: tabular-nums;
+}
+.dashboard-weread-desk-flag {
+	position: absolute;
+	left: 3px;
+	top: 3px;
+	font-size: 9px;
+	font-weight: 800;
+	line-height: 15px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.92);
+	color: #1f2a24;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+	pointer-events: none;
+}
+.dashboard-weread-desk-flag--done {
+	background: var(--db-accent-light, var(--db-accent, var(--interactive-accent)));
+	color: var(--db-btn-ink, #ffffff);
+}
+.dashboard-weread-desk-more {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	justify-content: center;
+	flex-wrap: wrap;
+	border: 1.5px dashed var(--db-border-card, var(--background-modifier-border));
+	background: none;
+	border-radius: var(--db-radius-md, 12px);
+	padding: 10px 14px;
+	font-size: 12.5px;
+	font-weight: 800;
+	color: var(--db-text, var(--text-normal));
+	cursor: pointer;
+}
+.dashboard-weread-desk-more:hover {
+	background: var(--db-bg-hover, var(--background-modifier-hover));
+}
+.dashboard-weread-desk-more-hint {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--db-text-faint, var(--text-faint));
+}
+.dashboard-weread-desk-listgrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+	gap: 12px 10px;
+	padding: 4px 2px 8px;
+}
+.dashboard-weread-desk-listgrid.is-hidden {
+	display: none;
+}
+.dashboard-weread-desk-booklist {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	cursor: pointer;
+	flex: none;
+	min-width: 0;
+}
+.dashboard-weread-desk-stack {
+	display: grid;
+	place-items: center;
+	width: 118px;
+	height: 62px;
+	position: relative;
+}
+.dashboard-weread-desk-stack .dashboard-weread-desk-cover {
+	position: absolute;
+	box-shadow: 0 0 0 1.5px var(--db-bg-card, var(--background-primary)), 0 2px 4px rgba(0, 0, 0, 0.22);
+}
+.dashboard-weread-desk-stack svg {
+	color: var(--db-text-faint, var(--text-faint));
+}
+
+/* ═══ 3.9.13 · PM card B (全览卡): collapsible sections on the full card ═══ */
+.dashboard-pmsec-cardsecs {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+.dashboard-pmsec-csec {
+	border: 1px solid var(--db-border-card, var(--background-modifier-border));
+	border-radius: var(--db-radius-sm, 8px);
+	overflow: hidden;
+	min-width: 0;
+}
+.dashboard-pmsec-csec-head {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 9px;
+	background: var(--db-bg-hover, var(--background-modifier-hover));
+	cursor: pointer;
+	font-size: 12px;
+	font-weight: 800;
+	color: var(--db-text, var(--text-normal));
+	min-width: 0;
+}
+.dashboard-pmsec-csec-icon {
+	display: inline-flex;
+	color: var(--db-text-muted, var(--text-muted));
+}
+.dashboard-pmsec-csec-title {
+	flex: none;
+}
+.dashboard-pmsec-csec-count {
+	margin-left: auto;
+	font-size: 11px;
+	font-weight: 800;
+	color: var(--db-text-muted, var(--text-muted));
+	font-variant-numeric: tabular-nums;
+}
+.dashboard-pmsec-csec-chevron {
+	display: inline-flex;
+	color: var(--db-text-faint, var(--text-faint));
+	transition: transform 0.15s ease;
+}
+.dashboard-pmsec-csec:not(.is-open) .dashboard-pmsec-csec-chevron {
+	transform: rotate(-90deg);
+}
+.dashboard-pmsec-csec:not(.is-open) .dashboard-pmsec-csec-body {
+	display: none;
+}
+.dashboard-pmsec-csec-body {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	padding: 7px 9px;
+	border-top: 1px solid var(--db-border-card, var(--background-modifier-border));
+	min-width: 0;
+}
+.dashboard-pmsec-csec-bar {
+	height: 5px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--db-text, var(--text-normal)) 9%, transparent);
+	overflow: hidden;
+}
+.dashboard-pmsec-csec-bar-fill {
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--db-progress-from, var(--db-accent, var(--interactive-accent))), var(--db-progress-to, var(--db-accent, var(--interactive-accent))));
+}
+.dashboard-pmsec-csec-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+.dashboard-pmsec-csec-task {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 12px;
+	min-width: 0;
+}
+.dashboard-pmsec-csec-box {
+	width: 14px;
+	height: 14px;
+	margin: 0;
+	flex: none;
+	accent-color: var(--db-checkbox, var(--db-accent, var(--interactive-accent)));
+}
+.dashboard-pmsec-csec-task-text {
+	flex: 1;
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--db-text, var(--text-normal));
+	font-weight: 600;
+}
+.dashboard-pmsec-csec-task-text.is-done {
+	color: var(--db-text-faint, var(--text-faint));
+	text-decoration: line-through;
+}
+.dashboard-pmsec-csec-task-due {
+	font-size: 10.5px;
+	font-weight: 700;
+	color: var(--db-text-faint, var(--text-faint));
+	flex: none;
+}
+.dashboard-pmsec-csec-more {
+	font-size: 10.5px;
+	font-weight: 700;
+	color: var(--db-text-faint, var(--text-faint));
+}
+.dashboard-pmsec-csec-empty {
+	font-size: 11px;
+	color: var(--db-text-faint, var(--text-faint));
+}
+.dashboard-pmsec-csec-add {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	border: 1.5px dashed var(--db-border-card, var(--background-modifier-border));
+	border-radius: var(--db-radius-sm, 6px);
+	padding: 5px 8px;
+	color: var(--db-text-faint, var(--text-faint));
+}
+.dashboard-pmsec-csec-add-icon {
+	display: inline-flex;
+	flex: none;
+}
+.dashboard-pmsec-csec-add-input {
+	border: 0;
+	outline: 0;
+	background: none;
+	width: 100%;
+	font-size: 12px;
+	color: var(--db-text, var(--text-normal));
+}
+.dashboard-pmsec-csec-file {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 12px;
+	font-weight: 600;
+	padding: 4px 6px;
+	border-radius: var(--db-radius-sm, 6px);
+	cursor: pointer;
+	min-width: 0;
+}
+.dashboard-pmsec-csec-file:hover {
+	background: var(--db-bg-hover, var(--background-modifier-hover));
+}
+.dashboard-pmsec-csec-file.is-missing {
+	color: var(--db-text-faint, var(--text-faint));
+}
+.dashboard-pmsec-csec-file-icon {
+	display: inline-flex;
+	flex: none;
+	color: var(--db-text-muted, var(--text-muted));
+}
+.dashboard-pmsec-csec-file-name {
+	flex: 1;
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.dashboard-pmsec-filechips {
+	display: flex;
+	gap: 4px;
+	flex-wrap: wrap;
+}
+.dashboard-pmsec-filechip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.03em;
+	padding: 3px 7px;
+	border-radius: 999px;
+	border: 1px solid var(--db-border-card, var(--background-modifier-border));
+	color: var(--db-text-muted, var(--text-muted));
+}
+.dashboard-pmsec-filechip-icon {
+	display: inline-flex;
+}
+.dashboard-pmsec-filechip-n {
+	color: var(--db-text-faint, var(--text-faint));
+}
+
+/* ═══ 3.9.13 · PM K1: kanban column heads with work totals + quick-add ═══ */
+.dashboard-pmsec-grouphead {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.dashboard-pmsec-grouphead-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+.dashboard-pmsec-grouphead-name {
+	flex: 1;
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.dashboard-pmsec-grouphead-add {
+	border: 0;
+	background: none;
+	color: var(--db-text-faint, var(--text-faint));
+	cursor: pointer;
+	display: inline-flex;
+	padding: 2px;
+}
+.dashboard-pmsec-grouphead-add:hover {
+	color: var(--db-accent, var(--interactive-accent));
+}
+.dashboard-pmsec-grouphead-stats {
+	display: flex;
+	gap: 10px;
+	font-size: 10.5px;
+	font-weight: 700;
+	color: var(--db-text-muted, var(--text-muted));
+	flex-wrap: wrap;
+}
+.dashboard-pmsec-grouphead-stat {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	white-space: nowrap;
+}
+.dashboard-pmsec-grouphead-stat-icon {
+	display: inline-flex;
+}
+.dashboard-pmsec-grouphead-stat-n {
+	font-weight: 800;
+	color: var(--db-text, var(--text-normal));
+	font-variant-numeric: tabular-nums;
+}
+.dashboard-pmsec-grouphead-bar {
+	height: 4px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--db-text, var(--text-normal)) 9%, transparent);
+	overflow: hidden;
+}
+.dashboard-pmsec-grouphead-bar-fill {
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--db-progress-from, var(--db-accent, var(--interactive-accent))), var(--db-progress-to, var(--db-accent, var(--interactive-accent))));
+}
+
+/* K1 compact-card badges: the three glance numbers + a hairline progress. */
+.dashboard-pmsec-kbadges {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 11.5px;
+	font-weight: 700;
+	color: var(--db-text-muted, var(--text-muted));
+}
+.dashboard-pmsec-kbadge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+.dashboard-pmsec-kbadge-icon {
+	display: inline-flex;
+}
+.dashboard-pmsec-kbadge-n {
+	font-weight: 800;
+	color: var(--db-text, var(--text-normal));
+	font-variant-numeric: tabular-nums;
+}
+.dashboard-pmsec-kbar {
+	height: 4px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--db-text, var(--text-normal)) 9%, transparent);
+	overflow: hidden;
+}
+.dashboard-pmsec-kbar-fill {
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--db-progress-from, var(--db-accent, var(--interactive-accent))), var(--db-progress-to, var(--db-accent, var(--interactive-accent))));
+}
+
+/* ── 3.9.13 · PM kanban group management + head alignment ── */
+.dashboard-pmsec-grouphead,
+.dashboard-pmsec-grouphead-row {
+	justify-content: flex-start;
+	text-align: left;
+}
+.dashboard-pmsec-grouphead-name {
+	cursor: default;
+}
+.dashboard-pmsec-grouphead-name[title] {
+	cursor: text;
+}
+.dashboard-pmsec-kcol--ghost .dashboard-pmsec-grouphead {
+	opacity: 0.75;
+}
+.dashboard-pmsec-kcol--ghost > .dashboard-pmsec-list {
+	border: 1.5px dashed var(--db-border-card, var(--background-modifier-border));
+	border-radius: var(--db-radius-md, 12px);
+	min-height: 96px;
+}
+.dashboard-pmsec-kcol--newgroup {
+	min-width: 150px;
+	width: auto;
+	flex: none;
+}
+.dashboard-pmsec-newgroup-btn {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 14px 10px;
+	border-radius: var(--db-radius-md, 12px);
+	border: 1.5px dashed var(--db-border-card, var(--background-modifier-border));
+	background: none;
+	color: var(--db-text-muted, var(--text-muted));
+	font-size: 12.5px;
+	font-weight: 800;
+	cursor: pointer;
+}
+.dashboard-pmsec-newgroup-btn:hover {
+	color: var(--db-text, var(--text-normal));
+	background: var(--db-bg-hover, var(--background-modifier-hover));
+}
+
+/* ── 3.9.13 · Sticky config dialog: uniform field widths ── */
+.dashboard-sticky-cfg .dashboard-library-config-inline-label {
+	flex: 0 0 96px;
+	text-align: right;
+}
+.dashboard-sticky-cfg .dashboard-pmsec-edit-controls {
+	flex: 1;
+	display: flex;
+	min-width: 0;
+}
+.dashboard-sticky-cfg .dashboard-pmsec-folderwrap {
+	flex: 1;
+	display: flex;
+	gap: 6px;
+	min-width: 0;
+}
+.dashboard-sticky-cfg input[type="text"],
+.dashboard-sticky-cfg select {
+	flex: 1;
+	width: 100%;
+	min-width: 0;
+}
+
+/* Board modal: the scanned folder's path line. */
+.dashboard-pmsec-folder-label {
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--db-text-faint, var(--text-faint));
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+	/* ===================================================================
+	   20. ICELAND (冰岛) — International Typographic Style
+	   Sterile white/graphite, hairline rules, NO shadows, near-zero radii,
+	   ink-black accent + one Swiss-red rule. Typography does the work.
+	   =================================================================== */
+.apex-dashboard-root[data-theme="iceland"] {
+	--db-bg: #f5f5f3;
+	--db-bg-section: #fafaf8;
+	--db-bg-card: #ffffff;
+	--db-bg-card-hover: #f7f7f5;
+	--db-bg-sidebar: #fafaf8;
+	--db-bg-input: #efefec;
+	--db-bg-btn: #16161a;
+	--db-bg-btn-hover: #2e2e33;
+	--db-bg-banner: #e8e8e4;
+	--db-bg-overlay: linear-gradient(180deg, rgba(10, 10, 12, 0.05) 0%, rgba(10, 10, 12, 0.42) 100%);
+	--db-bg-hover: #f0f0ed;
+	--db-bg-hover-strong: #e6e6e2;
+	--db-bg-add-section: #fafaf8;
+	--db-bg-drop-indicator: rgba(230, 51, 41, 0.1);
+
+	--db-border: #dcdcd8;
+	--db-border-card: #d4d4d0;
+	--db-border-section: #dcdcd8;
+	--db-border-sidebar: #dcdcd8;
+	--db-border-input: #cfcfca;
+	--db-border-input-focus: #16161a;
+	--db-border-btn: #16161a;
+	--db-border-add-section: #b8b8b2;
+
+	--db-text: #16161a;
+	--db-text-muted: #55555a;
+	--db-text-faint: #9a9aa0;
+	--db-text-inverse: #ffffff;
+	--db-text-inverse-muted: rgba(255, 255, 255, 0.7);
+
+	/* Ink black is the accent; the one loud color is the Swiss-red rule */
+	--db-accent: #16161a;
+	--db-accent-light: #3a3a40;
+	--db-danger: #e63329;
+
+	--db-shadow-card: none;
+	--db-shadow-card-hover: none;
+	--db-backdrop-blur: none;
+
+	--db-radius-sm: 2px;
+	--db-radius-md: 4px;
+	--db-radius-lg: 6px;
+
+	--db-font: 'Helvetica Neue', 'Helvetica', 'Arial', 'PingFang SC', var(--font-interface);
+	--db-progress-from: #16161a;
+	--db-progress-to: #e63329;
+	--db-checkbox: #16161a;
+	--db-quote-border: #e63329;
+	--db-link: #16161a;
+
+	--db-bg-modal: #ffffff;
+	--db-bg-modal-raised: rgba(22, 22, 26, 0.04);
+
+	/* Solid accent/bg-btn surfaces take inverse ink (Rae: 灰底黑字看不清) —
+	   every button/chip that paints --db-bg-btn / --db-accent reads this. */
+	--db-btn-ink: var(--db-text-inverse);
+	--text-on-accent: var(--db-text-inverse);
+}
+.theme-dark .apex-dashboard-root[data-theme="iceland"] {
+	--db-bg: #101012;
+	--db-bg-section: #17171a;
+	--db-bg-card: #1c1c20;
+	--db-bg-card-hover: #232328;
+	--db-bg-sidebar: #17171a;
+	--db-bg-input: #1a1a1e;
+	--db-bg-btn: #f0f0f2;
+	--db-bg-btn-hover: #ffffff;
+	--db-bg-banner: #17171a;
+	--db-bg-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.5) 100%);
+	--db-bg-hover: #202024;
+	--db-bg-hover-strong: #29292e;
+	--db-bg-add-section: #17171a;
+	--db-bg-drop-indicator: rgba(255, 81, 71, 0.12);
+
+	--db-border: #2c2c31;
+	--db-border-card: #323237;
+	--db-border-section: #2c2c31;
+	--db-border-sidebar: #2c2c31;
+	--db-border-input: #333338;
+	--db-border-input-focus: #f0f0f2;
+	--db-border-btn: #f0f0f2;
+	--db-border-add-section: #45454b;
+
+	--db-text: #ececee;
+	--db-text-muted: #a2a2a8;
+	--db-text-faint: #6a6a70;
+	--db-text-inverse: #101012;
+	--db-text-inverse-muted: rgba(16, 16, 18, 0.66);
+
+	--db-accent: #f0f0f2;
+	--db-accent-light: #ffffff;
+	--db-danger: #ff5147;
+
+	--db-progress-from: #f0f0f2;
+	--db-progress-to: #ff5147;
+	--db-checkbox: #f0f0f2;
+	--db-quote-border: #ff5147;
+	--db-link: #ececee;
+
+	--db-bg-modal: #1c1c20;
+	--db-bg-modal-raised: rgba(236, 236, 238, 0.05);
+
+	/* Solid accent/bg-btn surfaces take inverse ink (Rae: 灰底黑字看不清) —
+	   every button/chip that paints --db-bg-btn / --db-accent reads this. */
+	--db-btn-ink: var(--db-text-inverse);
+	--text-on-accent: var(--db-text-inverse);
+}
+
+/* Iceland per-section hues — restrained graphic set, shared across modes */
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="sticky"] { --db-sec-hue: #e63329; --db-sec-glow: rgba(230, 51, 41, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="projects"] { --db-sec-hue: #16161a; --db-sec-glow: rgba(22, 22, 26, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="library"] { --db-sec-hue: #4a6fa5; --db-sec-glow: rgba(74, 111, 165, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="folder"] { --db-sec-hue: #6b7f6b; --db-sec-glow: rgba(107, 127, 107, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="weread"] { --db-sec-hue: #3d8a8a; --db-sec-glow: rgba(61, 138, 138, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="ticktick"] { --db-sec-hue: #5a8a4a; --db-sec-glow: rgba(90, 138, 74, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="calendar"] { --db-sec-hue: #d07a2e; --db-sec-glow: rgba(208, 122, 46, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="heatmap"] { --db-sec-hue: #b5455a; --db-sec-glow: rgba(181, 69, 90, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="dataview"] { --db-sec-hue: #3a7d96; --db-sec-glow: rgba(58, 125, 150, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="web"] { --db-sec-hue: #5b5ea6; --db-sec-glow: rgba(91, 94, 166, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="rss"] { --db-sec-hue: #b58a1e; --db-sec-glow: rgba(181, 138, 30, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="pipeline"] { --db-sec-hue: #6a8f3d; --db-sec-glow: rgba(106, 143, 61, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="skills"] { --db-sec-hue: #b0567e; --db-sec-glow: rgba(176, 86, 126, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="pm"] { --db-sec-hue: #4a72a8; --db-sec-glow: rgba(74, 114, 168, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="images"] { --db-sec-hue: #b5456b; --db-sec-glow: rgba(181, 69, 107, 0.1); }
+.apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="videos"] { --db-sec-hue: #7a6aa8; --db-sec-glow: rgba(122, 106, 168, 0.1); }
+.theme-dark .apex-dashboard-root[data-theme="iceland"] .dashboard-section-row[data-section-type="projects"] { --db-sec-hue: #f0f0f2; --db-sec-glow: rgba(240, 240, 242, 0.08); }
+
+/* Iceland component touches — typography does the work */
+[data-theme="iceland"] .dashboard-banner {
+	filter: grayscale(1);
+	border-radius: 0;
+}
+/* The one loud red rule under the plate */
+[data-theme="iceland"] .dashboard-banner::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 5px;
+	background: #e63329;
+}
+[data-theme="iceland"] .dashboard-banner-overlay {
+	background: linear-gradient(180deg, rgba(10, 10, 12, 0.05) 0%, rgba(10, 10, 12, 0.45) 100%);
+}
+[data-theme="iceland"] .dashboard-banner-quote {
+	color: #ffffff;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+[data-theme="iceland"] .dashboard-section-title {
+	letter-spacing: 0.08em;
+}
+[data-theme="iceland"] .dashboard-card,
+[data-theme="iceland"] .dashboard-section-row {
+	border-radius: var(--db-radius-md);
+	box-shadow: none;
+}
+[data-theme="iceland"] .dashboard-add-section {
+	border: 1px solid var(--db-border-add-section);
+	border-radius: 0;
+	color: var(--db-text-faint);
+}
+[data-theme="iceland"] .dashboard-add-section:hover {
+	border-color: #e63329;
+	color: #e63329;
+	background: none;
+}
+[data-theme="iceland"] .dashboard-modal-btn--confirm {
+	background: #16161a;
+	color: #ffffff;
+	border-radius: 0;
+}
+.theme-dark [data-theme="iceland"] .dashboard-modal-btn--confirm { background: #f0f0f2; color: #101012; }
+[data-theme="iceland"] .dashboard-sidebar-pomodoro-main-btn {
+	background-color: var(--db-accent) !important;
+	color: var(--db-text-inverse) !important;
+	border-radius: 0 !important;
+	padding: 6px 18px 6px !important;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+	/* ===================================================================
+	   21. BRUTAL (新粗野) — neo-brutalist family
+	   Poster grounds, 2px ink frames, HARD solid offset shadows, sharp
+	   corners, Verdana chunk. Four released pairings:
+	     brutal               cream × cherry red   (inverse white)
+	     brutal-paper         paper × yellow       (inverse ink)
+	     brutal-paper-magenta paper × magenta      (inverse white)
+	     brutal-rose          rose  × dark gray    (inverse white)
+	   Danger stays #e5383b in every pairing.
+	   =================================================================== */
+.apex-dashboard-root[data-theme="brutal"] {
+	--db-bg: #f6efe0;
+	--db-bg-section: #fbf3e2;
+	--db-bg-card: #fffcf3;
+	--db-bg-card-hover: #fdf6e6;
+	--db-bg-sidebar: #fbf3e2;
+	--db-bg-input: #f6ecd7;
+	--db-bg-btn: #c8102e;
+	--db-bg-btn-hover: #e03048;
+	--db-bg-banner: #f0e5cd;
+	--db-bg-overlay: linear-gradient(180deg, rgba(20, 18, 15, 0.05) 0%, rgba(20, 18, 15, 0.4) 100%);
+	--db-bg-hover: #f4ead4;
+	--db-bg-hover-strong: #ecdfc2;
+	--db-bg-add-section: #fbf3e2;
+	--db-bg-drop-indicator: rgba(200, 16, 46, 0.12);
+
+	--db-border: #1c1a17;
+	--db-border-card: #1c1a17;
+	--db-border-section: #1c1a17;
+	--db-border-sidebar: #1c1a17;
+	--db-border-input: #1c1a17;
+	--db-border-input-focus: #1c1a17;
+	--db-border-btn: #1c1a17;
+	--db-border-add-section: #1c1a17;
+
+	--db-text: #14120f;
+	--db-text-muted: #4f4a42;
+	--db-text-faint: #a39b8d;
+	--db-text-inverse: #ffffff;
+	--db-text-inverse-muted: rgba(255, 255, 255, 0.78);
+
+	/* Cherry red — the loud accent; ink frames carry the structure */
+	--db-accent: #c8102e;
+	--db-accent-light: #e03048;
+	--db-danger: #e5383b;
+
+	--db-shadow-card: 4px 4px 0 #1c1a17;
+	--db-shadow-card-hover: 6px 6px 0 #1c1a17;
+	--db-backdrop-blur: none;
+
+	--db-radius-sm: 0px;
+	--db-radius-md: 2px;
+	--db-radius-lg: 4px;
+
+	--db-font: 'Verdana', 'Tahoma', 'PingFang SC', var(--font-interface);
+	--db-progress-from: #c8102e;
+	--db-progress-to: #14120f;
+	--db-checkbox: #c8102e;
+	--db-quote-border: #1c1a17;
+	--db-link: #8e0b21;
+
+	--db-bg-modal: #fffcf3;
+	--db-bg-modal-raised: rgba(20, 18, 15, 0.05);
+
+	/* Solid accent/bg-btn surfaces take inverse ink (Rae: 灰底黑字看不清) —
+	   every button/chip that paints --db-bg-btn / --db-accent reads this. */
+	--db-btn-ink: var(--db-text-inverse);
+	--text-on-accent: var(--db-text-inverse);
+}
+.theme-dark .apex-dashboard-root[data-theme="brutal"] {
+	--db-bg: #121014;
+	--db-bg-section: #1a171c;
+	--db-bg-card: #232028;
+	--db-bg-card-hover: #2b2830;
+	--db-bg-sidebar: #1a171c;
+	--db-bg-input: #1e1b22;
+	--db-bg-btn: #d7263d;
+	--db-bg-btn-hover: #ee4f66;
+	--db-bg-banner: #1a171c;
+	--db-bg-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%);
+	--db-bg-hover: #26232b;
+	--db-bg-hover-strong: #302c35;
+	--db-bg-add-section: #1a171c;
+	--db-bg-drop-indicator: rgba(215, 38, 61, 0.16);
+
+	--db-border: #efe6d8;
+	--db-border-card: #efe6d8;
+	--db-border-section: #efe6d8;
+	--db-border-sidebar: #efe6d8;
+	--db-border-input: #efe6d8;
+	--db-border-input-focus: #d7263d;
+	--db-border-btn: #efe6d8;
+	--db-border-add-section: #efe6d8;
+
+	--db-text: #f4eee3;
+	--db-text-muted: #b5ad9f;
+	--db-text-faint: #7d766a;
+	--db-text-inverse: #ffffff;
+	--db-text-inverse-muted: rgba(255, 255, 255, 0.78);
+
+	--db-accent: #d7263d;
+	--db-accent-light: #ee4f66;
+	--db-danger: #e5383b;
+
+	--db-shadow-card: 4px 4px 0 #35312b;
+	--db-shadow-card-hover: 6px 6px 0 #d7263d;
+	--db-backdrop-blur: none;
+
+	--db-progress-from: #d7263d;
+	--db-progress-to: #f4eee3;
+	--db-checkbox: #d7263d;
+	--db-quote-border: #d7263d;
+	--db-link: #ee4f66;
+
+	--db-bg-modal: #232028;
+	--db-bg-modal-raised: rgba(244, 238, 227, 0.05);
+
+	/* Solid accent/bg-btn surfaces take inverse ink (Rae: 灰底黑字看不清) —
+	   every button/chip that paints --db-bg-btn / --db-accent reads this. */
+	--db-btn-ink: var(--db-text-inverse);
+	--text-on-accent: var(--db-text-inverse);
+}
+
+/* --- brutal-paper 纸白×黄 --- */
+.apex-dashboard-root[data-theme="brutal-paper"] {
+	--db-bg: #f0f0eb;
+	--db-bg-section: #f8f8f4;
+	--db-bg-card: #fffef9;
+	--db-bg-card-hover: #f9f9f3;
+	--db-bg-sidebar: #f6f6f1;
+	--db-bg-input: #ebebe5;
+	--db-bg-btn: #ffd60a;
+	--db-bg-btn-hover: #ffdf4d;
+	--db-bg-banner: #e6e6e0;
+	--db-bg-overlay: linear-gradient(180deg, rgba(20, 18, 15, 0.05) 0%, rgba(20, 18, 15, 0.4) 100%);
+	--db-bg-hover: #eeeee8;
+	--db-bg-hover-strong: #e3e3dc;
+	--db-bg-add-section: #f6f6f1;
+	--db-bg-drop-indicator: rgba(255, 214, 10, 0.12);
+
+	--db-border: #1c1a17;
+	--db-border-card: #1c1a17;
+	--db-border-section: #1c1a17;
+	--db-border-sidebar: #1c1a17;
+	--db-border-input: #1c1a17;
+	--db-border-input-focus: #1c1a17;
+	--db-border-btn: #1c1a17;
+	--db-border-add-section: #1c1a17;
+
+	--db-text: #14120f;
+	--db-text-muted: #4f4a42;
+	--db-text-faint: #a39b8d;
+	--db-text-inverse: #14120f;
+	--db-text-inverse-muted: rgba(20, 18, 15, 0.62);
+
+	--db-accent: #ffd60a;
+	--db-accent-light: #ffdf4d;
+	--db-danger: #e5383b;
+
+	--db-shadow-card: 4px 4px 0 #1c1a17;
+	--db-shadow-card-hover: 6px 6px 0 #1c1a17;
+	--db-backdrop-blur: none;
+
+	--db-radius-sm: 0px;
+	--db-radius-md: 2px;
+	--db-radius-lg: 4px;
+
+	--db-font: 'Verdana', 'Tahoma', 'PingFang SC', var(--font-interface);
+	--db-progress-from: #ffd60a;
+	--db-progress-to: #14120f;
+	--db-checkbox: #ffd60a;
+	--db-quote-border: #1c1a17;
+	--db-link: #8a6d00;
+
+	--db-bg-modal: #fffef9;
+	--db-bg-modal-raised: rgba(20, 18, 15, 0.05);
+
+	/* Solid accent/bg-btn surfaces take inverse ink (Rae: 灰底黑字看不清) —
+	   every button/chip that paints --db-bg-btn / --db-accent reads this. */
+	--db-btn-ink: var(--db-text-inverse);
+	--text-on-accent: var(--db-text-inverse);
+}
+.theme-dark .apex-dashboard-root[data-theme="brutal-paper"] {
+	--db-bg: #0f0f11;
+	--db-bg-section: #161619;
+	--db-bg-card: #1d1d21;
+	--db-bg-card-hover: #25252a;
+	--db-bg-sidebar: #161619;
+	--db-bg-input: #131316;
+	--db-bg-btn: #ffd60a;
+	--db-bg-btn-hover: #ffdf4d;
+	--db-bg-banner: #161619;
+	--db-bg-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%);
+	--db-bg-hover: #1b1b1f;
+	--db-bg-hover-strong: #232327;
+	--db-bg-add-section: #161619;
+	--db-bg-drop-indicator: rgba(255, 214, 10, 0.16);
+
+	--db-border: #efe6d8;
+	--db-border-card: #efe6d8;
+	--db-border-section: #efe6d8;
+	--db-border-sidebar: #efe6d8;
+	--db-border-input: #efe6d8;
+	--db-border-input-focus: #ffd60a;
+	--db-border-btn: #efe6d8;
+	--db-border-add-section: #efe6d8;
+
+	--db-text: #f4eee3;
+	--db-text-muted: #b5ad9f;
+	--db-text-faint: #7d766a;
+	--db-text-inverse: #14120f;
+	--db-text-inverse-muted: rgba(20, 18, 15, 0.62);
+
+	--db-accent: #ffd60a;
+	--db-accent-light: #ffdf4d;
+	--db-danger: #e5383b;
+
+	--db-shadow-card: 4px 4px 0 #35312b;
+	--db-shadow-card-hover: 6px 6px 0 #ffd60a;
+	--db-backdrop-blur: none;
+
+	--db-progress-from: #ffd60a;
+	--db-progress-to: #f4eee3;
+	--db-checkbox: #ffd60a;
+	--db-quote-border: #ffd60a;
+	--db-link: #ffdf4d;
+
+	--db-bg-modal: #1d1d21;
+	--db-bg-modal-raised: rgba(244, 238, 227, 0.05);
+
+	/* Solid accent/bg-btn surfaces take inverse ink (Rae: 灰底黑字看不清) —
+	   every button/chip that paints --db-bg-btn / --db-accent reads this. */
+	--db-btn-ink: var(--db-text-inverse);
+	--text-on-accent: var(--db-text-inverse);
+}
+
+/* --- brutal-paper-magenta 纸白×洋红 --- */
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] {
+	--db-bg: #f0f0eb;
+	--db-bg-section: #f8f8f4;
+	--db-bg-card: #fffef9;
+	--db-bg-card-hover: #f9f9f3;
+	--db-bg-sidebar: #f6f6f1;
+	--db-bg-input: #ebebe5;
+	--db-bg-btn: #e93d82;
+	--db-bg-btn-hover: #f0609c;
+	--db-bg-banner: #e6e6e0;
+	--db-bg-overlay: linear-gradient(180deg, rgba(20, 18, 15, 0.05) 0%, rgba(20, 18, 15, 0.4) 100%);
+	--db-bg-hover: #eeeee8;
+	--db-bg-hover-strong: #e3e3dc;
+	--db-bg-add-section: #f6f6f1;
+	--db-bg-drop-indicator: rgba(233, 61, 130, 0.12);
+
+	--db-border: #1c1a17;
+	--db-border-card: #1c1a17;
+	--db-border-section: #1c1a17;
+	--db-border-sidebar: #1c1a17;
+	--db-border-input: #1c1a17;
+	--db-border-input-focus: #1c1a17;
+	--db-border-btn: #1c1a17;
+	--db-border-add-section: #1c1a17;
+
+	--db-text: #14120f;
+	--db-text-muted: #4f4a42;
+	--db-text-faint: #a39b8d;
+	--db-text-inverse: #ffffff;
+	--db-text-inverse-muted: rgba(255, 255, 255, 0.78);
+
+	--db-accent: #e93d82;
+	--db-accent-light: #f0609c;
+	--db-danger: #e5383b;
+
+	--db-shadow-card: 4px 4px 0 #1c1a17;
+	--db-shadow-card-hover: 6px 6px 0 #1c1a17;
+	--db-backdrop-blur: none;
+
+	--db-radius-sm: 0px;
+	--db-radius-md: 2px;
+	--db-radius-lg: 4px;
+
+	--db-font: 'Verdana', 'Tahoma', 'PingFang SC', var(--font-interface);
+	--db-progress-from: #e93d82;
+	--db-progress-to: #14120f;
+	--db-checkbox: #e93d82;
+	--db-quote-border: #1c1a17;
+	--db-link: #a82a5e;
+
+	--db-bg-modal: #fffef9;
+	--db-bg-modal-raised: rgba(20, 18, 15, 0.05);
+
+	/* Solid accent/bg-btn surfaces take inverse ink (Rae: 灰底黑字看不清) —
+	   every button/chip that paints --db-bg-btn / --db-accent reads this. */
+	--db-btn-ink: var(--db-text-inverse);
+	--text-on-accent: var(--db-text-inverse);
+}
+.theme-dark .apex-dashboard-root[data-theme="brutal-paper-magenta"] {
+	--db-bg: #0f0f11;
+	--db-bg-section: #161619;
+	--db-bg-card: #1d1d21;
+	--db-bg-card-hover: #25252a;
+	--db-bg-sidebar: #161619;
+	--db-bg-input: #131316;
+	--db-bg-btn: #f0609c;
+	--db-bg-btn-hover: #f782b3;
+	--db-bg-banner: #161619;
+	--db-bg-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%);
+	--db-bg-hover: #1b1b1f;
+	--db-bg-hover-strong: #232327;
+	--db-bg-add-section: #161619;
+	--db-bg-drop-indicator: rgba(240, 96, 156, 0.16);
+
+	--db-border: #efe6d8;
+	--db-border-card: #efe6d8;
+	--db-border-section: #efe6d8;
+	--db-border-sidebar: #efe6d8;
+	--db-border-input: #efe6d8;
+	--db-border-input-focus: #f0609c;
+	--db-border-btn: #efe6d8;
+	--db-border-add-section: #efe6d8;
+
+	--db-text: #f4eee3;
+	--db-text-muted: #b5ad9f;
+	--db-text-faint: #7d766a;
+	--db-text-inverse: #ffffff;
+	--db-text-inverse-muted: rgba(255, 255, 255, 0.78);
+
+	--db-accent: #f0609c;
+	--db-accent-light: #f782b3;
+	--db-danger: #e5383b;
+
+	--db-shadow-card: 4px 4px 0 #35312b;
+	--db-shadow-card-hover: 6px 6px 0 #f0609c;
+	--db-backdrop-blur: none;
+
+	--db-progress-from: #f0609c;
+	--db-progress-to: #f4eee3;
+	--db-checkbox: #f0609c;
+	--db-quote-border: #f0609c;
+	--db-link: #f782b3;
+
+	--db-bg-modal: #1d1d21;
+	--db-bg-modal-raised: rgba(244, 238, 227, 0.05);
+
+	/* Solid accent/bg-btn surfaces take inverse ink (Rae: 灰底黑字看不清) —
+	   every button/chip that paints --db-bg-btn / --db-accent reads this. */
+	--db-btn-ink: var(--db-text-inverse);
+	--text-on-accent: var(--db-text-inverse);
+}
+
+/* --- brutal-rose 淡粉×深灰 --- */
+.apex-dashboard-root[data-theme="brutal-rose"] {
+	--db-bg: #f7e7e6;
+	--db-bg-section: #fbeeee;
+	--db-bg-card: #fffaf8;
+	--db-bg-card-hover: #fdf1ef;
+	--db-bg-sidebar: #faeceb;
+	--db-bg-input: #f2dfdd;
+	--db-bg-btn: #4a4a50;
+	--db-bg-btn-hover: #62626a;
+	--db-bg-banner: #f1dcd9;
+	--db-bg-overlay: linear-gradient(180deg, rgba(20, 18, 15, 0.05) 0%, rgba(20, 18, 15, 0.4) 100%);
+	--db-bg-hover: #f8e9e7;
+	--db-bg-hover-strong: #f2ddda;
+	--db-bg-add-section: #fbeeee;
+	--db-bg-drop-indicator: rgba(74, 74, 80, 0.12);
+
+	--db-border: #1c1a17;
+	--db-border-card: #1c1a17;
+	--db-border-section: #1c1a17;
+	--db-border-sidebar: #1c1a17;
+	--db-border-input: #1c1a17;
+	--db-border-input-focus: #1c1a17;
+	--db-border-btn: #1c1a17;
+	--db-border-add-section: #1c1a17;
+
+	--db-text: #14120f;
+	--db-text-muted: #4f4a42;
+	--db-text-faint: #a39b8d;
+	--db-text-inverse: #ffffff;
+	--db-text-inverse-muted: rgba(255, 255, 255, 0.78);
+
+	--db-accent: #4a4a50;
+	--db-accent-light: #62626a;
+	--db-danger: #e5383b;
+
+	--db-shadow-card: 4px 4px 0 #1c1a17;
+	--db-shadow-card-hover: 6px 6px 0 #1c1a17;
+	--db-backdrop-blur: none;
+
+	--db-radius-sm: 0px;
+	--db-radius-md: 2px;
+	--db-radius-lg: 4px;
+
+	--db-font: 'Verdana', 'Tahoma', 'PingFang SC', var(--font-interface);
+	--db-progress-from: #4a4a50;
+	--db-progress-to: #14120f;
+	--db-checkbox: #4a4a50;
+	--db-quote-border: #1c1a17;
+	--db-link: #35353b;
+
+	--db-bg-modal: #fffaf8;
+	--db-bg-modal-raised: rgba(20, 18, 15, 0.05);
+
+	/* Solid accent/bg-btn surfaces take inverse ink (Rae: 灰底黑字看不清) —
+	   every button/chip that paints --db-bg-btn / --db-accent reads this. */
+	--db-btn-ink: var(--db-text-inverse);
+	--text-on-accent: var(--db-text-inverse);
+}
+.theme-dark .apex-dashboard-root[data-theme="brutal-rose"] {
+	--db-bg: #151011;
+	--db-bg-section: #1e1719;
+	--db-bg-card: #241b1d;
+	--db-bg-card-hover: #2d2325;
+	--db-bg-sidebar: #1e1719;
+	--db-bg-input: #191314;
+	--db-bg-btn: #6a6a72;
+	--db-bg-btn-hover: #84848c;
+	--db-bg-banner: #1e1719;
+	--db-bg-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.5) 100%);
+	--db-bg-hover: #221a1c;
+	--db-bg-hover-strong: #2b2224;
+	--db-bg-add-section: #1e1719;
+	--db-bg-drop-indicator: rgba(106, 106, 114, 0.16);
+
+	--db-border: #efe6d8;
+	--db-border-card: #efe6d8;
+	--db-border-section: #efe6d8;
+	--db-border-sidebar: #efe6d8;
+	--db-border-input: #efe6d8;
+	--db-border-input-focus: #84848c;
+	--db-border-btn: #efe6d8;
+	--db-border-add-section: #efe6d8;
+
+	--db-text: #f4eee3;
+	--db-text-muted: #b5ad9f;
+	--db-text-faint: #7d766a;
+	--db-text-inverse: #ffffff;
+	--db-text-inverse-muted: rgba(255, 255, 255, 0.78);
+
+	--db-accent: #6a6a72;
+	--db-accent-light: #84848c;
+	--db-danger: #e5383b;
+
+	--db-shadow-card: 4px 4px 0 #35312b;
+	--db-shadow-card-hover: 6px 6px 0 #84848c;
+	--db-backdrop-blur: none;
+
+	--db-progress-from: #6a6a72;
+	--db-progress-to: #f4eee3;
+	--db-checkbox: #6a6a72;
+	--db-quote-border: #84848c;
+	--db-link: #9a9aa2;
+
+	--db-bg-modal: #241b1d;
+	--db-bg-modal-raised: rgba(244, 238, 227, 0.05);
+
+	/* Solid accent/bg-btn surfaces take inverse ink (Rae: 灰底黑字看不清) —
+	   every button/chip that paints --db-bg-btn / --db-accent reads this. */
+	--db-btn-ink: var(--db-text-inverse);
+	--text-on-accent: var(--db-text-inverse);
+}
+
+/* Brutal per-section hues — loud primaries, shared by all four pairings */
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="sticky"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="sticky"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="sticky"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="sticky"] { --db-sec-hue: #59a7ff; --db-sec-glow: rgba(89, 167, 255, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="projects"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="projects"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="projects"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="projects"] { --db-sec-hue: #ffb020; --db-sec-glow: rgba(255, 176, 32, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="library"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="library"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="library"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="library"] { --db-sec-hue: #b07fff; --db-sec-glow: rgba(176, 127, 255, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="folder"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="folder"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="folder"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="folder"] { --db-sec-hue: #6cc24a; --db-sec-glow: rgba(108, 194, 74, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="weread"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="weread"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="weread"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="weread"] { --db-sec-hue: #35c1b5; --db-sec-glow: rgba(53, 193, 181, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="ticktick"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="ticktick"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="ticktick"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="ticktick"] { --db-sec-hue: #7ed957; --db-sec-glow: rgba(126, 217, 87, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="calendar"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="calendar"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="calendar"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="calendar"] { --db-sec-hue: #ff6b6b; --db-sec-glow: rgba(255, 107, 107, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="heatmap"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="heatmap"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="heatmap"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="heatmap"] { --db-sec-hue: #ff5d8f; --db-sec-glow: rgba(255, 93, 143, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="dataview"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="dataview"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="dataview"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="dataview"] { --db-sec-hue: #40c9e0; --db-sec-glow: rgba(64, 201, 224, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="web"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="web"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="web"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="web"] { --db-sec-hue: #7a8cff; --db-sec-glow: rgba(122, 140, 255, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="rss"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="rss"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="rss"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="rss"] { --db-sec-hue: #ffca3a; --db-sec-glow: rgba(255, 202, 58, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="pipeline"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="pipeline"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="pipeline"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="pipeline"] { --db-sec-hue: #a3e635; --db-sec-glow: rgba(163, 230, 53, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="skills"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="skills"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="skills"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="skills"] { --db-sec-hue: #ff8fb8; --db-sec-glow: rgba(255, 143, 184, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="pm"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="pm"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="pm"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="pm"] { --db-sec-hue: #52b9ff; --db-sec-glow: rgba(82, 185, 255, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="images"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="images"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="images"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="images"] { --db-sec-hue: #ff6b81; --db-sec-glow: rgba(255, 107, 129, 0.16); }
+.apex-dashboard-root[data-theme="brutal"] .dashboard-section-row[data-section-type="videos"],
+.apex-dashboard-root[data-theme="brutal-paper"] .dashboard-section-row[data-section-type="videos"],
+.apex-dashboard-root[data-theme="brutal-paper-magenta"] .dashboard-section-row[data-section-type="videos"],
+.apex-dashboard-root[data-theme="brutal-rose"] .dashboard-section-row[data-section-type="videos"] { --db-sec-hue: #c084fc; --db-sec-glow: rgba(192, 132, 252, 0.16); }
+
+/* Brutal component touches — everything gets the ink treatment.
+   Grouped across the four released pairings; accents ride the tokens. */
+[data-theme="brutal"] .dashboard-banner,
+[data-theme="brutal-paper"] .dashboard-banner,
+[data-theme="brutal-paper-magenta"] .dashboard-banner,
+[data-theme="brutal-rose"] .dashboard-banner {
+	border: 3px solid var(--db-border-card);
+	box-shadow: 6px 6px 0 var(--db-border-card);
+}
+.theme-dark [data-theme="brutal"] .dashboard-banner,
+.theme-dark [data-theme="brutal-paper"] .dashboard-banner,
+.theme-dark [data-theme="brutal-paper-magenta"] .dashboard-banner,
+.theme-dark [data-theme="brutal-rose"] .dashboard-banner {
+	box-shadow: 6px 6px 0 #35312b;
+}
+[data-theme="brutal"] .dashboard-banner-overlay,
+[data-theme="brutal-paper"] .dashboard-banner-overlay,
+[data-theme="brutal-paper-magenta"] .dashboard-banner-overlay,
+[data-theme="brutal-rose"] .dashboard-banner-overlay {
+	background: linear-gradient(180deg, rgba(20, 18, 15, 0.18) 0%, rgba(20, 18, 15, 0.52) 100%);
+}
+[data-theme="brutal"] .dashboard-banner-quote,
+[data-theme="brutal-paper"] .dashboard-banner-quote,
+[data-theme="brutal-paper-magenta"] .dashboard-banner-quote,
+[data-theme="brutal-rose"] .dashboard-banner-quote {
+	color: #ffffff;
+	font-weight: 700;
+	text-shadow: 2px 2px 0 rgba(20, 18, 15, 0.6);
+}
+[data-theme="brutal"] .dashboard-banner-author,
+[data-theme="brutal-paper"] .dashboard-banner-author,
+[data-theme="brutal-paper-magenta"] .dashboard-banner-author,
+[data-theme="brutal-rose"] .dashboard-banner-author { color: rgba(255, 255, 255, 0.8); }
+
+[data-theme="brutal"] .dashboard-card,
+[data-theme="brutal-paper"] .dashboard-card,
+[data-theme="brutal-paper-magenta"] .dashboard-card,
+[data-theme="brutal-rose"] .dashboard-card,
+[data-theme="brutal"] .dashboard-section-row,
+[data-theme="brutal-paper"] .dashboard-section-row,
+[data-theme="brutal-paper-magenta"] .dashboard-section-row,
+[data-theme="brutal-rose"] .dashboard-section-row,
+[data-theme="brutal"] .dashboard-section,
+[data-theme="brutal-paper"] .dashboard-section,
+[data-theme="brutal-paper-magenta"] .dashboard-section,
+[data-theme="brutal-rose"] .dashboard-section,
+[data-theme="brutal"] .dashboard-sidebar-widget,
+[data-theme="brutal-paper"] .dashboard-sidebar-widget,
+[data-theme="brutal-paper-magenta"] .dashboard-sidebar-widget,
+[data-theme="brutal-rose"] .dashboard-sidebar-widget {
+	border-width: 2px;
+}
+[data-theme="brutal"] .dashboard-add-section,
+[data-theme="brutal-paper"] .dashboard-add-section,
+[data-theme="brutal-paper-magenta"] .dashboard-add-section,
+[data-theme="brutal-rose"] .dashboard-add-section {
+	border: 2px dashed var(--db-border-add-section);
+	color: var(--db-text-muted);
+}
+[data-theme="brutal"] .dashboard-add-section:hover,
+[data-theme="brutal-paper"] .dashboard-add-section:hover,
+[data-theme="brutal-paper-magenta"] .dashboard-add-section:hover,
+[data-theme="brutal-rose"] .dashboard-add-section:hover {
+	background: var(--db-accent);
+	color: var(--db-text-inverse);
+	border-style: solid;
+}
+[data-theme="brutal"] .dashboard-modal-btn--confirm,
+[data-theme="brutal-paper"] .dashboard-modal-btn--confirm,
+[data-theme="brutal-paper-magenta"] .dashboard-modal-btn--confirm,
+[data-theme="brutal-rose"] .dashboard-modal-btn--confirm {
+	border: 2px solid var(--db-border-card);
+	box-shadow: 3px 3px 0 var(--db-border-card);
+}
+[data-theme="brutal"] .dashboard-modal-btn--confirm:active,
+[data-theme="brutal-paper"] .dashboard-modal-btn--confirm:active,
+[data-theme="brutal-paper-magenta"] .dashboard-modal-btn--confirm:active,
+[data-theme="brutal-rose"] .dashboard-modal-btn--confirm:active { transform: translate(3px, 3px); box-shadow: none; }
+[data-theme="brutal"] .dashboard-sidebar-pomodoro-main-btn,
+[data-theme="brutal-paper"] .dashboard-sidebar-pomodoro-main-btn,
+[data-theme="brutal-paper-magenta"] .dashboard-sidebar-pomodoro-main-btn,
+[data-theme="brutal-rose"] .dashboard-sidebar-pomodoro-main-btn {
+	background-color: var(--db-accent) !important;
+	color: var(--db-text-inverse) !important;
+	border: 2px solid var(--db-border-card) !important;
+	box-shadow: 3px 3px 0 var(--db-border-card) !important;
+	border-radius: 0 !important;
+	padding: 6px 18px 6px !important;
+	font-weight: 700;
+}
+[data-theme="brutal"] .dashboard-sidebar-pomodoro-main-btn--running,
+[data-theme="brutal-paper"] .dashboard-sidebar-pomodoro-main-btn--running,
+[data-theme="brutal-paper-magenta"] .dashboard-sidebar-pomodoro-main-btn--running,
+[data-theme="brutal-rose"] .dashboard-sidebar-pomodoro-main-btn--running {
+	background-color: var(--db-danger) !important;
+	color: #ffffff !important;
+}
+
+/* ── 3.9.13 · Fail-visible render errors (Rae: 白屏不如报错) ── */
+.dashboard-render-error {
+	margin: 10px;
+	padding: 12px 14px;
+	border-radius: var(--db-radius-md, 12px);
+	border: 1px solid color-mix(in srgb, var(--db-danger, var(--text-error)) 45%, transparent);
+	background: color-mix(in srgb, var(--db-danger, var(--text-error)) 9%, transparent);
+	color: var(--db-text, var(--text-normal));
+	min-width: 0;
+	overflow: hidden;
+}
+.dashboard-render-error-title {
+	font-size: 13px;
+	font-weight: 800;
+	margin-bottom: 8px;
+}
+.dashboard-render-error-stack {
+	margin: 0;
+	font-family: var(--font-monospace, monospace);
+	font-size: 11px;
+	line-height: 1.5;
+	white-space: pre-wrap;
+	word-break: break-all;
+	color: var(--db-text-muted, var(--text-muted));
+	max-height: 220px;
+	overflow: auto;
+}

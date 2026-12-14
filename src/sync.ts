@@ -493,6 +493,40 @@ export class SyncEngine {
 		await this.writeToDisk();
 	}
 
+	/**
+	 * Per-sticky-section save/archive overrides (undefined or an empty object
+	 * drop the key entirely so the section reverts to the global settings and
+	 * the serialized file stays clean).
+	 */
+	async updateStickyConfig(columnName: string, config: import('./types').StickyConfig | undefined): Promise<void> {
+		if (!this.data) return;
+		const cleaned = config && Object.keys(config).length > 0 ? config : undefined;
+		this.data = {
+			...this.data,
+			columns: this.data.columns.map(col =>
+				col.name === columnName ? { ...col, stickyConfig: cleaned } : col
+			),
+		};
+		await this.writeToDisk();
+	}
+
+	/**
+	 * Set (or clear, empty group) one project card's frontmatter `group` —
+	 * the kanban's drag-into-another-column and the placeholder-group drops
+	 * land here. Groups are derived from this field; there is no separate
+	 * group store.
+	 */
+	async updatePmCardGroup(path: string, group: string): Promise<void> {
+		const file = this.app.vault.getFileByPath(path);
+		if (!file) return;
+		const clean = group.trim();
+		await this.app.fileManager.processFrontMatter(file, fm => {
+			const record = fm as Record<string, unknown>;
+			if (clean) record['group'] = clean;
+			else delete record['group'];
+		});
+	}
+
 	async updateTickTickConfig(columnName: string, config: import('./types').TickTickConfig): Promise<void> {
 		if (!this.data) return;
 

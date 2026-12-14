@@ -10,11 +10,12 @@ import { ensureFolder } from './daily-notes';
 import { createNoteWithProps } from './library-new-note';
 import { dispatchSkill } from './pipeline-section';
 import { attachNoteHover } from './hover-preview';
-import { iconForExtension } from './file-types';
+import { iconForExtension, isOpenableInPopover } from './file-types';
+import { openVaultFile } from './open-file';
 import {
-	parseProjectBody, parseNoteFrontmatter, pmField, pmGroupName, pmIncome, pmKeyDate, keyDateCountdown, pmStageColor, projectFolder,
+	parseProjectBody, parseNoteFrontmatter, pmField, pmGroupName, pmIncome, pmKeyDate, keyDateCountdown, pmStageColor, projectCardFolder,
 	pmFaceFields, pmFieldEnabled, pmRawField, type PmBuiltInField,
-	insertProjectTask, removeProjectTask, renameProjectTask, reorderProjectTasks, pmLinkedFiles, pmCustomFields,
+	insertProjectTask, removeProjectTask, renameProjectTask, reorderProjectTasks, pmLinkedFiles, pmCustomFields, projectFolderFiles,
 } from './pm-model';
 import { toggleTaskLine, type PipelineTask } from './pipeline-model';
 import { startGuardedDrag } from './drag-guard';
@@ -31,7 +32,7 @@ export function pmSkillVars(projectFile: TFile, cfg: PmConfig): Record<string, s
 	return {
 		path: projectFile.path,
 		title: projectFile.basename,
-		folder: projectFolder(cfg.rootFolder ?? '', projectFile.basename),
+		folder: projectCardFolder(projectFile, cfg.rootFolder ?? ''),
 	};
 }
 
@@ -43,7 +44,10 @@ export function dispatchPmSkill(app: App, skill: PmSkill, vars: Record<string, s
  *  folder (created on demand), then OPEN it in the note popover so the
  *  click-to-write loop is one gesture. Returns the new file. */
 export async function createPmWorkNote(app: App, projectFile: TFile, cfg: PmConfig): Promise<TFile> {
-	const folder = projectFolder(cfg.rootFolder ?? '', projectFile.basename);
+	// The card's real folder (Rae's layout keeps the card INSIDE its project
+	// folder) — not the name-derived `<root>/<card name>/` guess, which used
+	// to scatter work notes into folders the project never owned.
+	const folder = projectCardFolder(projectFile, cfg.rootFolder ?? '');
 	const iso = new Date().toISOString().slice(0, 10);
 	const title = `${iso} ${t('pm.workNoteName')}`;
 	let file: TFile;
@@ -735,10 +739,10 @@ export class PmBoardModal extends Modal {
 
 		// Collections first (the search below excludes what's already shown).
 		const linked = pmLinkedFiles(frontmatter);
-		const folder = projectFolder(this.cfg.rootFolder ?? '', this.projectFile.basename);
-		const folderFiles = this.app.vault.getFiles()
-			.filter(f => f.path.startsWith(`${folder}/`) && f.path !== this.projectFile.path)
-			.sort((a, b) => b.stat.mtime - a.stat.mtime);
+		// The card's REAL folder (it lives inside its project folder), every
+		// format — the old `<root>/<card name>/` guess plus the implicit
+		// ".md everywhere" handling is why non-note files never showed up.
+		const folderFiles = projectFolderFiles(this.app, this.projectFile);
 
 		// Link an EXISTING vault file: plain-name search — type ANY part of
 		// a file name and live matches drop below the row (no "[[" prefix
@@ -795,61 +799,79 @@ export class PmBoardModal extends Modal {
 				pick(matches[0]);
 				return;
 			}
-			// No live match: try the input as an exact vault path (pasted
-			// links keep working, with or without [[ ]] and .md).
-			const raw = linkInput.value.replace(/\[\[|\]\]/g, '').split('#')[0]!.trim();
-			if (!raw) return;
-			const target = this.app.vault.getFileByPath(raw.endsWith('.md') ? raw : `${raw}.md`)
-				?? this.app.metadataCache.getFirstLinkpathDest(raw, this.projectFile.path);
-			if (!target) {
-				new Notice(t('pm.fileMissing'));
-				return;
-			}
-			pick(target);
-		};
-		linkInput.addEventListener('input', refreshMatches);
-		linkBtn.addEventListener('click', commitLink);
-		linkInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) commitLink(); });
-		linkInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) commitLink(); });
+		// No live match: try the input as an exact vault path (pasted
+		// links keep working — with or without [[ ]], and ANY extension:
+		// `报告.docx` must resolve as itself, never as `报告.docx.md`).
+		const raw = linkInput.value.replace(/\[\[|\]\]/g, '').split('#')[0]!.trim();
+		if (!raw) return;
+		const target = this.app.vault.getFileByPath(raw)
+			?? (raw.endsWith('.md') ? null : this.app.vault.getFileByPath(`${raw}.md`))
+			?? this.app.metadataCache.getFirstLinkpathDest(raw, this.projectFile.path);
+		if (!target) {
+			new Notice(t('pm.fileMissing'));
+			return;
+		}
+		pick(target);
+	};
+	linkInput.addEventListener('input', refreshMatches);
+	linkBtn.addEventListener('click', commitLink);
+	linkInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) commitLink(); });
 
 		// Linked files (frontmatter `files`) first — they carry an unlink
 		// button — then the project folder's own contents, deduped.
 		const list = sec.createDiv({ cls: 'dashboard-pmsec-files' });
 		if (linked.length === 0 && folderFiles.length === 0) {
 			list.createDiv({ cls: 'dashboard-library-empty', text: t('pm.board.noFiles') });
-			return;
-		}
-		const linkedSet = new Set(linked);
-		for (const path of linked) {
-			const file = this.app.vault.getFileByPath(path.endsWith('.md') ? path : `${path}.md`);
-			const item = list.createDiv({ cls: 'dashboard-pmsec-file dashboard-pmsec-file--linked' });
-			setIcon(item.createSpan({ cls: 'dashboard-pmsec-file-icon' }), file ? iconForExtension(file.path) : 'file-question');
-			item.createSpan({ cls: 'dashboard-pmsec-file-name', text: file ? file.basename : path });
-			if (file) {
-				item.addEventListener('click', () => new NotePopoverModal(this.app, file).open());
-				attachNoteHover(this.app, item, file, this.containerEl as unknown as import('obsidian').HoverParent);
-			} else {
-				item.addClass('dashboard-pmsec-file--missing');
+		} else {
+			// The scanned folder, named: links out of folder and links into it
+			// read differently, and the path is what makes non-note files
+			// (which no popover preview) locatable.
+			const folderPath = this.projectFile.parent?.path ?? '';
+			if (folderPath && folderFiles.length > 0) {
+				list.createDiv({ cls: 'dashboard-pmsec-folder-label', text: `${t('pm.folderLabel')} ${folderPath}/` });
 			}
-			const unlink = item.createEl('button', {
-				cls: 'dashboard-pmsec-file-unlink',
-				attr: { type: 'button', 'aria-label': t('pm.unlink'), title: t('pm.unlink') },
-			});
-			setIcon(unlink, 'unlink');
-			unlink.addEventListener('click', (e) => {
-				e.stopPropagation();
-				void this.unlinkFile(path);
-			});
-		}
-		for (const file of folderFiles) {
-			if (linkedSet.has(file.path)) continue;
-			const item = list.createDiv({ cls: 'dashboard-pmsec-file' });
-			setIcon(item.createSpan({ cls: 'dashboard-pmsec-file-icon' }), iconForExtension(file.path));
-			item.createSpan({ cls: 'dashboard-pmsec-file-name', text: file.basename });
-			// Notes open in the floating popover (the dashboard's reading
-			// surface), not a workspace tab — the board stays put underneath.
-			item.addEventListener('click', () => new NotePopoverModal(this.app, file).open());
-			attachNoteHover(this.app, item, file, this.containerEl as unknown as import('obsidian').HoverParent);
+			const linkedSet = new Set(linked);
+			for (const path of linked) {
+				// Resolve ANY extension: `报告.docx` must find `报告.docx`,
+				// never `报告.docx.md` (the old implicit suffix made every
+				// non-note link render as "missing").
+				const file = this.app.vault.getFileByPath(path)
+					?? this.app.metadataCache.getFirstLinkpathDest(path, this.projectFile.path);
+				const item = list.createDiv({ cls: 'dashboard-pmsec-file dashboard-pmsec-file--linked' });
+				setIcon(item.createSpan({ cls: 'dashboard-pmsec-file-icon' }), file ? iconForExtension(file.path) : 'file-question');
+				item.createSpan({ cls: 'dashboard-pmsec-file-name', text: file ? file.basename : path });
+				if (file) {
+					item.addEventListener('click', () => { void openVaultFile(this.app, file); });
+					if (isOpenableInPopover(file.extension)) {
+						attachNoteHover(this.app, item, file, this.containerEl as unknown as import('obsidian').HoverParent);
+					}
+				} else {
+					item.addClass('dashboard-pmsec-file--missing');
+				}
+				const unlink = item.createEl('button', {
+					cls: 'dashboard-pmsec-file-unlink',
+					attr: { type: 'button', 'aria-label': t('pm.unlink'), title: t('pm.unlink') },
+				});
+				setIcon(unlink, 'unlink');
+				unlink.addEventListener('click', (e) => {
+					e.stopPropagation();
+					void this.unlinkFile(path);
+				});
+			}
+			for (const file of folderFiles) {
+				if (linkedSet.has(file.path)) continue;
+				const item = list.createDiv({ cls: 'dashboard-pmsec-file' });
+				setIcon(item.createSpan({ cls: 'dashboard-pmsec-file-icon' }), iconForExtension(file.path));
+				item.createSpan({ cls: 'dashboard-pmsec-file-name', text: file.basename });
+				// Notes open in the floating popover (the dashboard's reading
+				// surface, with hover previews); everything else routes by
+				// kind — pdf/images/media in an Obsidian tab, docx/xlsx/…
+				// via the OS default app (desktop).
+				item.addEventListener('click', () => { void openVaultFile(this.app, file); });
+				if (isOpenableInPopover(file.extension)) {
+					attachNoteHover(this.app, item, file, this.containerEl as unknown as import('obsidian').HoverParent);
+				}
+			}
 		}
 	}
 

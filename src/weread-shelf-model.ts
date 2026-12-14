@@ -67,21 +67,52 @@ export function primaryNoteState(book: WereadFacetedBook): WereadNoteState {
 
 /**
  * Does this book need a /book/getprogress call? The gateway rate limits that
- * endpoint hard, so only ask when the answer could differ from what the shelf
- * already says: finished books are settled (shelf's finishReading wins, and the
- * bar shows full), never-opened books have nothing to fetch (no reading time =
- * 0%), and audio/article items carry no percent at all. Everything else — the
- * actively-reading subset — is the only set worth the request budget.
+ * endpoint hard, so only ask when the answer could differ from what we already
+ * know: finished books are settled (bar shows full), never-opened books have
+ * nothing to fetch, and audio/article items carry no page percent. The
+ * "reading" verdict comes from the account-level shareInfo sets (see
+ * applyWereadShareInfo) — NOT from the shelf payload, which carries no
+ * progress fields at all. That's the whole fix for 在读/已读不准: the reading
+ * subset is tiny (a handful of books), so the request budget stays safe.
  */
 export function needsProgressFetch(book: {
 	readingState?: WereadReadingState;
-	readingTime?: number;
 	contentType?: WereadContentType;
 }): boolean {
 	if (book.contentType !== 'book') return false;
-	if (book.readingState === 'finished') return false;
-	if (book.readingState === 'notStarted' && !(book.readingTime && book.readingTime > 0)) return false;
-	return true;
+	return book.readingState === 'reading';
+}
+
+/**
+ * Overlay the account-level truth (shareInfo from /readdata/detail
+ * mode=overall) onto shelf books. The shelf payload has no progress fields,
+ * so before this pass every unfinished book looked 未读 0% — including books
+ * read to 95%. The sets use the same bookIds as the shelf (verified live).
+ * Shelf-side `finishReading` still wins (a finished flag never downgrades).
+ */
+export function applyWereadShareInfo<T extends WereadFacetedBook & { progress?: number }>(
+	books: readonly T[],
+	shareInfo: { hadReadingBookIds: readonly string[]; finishReadingBookIds: readonly string[] },
+): T[] {
+	const finishedIds = new Set(shareInfo.finishReadingBookIds);
+	const hadReadIds = new Set(shareInfo.hadReadingBookIds);
+	return books.map(book => {
+		if (book.contentType !== 'book') return book;
+		const isFinished = book.readingState === 'finished' || finishedIds.has(book.bookId);
+		const isReading = !isFinished
+			&& (book.readingState === 'reading' || hadReadIds.has(book.bookId));
+		if (isFinished) {
+			return book.readingState === 'finished'
+				? book
+				: { ...book, readingState: 'finished' as const, progress: Math.max(book.progress ?? 0, 100) };
+		}
+		if (isReading) {
+			return book.readingState === 'reading'
+				? book
+				: { ...book, readingState: 'reading' as const };
+		}
+		return book;
+	});
 }
 
 /** The progress-bearing half of a getprogress result, applied to a shelf book. */

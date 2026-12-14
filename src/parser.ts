@@ -29,6 +29,7 @@ import type {
 	PipelineAction,
 	SkillsSectionConfig,
 	PmConfig,
+	StickyConfig,
 	PmStage,
 	PmFieldSetting,
 	PmSkill,
@@ -417,6 +418,14 @@ export function serialize(data: DashboardData): string {
 		if (col.half) {
 			lines.push('    half: true');
 		}
+		if (col.stickyConfig) {
+			const sc = col.stickyConfig;
+			lines.push('    sticky:');
+			if (sc.memoFolder) lines.push(`      memoFolder: "${escapeYamlString(sc.memoFolder)}"`);
+			if (sc.memoTemplate) lines.push(`      memoTemplate: "${escapeYamlString(sc.memoTemplate)}"`);
+			if (sc.taskArchiveTarget) lines.push(`      taskArchiveTarget: ${sc.taskArchiveTarget}`);
+			if (sc.taskArchivePath) lines.push(`      taskArchivePath: "${escapeYamlString(sc.taskArchivePath)}"`);
+		}
 		if (col.wereadConfig) {
 			const wc = col.wereadConfig;
 			lines.push('    weread:');
@@ -713,6 +722,7 @@ export function serialize(data: DashboardData): string {
 			if (mc.ganttProjectPath) lines.push(`      ganttProjectPath: ${JSON.stringify(mc.ganttProjectPath)}`);
 			if (mc.ganttCollapsed?.length) lines.push(`      ganttCollapsed: ${JSON.stringify(mc.ganttCollapsed)}`);
 			if (mc.ganttSources?.length) lines.push(`      ganttSources: ${JSON.stringify(mc.ganttSources)}`);
+			if (mc.cardSize === 'compact') lines.push('      cardSize: compact');
 			lines.push(`      rootFolder: ${JSON.stringify(mc.rootFolder ?? '')}`);
 			// Stages equal to the localized defaults are omitted so files
 			// stay clean and round-trips stay idempotent.
@@ -1401,7 +1411,7 @@ function parseImmersiveItems(fm: Record<string, unknown>): ImmersiveItem[] | und
 	return items.length > 0 ? items : undefined;
 }
 
-function parseColumnDefs(fm: Record<string, unknown>): Array<{ name: string; color: string; sectionType?: string; libraryConfig?: LibraryConfig; wereadConfig?: WereadConfig; ticktickConfig?: TickTickConfig; dataviewConfig?: DataviewConfig; webConfig?: WebEmbedConfig; rssConfig?: RssConfig; pipelineConfig?: PipelineConfig; skillsConfig?: SkillsSectionConfig; pmConfig?: PmConfig; showCover?: boolean; height?: number; half?: boolean; width?: number }> {
+function parseColumnDefs(fm: Record<string, unknown>): Array<{ name: string; color: string; sectionType?: string; libraryConfig?: LibraryConfig; wereadConfig?: WereadConfig; stickyConfig?: StickyConfig; ticktickConfig?: TickTickConfig; dataviewConfig?: DataviewConfig; webConfig?: WebEmbedConfig; rssConfig?: RssConfig; pipelineConfig?: PipelineConfig; skillsConfig?: SkillsSectionConfig; pmConfig?: PmConfig; showCover?: boolean; height?: number; half?: boolean; width?: number }> {
 	const raw = fm.columns;
 	if (!Array.isArray(raw)) return DEFAULT_COLUMNS;
 
@@ -1418,6 +1428,7 @@ function parseColumnDefs(fm: Record<string, unknown>): Array<{ name: string; col
 			pipelineConfig: item.pipeline ? parsePipelineConfig(item.pipeline as Record<string, unknown>) : undefined,
 			skillsConfig: item.skills ? parseSkillsConfig(item.skills as Record<string, unknown>) : undefined,
 			pmConfig: item.pm ? parsePmConfig(item.pm as Record<string, unknown>) : undefined,
+			stickyConfig: item.sticky ? parseStickyConfig(item.sticky as Record<string, unknown>) : undefined,
 			showCover: item.showCover === false ? false : undefined,
 			height: typeof item.height === 'number' ? item.height : undefined,
 			half: item.half === true ? true : undefined,
@@ -1425,7 +1436,7 @@ function parseColumnDefs(fm: Record<string, unknown>): Array<{ name: string; col
 		}));
 }
 
-function parseColumns(body: string, defs: Array<{ name: string; color: string; sectionType?: string; libraryConfig?: LibraryConfig; wereadConfig?: WereadConfig; ticktickConfig?: TickTickConfig; dataviewConfig?: DataviewConfig; webConfig?: WebEmbedConfig; rssConfig?: RssConfig; pipelineConfig?: PipelineConfig; skillsConfig?: SkillsSectionConfig; pmConfig?: PmConfig; showCover?: boolean; height?: number; half?: boolean; width?: number }>): DashboardColumn[] {
+function parseColumns(body: string, defs: Array<{ name: string; color: string; sectionType?: string; libraryConfig?: LibraryConfig; wereadConfig?: WereadConfig; stickyConfig?: StickyConfig; ticktickConfig?: TickTickConfig; dataviewConfig?: DataviewConfig; webConfig?: WebEmbedConfig; rssConfig?: RssConfig; pipelineConfig?: PipelineConfig; skillsConfig?: SkillsSectionConfig; pmConfig?: PmConfig; showCover?: boolean; height?: number; half?: boolean; width?: number }>): DashboardColumn[] {
 	const sections = splitByH2(body);
 	const defMap = new Map(defs.map(d => [d.name, d]));
 	const usedDefIndices = new Set<number>();
@@ -1457,6 +1468,7 @@ function parseColumns(body: string, defs: Array<{ name: string; color: string; s
 			cards,
 			libraryConfig: def?.libraryConfig,
 			wereadConfig: def?.wereadConfig,
+			stickyConfig: def?.stickyConfig,
 			ticktickConfig: def?.ticktickConfig,
 			dataviewConfig: def?.dataviewConfig,
 			webConfig: def?.webConfig,
@@ -1587,6 +1599,25 @@ function parseLibraryConfig(raw: Record<string, unknown>): LibraryConfig {
 			} : undefined,
 		};
 	}
+
+/**
+ * Per-sticky-section save/archive overrides (see StickyConfig). Fields are
+ * optional; empty/absent ones drop out, an all-empty block parses to
+ * undefined so the serialized file stays clean and round-trips stay
+ * idempotent.
+ */
+function parseStickyConfig(raw: Record<string, unknown>): StickyConfig | undefined {
+	const out: StickyConfig = {};
+	const memoFolder = str(raw.memoFolder ?? '').trim();
+	const memoTemplate = str(raw.memoTemplate ?? '').trim();
+	const taskArchivePath = str(raw.taskArchivePath ?? '').trim();
+	const target = str(raw.taskArchiveTarget ?? '').trim();
+	if (memoFolder) out.memoFolder = memoFolder;
+	if (memoTemplate) out.memoTemplate = memoTemplate;
+	if (target === 'file' || target === 'daily') out.taskArchiveTarget = target;
+	if (taskArchivePath) out.taskArchivePath = taskArchivePath;
+	return Object.keys(out).length > 0 ? out : undefined;
+}
 
 function parseWereadConfig(raw: Record<string, unknown>): WereadConfig {
 	const validView = (v: unknown): WereadConfig['widgets'][number]['view'] =>
@@ -2001,6 +2032,10 @@ function parsePmConfig(raw: Record<string, unknown>): PmConfig {
 		: [])];
 	const sortModeRaw = str(raw.sortMode ?? '');
 	const sortMode = sortModeRaw === 'name' || sortModeRaw === 'milestone' || sortModeRaw === 'keyDate' ? sortModeRaw : undefined;
+	// Compact cards survive as a parse-level escape hatch (the toggle left
+	// the UI with the overview-card redesign): hand-written
+	// `cardSize: compact` still yields the tight kanban cards.
+	const pmCardSize = str(raw.cardSize ?? '').trim() === 'compact' ? 'compact' as const : undefined;
 	const ganttSources: NonNullable<PmConfig['ganttSources']> = [];
 	if (Array.isArray(raw.ganttSources)) {
 		for (const value of raw.ganttSources as unknown[]) {
@@ -2028,6 +2063,7 @@ function parsePmConfig(raw: Record<string, unknown>): PmConfig {
 		...(excludeFolders.length > 0 ? { excludeFolders } : {}),
 		...(order.length > 0 ? { order } : {}),
 		...(sortMode ? { sortMode } : {}),
+		...(pmCardSize ? { cardSize: pmCardSize } : {}),
 		...(raw.groupView === 'blocks' || raw.groupView === 'kanban' ? { groupView: raw.groupView } : raw.groupView === true ? { groupView: 'blocks' as const } : {}),
 		...(pinned.length > 0 ? { pinned } : {}),
 		...(raw.showMoney === false ? { showMoney: false as const } : {}),

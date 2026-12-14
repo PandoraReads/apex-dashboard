@@ -80,15 +80,15 @@ resetLearnedSkillVersionForTests();
 calls.length = 0;
 gateway((call) => {
 	const version = call.body['skill_version'];
-	if (version === '1.0.6') return { status: 200, text: JSON.stringify(shelfPayload) };
-	return { status: 200, text: JSON.stringify({ upgrade_info: { message: '请升级至 1.0.6 及以上版本' } }) };
+	if (version === '1.0.7') return { status: 200, text: JSON.stringify(shelfPayload) };
+	return { status: 200, text: JSON.stringify({ upgrade_info: { message: '请升级至 1.0.7 及以上版本' } }) };
 });
 const client = sharedWereadClient('wrk-test-heal');
 client.clearCache();
 await client.fetchShelf();
 assert.equal(calls.length, 2, 'upgrade hint triggers exactly one retry');
-assert.equal(calls[0]?.body['skill_version'], '1.0.5', 'first attempt sends the bundled version');
-assert.equal(calls[1]?.body['skill_version'], '1.0.6', 'retry sends the adopted version');
+assert.equal(calls[0]?.body['skill_version'], '1.0.6', 'first attempt sends the bundled version');
+assert.equal(calls[1]?.body['skill_version'], '1.0.7', 'retry sends the adopted version');
 console.log('adopt-and-retry: PASS');
 
 // ---------- 3. the learned version sticks for the session ----------
@@ -97,7 +97,7 @@ gateway(() => ({ status: 200, text: JSON.stringify(shelfPayload) }));
 client.clearCache();
 await client.fetchNotebooks();
 assert.equal(calls.length, 1, 'no second upgrade round-trip once learned');
-assert.equal(calls[0]?.body['skill_version'], '1.0.6', 'subsequent calls send the learned version first try');
+assert.equal(calls[0]?.body['skill_version'], '1.0.7', 'subsequent calls send the learned version first try');
 console.log('session stickiness: PASS');
 
 // ---------- 4. hint without a version → UPGRADE_REQUIRED with message ----------
@@ -124,6 +124,30 @@ await assert.rejects(
 );
 assert.ok(calls.length <= 3, `attempts bounded by MAX_RETRIES (got ${calls.length})`);
 console.log('bounded adoption: PASS');
+
+// ---------- 6. a payload-CARRYING notice is non-blocking ----------
+// Observed live (2026-12): with 1.0.6 out and the plugin still on 1.0.5,
+// the gateway returned upgrade_info ALONGSIDE the full shelf. The reply must
+// be consumed (no retry, no error) and the version adopted for the session.
+{
+	resetLearnedSkillVersionForTests();
+	calls.length = 0;
+	gateway(() => ({
+		status: 200,
+		text: JSON.stringify({ upgrade_info: { version: '1.0.8' }, books: [{ bookId: 'live', title: 'Live book' }] }),
+	}));
+	const healing = sharedWereadClient('wrk-test-heal');
+	healing.clearCache();
+	const books = await healing.fetchShelf();
+	assert.equal(books.length, 1, 'payload returned despite the upgrade notice');
+	assert.equal(books[0]?.title, 'Live book', 'the data is the real payload');
+	assert.equal(calls.length, 1, 'no retry: the notice rode along with data');
+	// The hint is still adopted for the session.
+	calls.length = 0;
+	await healing.fetchNotebooks();
+	assert.equal(calls[0]?.body['skill_version'], '1.0.8', 'declared version adopted for the next call');
+	console.log('non-blocking notice: PASS');
+}
 
 resetLearnedSkillVersionForTests();
 __stubRequestUrl(null);

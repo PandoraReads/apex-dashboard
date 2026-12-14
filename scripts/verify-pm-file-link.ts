@@ -39,14 +39,14 @@ let content = [
 
 const file = { path: '项目/A官网.md', basename: 'A官网', stat: { mtime: 1, ctime: 1 } };
 
-const app = {
+	const app = {
 	vault: {
 		read: async (): Promise<string> => content,
 		modify: async (_f: unknown, next: string): Promise<void> => { content = next; },
 		getFiles: (): Array<{ path: string }> => [],
-		getFileByPath: (p: string): { path: string; basename: string } | null =>
+		getFileByPath: (p: string): { path: string; basename: string; extension: string } | null =>
 			['项目/a.md', '项目/b.md', '项目/c.md'].includes(p)
-				? { path: p, basename: p.split('/').pop() ?? p }
+				? { path: p, basename: p.split('/').pop() ?? p, extension: 'md' }
 				: null,
 	},
 	metadataCache: {

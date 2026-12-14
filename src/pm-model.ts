@@ -430,6 +430,61 @@ export function projectFolder(rootFolder: string, projectTitle: string): string 
 	return `${normalizeFolderPath(rootFolder)}/${projectTitle.trim().replace(/[/\\?%*:|"<>.]/g, '-')}`;
 }
 
+/**
+ * The project card's REAL folder (Rae's layout: the card lives INSIDE its
+ * project folder, e.g. `10_项目/项目-204 LME/204 LME 项目卡.md`). The old
+ * name-derived `<root>/<card name>/` guess never matched a folder like that,
+ * which is why auto-discovery stayed empty. The card's parent folder is the
+ * ground truth; the root-derived fallback only covers cards sitting directly
+ * in the root.
+ */
+export function projectCardFolder(card: TFile, rootFolder: string): string {
+	if (card.parent?.path) return card.parent.path;
+	return projectFolder(rootFolder, card.basename);
+}
+
+/** Directory segments never scanned for project files (infra / junk). */
+const PM_FOLDER_EXCLUDES = new Set([
+	'.obsidian', '.trash', '.git', 'node_modules', '.dashboard-backup',
+	'.smart-env', '.venv', '__pycache__', 'dist', 'build',
+]);
+
+export function isExcludedPmSegment(path: string): boolean {
+	return path.split('/').some(segment => PM_FOLDER_EXCLUDES.has(segment));
+}
+
+/**
+ * Every vault file under a project folder — ALL formats (md, docx, pdf,
+ * csv, mp4, xmind, …; Rae: 相关文件要能关联全部格式). Vault-index driven:
+ * getFiles() + a path-prefix test, no TFolder recursion, so a 2k-file
+ * project folder costs a few ms of string ops.
+ */
+export function projectFolderFiles(app: App, card: TFile): TFile[] {
+	const folder = projectCardFolder(card, '');
+	if (!folder) return [];
+	return app.vault.getFiles()
+		.filter(f => f.path.startsWith(`${folder}/`) && f.path !== card.path && !isExcludedPmSegment(f.path))
+		.sort((a, b) => b.stat.mtime - a.stat.mtime);
+}
+
+/**
+ * Cached variant for per-card badges (kanban renders up to ~20 cards per
+ * keystroke-driven re-render; a 1s TTL memo keeps that at one scan per
+ * folder per render burst instead of one per card).
+ */
+const folderFilesMemo = new Map<string, { ts: number; files: TFile[] }>();
+const FOLDER_FILES_TTL_MS = 1000;
+
+export function projectFolderFilesCached(app: App, card: TFile, now = Date.now()): TFile[] {
+	const folder = projectCardFolder(card, '');
+	if (!folder) return [];
+	const memo = folderFilesMemo.get(folder);
+	if (memo && now - memo.ts < FOLDER_FILES_TTL_MS) return memo.files;
+	const files = projectFolderFiles(app, card);
+	folderFilesMemo.set(folder, { ts: now, files });
+	return files;
+}
+
 // ── Body section editing (content-driven; the board modal reads once) ──────
 
 export interface PmBodySections {

@@ -1,6 +1,6 @@
 {
 	"name": "apex-dashboard",
-	"version": "3.9.12",
+	"version": "3.9.13",
 	"description": "Your personal command center for Obsidian — memos, todos, projects, and quick links in one stunning glassmorphism dashboard.",
 	"main": "main.js",
 	"type": "module",
@@ -48,6 +48,8 @@
 		"test:property-operator": "esbuild scripts/verify-property-operator.ts --bundle --platform=node --format=cjs --outfile=node_modules/.tmp/verify-property-operator.cjs --alias:obsidian=./scripts/obsidian-stub.ts --log-level=warning && node node_modules/.tmp/verify-property-operator.cjs",
 		"test:library-new-note": "esbuild scripts/verify-library-new-note.ts --bundle --platform=node --format=cjs --outfile=node_modules/.tmp/verify-library-new-note.cjs --alias:obsidian=./scripts/obsidian-stub.ts --log-level=warning && node node_modules/.tmp/verify-library-new-note.cjs",
 		"test:weread-progress": "esbuild scripts/verify-weread-progress.ts --bundle --platform=node --format=cjs --outfile=node_modules/.tmp/verify-weread-progress.cjs --alias:obsidian=./scripts/obsidian-stub.ts --log-level=warning && node node_modules/.tmp/verify-weread-progress.cjs",
+		"test:sticky-paths": "esbuild scripts/verify-sticky-paths.ts --bundle --platform=node --format=cjs --outfile=node_modules/.tmp/verify-sticky-paths.cjs --alias:obsidian=./scripts/obsidian-stub.ts --log-level=warning && node node_modules/.tmp/verify-sticky-paths.cjs",
+				"test:section-search-state": "esbuild scripts/verify-section-search-state.ts --bundle --platform=node --format=cjs --outfile=node_modules/.tmp/verify-section-search-state.cjs --alias:obsidian=./scripts/obsidian-stub.ts --log-level=warning && node node_modules/.tmp/verify-section-search-state.cjs",
 		"test:weread-stats": "esbuild scripts/verify-weread-stats.ts --bundle --platform=node --format=cjs --outfile=node_modules/.tmp/verify-weread-stats.cjs --alias:obsidian=./scripts/obsidian-stub.ts --log-level=warning && node node_modules/.tmp/verify-weread-stats.cjs",
 		"test:weread-skill-version": "esbuild scripts/verify-weread-skill-version.ts --bundle --platform=node --format=cjs --outfile=node_modules/.tmp/verify-weread-skill-version.cjs --alias:obsidian=./scripts/obsidian-stub.ts --log-level=warning && node node_modules/.tmp/verify-weread-skill-version.cjs",
 		"test:web-section": "esbuild scripts/verify-web-section.ts --bundle --platform=node --format=cjs --outfile=node_modules/.tmp/verify-web-section.cjs --alias:obsidian=./scripts/obsidian-stub.ts --log-level=warning && node node_modules/.tmp/verify-web-section.cjs",

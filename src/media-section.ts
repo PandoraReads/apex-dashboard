@@ -17,6 +17,7 @@ import {
 } from './media-views';
 import { trashMediaFile } from './media-utils';
 import { createToolbarDropdown } from './toolbar-dropdown';
+import { recallUiPage, recallUiState, rememberUiPage, rememberUiState } from './ui-state';
 
 /** Image file extensions shown in an images section (excludes pdf). */
 export const IMAGE_EXTS = new Set(['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'bmp']);
@@ -248,32 +249,42 @@ export function renderMediaSection(
 
 	const content = el.createDiv({ cls: 'dashboard-library-content dashboard-media-content' });
 
-	// Toolbar
+	// Toolbar. Query / sort / page ride the same module-level state as the
+	// library sections, so a vault-event rebuild (deleting a picture from the
+	// grid) no longer resets them (Rae).
+	const qKey = `${column.name}#q`;
+	const pageKey = `${column.name}#page`;
+	const sortKey = `${column.name}#sort`;
+	const dirKey = `${column.name}#dir`;
 	const toolbar = content.createDiv({ cls: 'dashboard-library-toolbar' });
 	const searchInput = toolbar.createEl('input', {
 		cls: 'dashboard-library-search',
 		attr: { type: 'text', placeholder: t('library.searchPlaceholder') },
 	});
+	searchInput.value = recallUiState(qKey);
 	const sortSelect = toolbar.createEl('select', { cls: 'dashboard-library-sort' });
 	const sortOptions = [
 		{ value: 'modified', label: t('library.sortModified') },
 		{ value: 'created', label: t('library.sortCreated') },
 		{ value: 'name', label: t('library.sortName') },
 	];
-	let sortBy = 'modified';
-	let sortDesc = true;
+	let sortBy = recallUiState(sortKey) || 'modified';
+	let sortDesc = recallUiState(dirKey) === 'desc';
 	for (const opt of sortOptions) {
 		sortSelect.createEl('option', { text: opt.label, attr: { value: opt.value } });
 	}
+	sortSelect.value = sortBy;
 	const sortDirBtn = toolbar.createDiv({ cls: 'dashboard-library-sort-dir' });
 	const updateSortIcon = () => setIcon(sortDirBtn, sortDesc ? 'arrow-down-wide-narrow' : 'arrow-up-wide-narrow');
 	updateSortIcon();
-	sortDirBtn.addEventListener('click', () => { sortDesc = !sortDesc; updateSortIcon(); currentPage = 1; render(); });
+	sortDirBtn.addEventListener('click', () => { sortDesc = !sortDesc; rememberUiState(dirKey, sortDesc ? 'desc' : 'asc'); updateSortIcon(); currentPage = 1; render(); });
 
 	// Group-by select (runtime state like the other toolbar toggles): none /
 	// top-level folder / tag. Grouped rendering shows everything and hides the
 	// paginator, so the choice stays orthogonal to sort/filter/view/size.
-	let groupBy: MediaGroupMode = 'none';
+	let groupBy: MediaGroupMode = (['none', 'folder', 'tag'] as const).includes(recallUiState(`${column.name}#group`) as MediaGroupMode)
+		? recallUiState(`${column.name}#group`) as MediaGroupMode
+		: 'none';
 	const collapsedGroups = new Set<string>();
 	const groupSelect = toolbar.createEl('select', {
 		cls: 'dashboard-library-sort dashboard-media-group-select',
@@ -286,7 +297,8 @@ export function renderMediaSection(
 	] as const) {
 		groupSelect.createEl('option', { text: opt.label, attr: { value: opt.value } });
 	}
-	groupSelect.addEventListener('change', () => { groupBy = groupSelect.value as MediaGroupMode; currentPage = 1; render(); });
+	groupSelect.value = groupBy;
+	groupSelect.addEventListener('change', () => { groupBy = groupSelect.value as MediaGroupMode; rememberUiState(`${column.name}#group`, groupBy); currentPage = 1; render(); });
 
 	// One-click collapse/expand for EVERY group at once (grouped mode only;
 	// the visibility flip lives in render() where groupBy is applied). Same
@@ -604,7 +616,7 @@ export function renderMediaSection(
 	const resultArea = content.createDiv({ cls: 'dashboard-media-area' });
 	const paginationArea = content.createDiv({ cls: 'dashboard-library-pagination' });
 
-	let currentPage = 1;
+	let currentPage = recallUiPage(pageKey);
 
 	async function deleteWithConfirm(file: TFile): Promise<void> {
 		const confirmed = await showConfirmDialog(app, {
@@ -655,6 +667,7 @@ export function renderMediaSection(
 		const totalPages = Math.ceil(results.length / pageSize);
 		if (currentPage > totalPages) currentPage = totalPages;
 		if (currentPage < 1) currentPage = 1;
+		rememberUiPage(pageKey, currentPage);
 		const start = (currentPage - 1) * pageSize;
 		const page = results.slice(start, start + pageSize);
 
@@ -759,8 +772,8 @@ export function renderMediaSection(
 		}
 	}
 
-	searchInput.addEventListener('input', () => { currentPage = 1; render(); });
-	sortSelect.addEventListener('change', () => { sortBy = sortSelect.value; currentPage = 1; render(); });
+	searchInput.addEventListener('input', () => { rememberUiState(qKey, searchInput.value.trim()); currentPage = 1; render(); });
+	sortSelect.addEventListener('change', () => { sortBy = sortSelect.value; rememberUiState(sortKey, sortBy); currentPage = 1; render(); });
 
 	render();
 }
