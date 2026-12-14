@@ -19506,7 +19506,6 @@ body.is-mobile .dashboard-media-item .dashboard-media-tagbtn { opacity: 1; }
 .dashboard-weread-stat-panel-cell:nth-child(4n + 3) { --tile-c: var(--db-accent-light, var(--db-accent, var(--interactive-accent))); }
 .dashboard-weread-stat-panel-cell:nth-child(4n + 4) { --tile-c: var(--db-checkbox, var(--db-accent, var(--interactive-accent))); }
 .dashboard-weread-stat-panel-cell:nth-child(4n + 1) { --tile-c: var(--db-text-muted, var(--text-muted)); }
-}
 
 .dashboard-weread-stat-panel-cell + .dashboard-weread-stat-panel-cell {
 	border-top: 1px solid var(--db-border-card, rgba(255, 255, 255, 0.10));
