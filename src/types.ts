@@ -195,6 +195,7 @@ export interface DashboardSettings {
 	ticktickTimezone: string;
 	/** Skip the note popover: open notes directly in a tab on card click. */
 	disableNotePopover: boolean;
+	autoCollapseObsidianSidebars: boolean;
 	/** User-defined color overrides applied on top of the active theme. */
 	customColors: CustomColors;
 	/** Global dashboard background image (vault path or URL). Empty = none. */
@@ -480,6 +481,7 @@ export const DEFAULT_SETTINGS: DashboardSettings = {
 	ticktickCsrf: '',
 	ticktickTimezone: 'Asia/Shanghai',
 	disableNotePopover: false,
+	autoCollapseObsidianSidebars: false,
 	customColors: {},
 	bgImage: '',
 	bgDim: 40,

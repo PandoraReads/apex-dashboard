@@ -91,6 +91,8 @@ export const part4: Record<string, string> = {
 	"settings.disableNotePopoverDesc": "대시보드 내 편집기 건너뛰기: 문서 카드를 클릭하면 탭에서 메모가 열립니다. Off는 클릭 후 열기 팝오버를 유지합니다.",
 	"settings.rssReadRetention": "RSS 읽기 마커 보존",
 	"settings.rssReadRetentionDesc": "이보다 오래된 읽기 마커는 자동으로 정리됩니다. 이를 영원히 유지하면 rss.json이 수년에 걸쳐 성장할 수 있습니다.",
+	"settings.autoCollapseObsidianSidebars": "대시보드에서 Obsidian 사이드바 접기",
+	"settings.autoCollapseObsidianSidebarsDesc": "대시보드로 이동하면 양쪽 사이드바를 접고, 벗어나면 펼칩니다.",
 	"settings.rssRetentionDays": "{count}일",
 	"settings.rssRetentionForever": "영원히 간직하세요",
 	"settings.ticktickGetCookie": "쿠키 받기",

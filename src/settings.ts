@@ -1,5 +1,5 @@
 import { renderMusicAccountSettings } from './music-account-settings';
-import { App, Notice, PluginSettingTab, setIcon, Setting, type SettingDefinitionItem, type TextComponent } from 'obsidian';
+import { App, Notice, Platform, PluginSettingTab, setIcon, Setting, type SettingDefinitionItem, type TextComponent } from 'obsidian';
 import type DashboardPlugin from './main';
 import { type DashboardSettings, type CountdownConfig, type AlbumConfig, type AnniversaryConfig, type BackupPeriod, type WidgetHeightRatio } from './types';
 import { t, LANGUAGE_OPTIONS, type LanguageSetting } from './i18n';
@@ -594,6 +594,18 @@ export class DashboardSettingTab extends PluginSettingTab {
 					this.plugin.settings = { ...this.plugin.settings, disableNotePopover: value };
 					await this.plugin.saveSettings();
 				}));
+
+		if (Platform.isDesktopApp) {
+			new Setting(containerEl)
+				.setName(t('settings.autoCollapseObsidianSidebars'))
+				.setDesc(t('settings.autoCollapseObsidianSidebarsDesc'))
+				.addToggle(toggle => toggle
+					.setValue(this.plugin.settings.autoCollapseObsidianSidebars)
+					.onChange(async (value) => {
+						this.plugin.settings = { ...this.plugin.settings, autoCollapseObsidianSidebars: value };
+						await this.plugin.saveSettings();
+					}));
+		}
 
 		new Setting(containerEl)
 			.setName(t('settings.rssReadRetention'))
