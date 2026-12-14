@@ -183,6 +183,23 @@ Wenn Apex Dashboard deinen täglichen Obsidian-Workflow reibungsloser macht, spe
 
 ## Was ist neu
 
+### 3.9.13
+- **5 neue Themes** — Einstellungen → Stil-Theme ergänzt „Iceland“, „Brutal“, „Brutal Paper“, „Brutal Paper · Magenta“ und „Brutal Paper · Rose“, hell wie dunkel separat kalibriert
+- **Buttonkontrast der neuen Themes repariert** — behebt die unlesbaren Buttons in den fünf neuen Themes (iceland / brutal-Familie): dunkel-auf-dunkel und weiß-auf-gelb. Ein Button-ink-Token (--db-btn-ink) steuert jetzt 32 Buttons/Chips/Pager/Badges, jeder Theme kombiniert seine Flächen mit der richtigen Gegenfarbe, hell wie dunkel
+- **WeRead-Regal-Upgrade** — deutlich größere Cover (84×120 lesend, 62×88 Regalreihe); Bücher brechen automatisch in so viele Regalreihen um wie die Sektion breit ist — kein endloser horizontaler Streifen mehr
+- **WeRead-Statistik verschönert** — die rechte Statistikseite ist jetzt ein Stapel getönter Kacheln (Gesamtzeit + gelesen/beendet/Tage/Notizen, je mit Theme-Farbbalken) statt bloßer Zahlen
+- **Kanban-Gruppenverwaltung** — schlankere Spaltenköpfe (Statistikzeile, Haarlinie und „+“ entfernt, Gruppenname links); Doppelklick auf den Gruppennamen benennt um (schreibt alle Mitgliedskarten um); eine „+ Neue Gruppe“-Kachel am Brettaußenende parkt eine leere Spalte, in die Karten gezogen werden; Ziehen zwischen Gruppenspalten ändert jetzt wirklich die Gruppe
+- **Breitere Projektkarten** — Mindestbreite der Kartenansicht 240px → 320px
+- **Sticky-Dialog ausgerichtet** — die vier Pfadfelder teilen sich eine einheitliche Breite, Labels rechtsbündig
+- **Suchzustand überlebt Sektion-Rebuilds** — Suchbegriff, Sortierung, Gruppierung und Seite der Datenbank-Sektionen (library/folder), der Bild-/Video-Sektionen und der Materialansicht werden zur Laufzeit gemerkt: Löschen oder Umbenennen einer Datei in den Suchergebnissen baut die Sektion neu auf, ohne den Filter zu löschen (vorher musste das Stichwort neu getippt werden); die Seite wird in den gültigen Bereich zurückgeklemmt
+- **Sektionseigene Speicherpfade für Stickies** — die vier bisher nur in den Plugin-Einstellungen konfigurierbaren Pfade (Memo-Ordner / Memo-Vorlage / Aufgaben-Archivziel / Archivdatei) lassen sich jetzt pro Sticky-Sektion setzen (neues ⚙ im Abschnittskopf): Speichern und Archivieren nutzen zuerst den Sektionwert, leere Felder folgen den Plugin-Einstellungen, und ohne alles landen Memos im Vault-Root bzw. im Standard-Archiv oder der heutigen Tagesnotiz
+- **WeRead-Lesestatusse sind jetzt korrekt** — die Regal-API liefert keine Fortschrittsfelder; alles ohne „fertig“-Flag zeigte 未读 0 %. Die Statusse leiten jetzt aus den kontoweiten Gelesen-/Fertig-Listen ab, genauer Fortschritt wird nur für die kleine Lesemenge geholt, Rate-Limiting verwirft keine Bücher mehr, und die „zuletzt gelesen“-Zeit verschmilzt nicht mehr mit der regalfremden updateTime
+- **WeRead-Regal-Redesign (Schreibtisch-Layout)** — Bahnen nach Status (lesend → ungelesen → fertig); die Wasserlinie auf dem Cover ist der Lesefortschritt. Der ungelesene Schwanz liegt auf einer scrollbaren Regalbahn mit Kategoriefiltern; Hörbücher (zuletzt gehört) und Bücherlisten bekommen eigene Bahnen. Konto-gesamt und Regal werden getrennt ausgewiesen
+- **Projektkarten-Redesign (Übersichtskarte)** — die große Karte erhält drei einklappbare Bereiche (Meilensteine / Todos / zugehörige Dateien): Todos lassen sich direkt auf der Karte abhaken und schnell ergänzen (zurück in den Notiztext), Dateien gruppieren sich nach Typ. Das alte Feldraster und der Geldstreifen wanderten in den Projekt-Dialog
+- **Zugehörige Dateien in jedem Format** — behebt, dass Word- und andere Nicht-Markdown-Dateien nicht verknüpfbar waren (ihren wurde „.md“ angehängt → „missing“). Die Link-Auflösung akzeptiert jede Endung, die Ordnersuche nutzt den echten Kartenordner; docx/xlsx/pptx öffnen am Desktop per System-App, pdf/Bilder/Medien in Obsidian
+- **Kanban-Spaltenköpfe erweitert** — jeder Gruppenkopf zeigt offene/erledigte Todos und Dateizahl mit Fortschrittslinie plus „+“ für neue Karten; kompakte Kanban-Karten tragen eine Todo-/Meilenstein-/Datei-Badgezeile
+- **WeRead Skill 1.0.6** — ein Upgrade-Hinweis neben gültigen Daten bricht das Rendering nicht mehr ab (vorher Fehler + Retry), die pinned Version steigt auf 1.0.6
+
 ### 3.9.12
 - **Musik-Playlist scrollt + VIP-Ein-Klick-Aufräumaktion** — ab etwa 10 Titeln scrollt das Panel intern (zuvor wurde der Rest still abgeschnitten); ohne Anmeldung bietet der Fuß "Nur-VIP entfernen" und räumt alle nicht abspielbaren Titel auf, mit Anzahl-Meldung
 - **Materialbibliothek merkt sich die Sortierung** — Kriterium, Richtung und Gruppierung bleiben pro Gerät erhalten; das Wiederöffnen setzt sie nicht mehr zurück

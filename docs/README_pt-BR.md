@@ -183,6 +183,23 @@ Se o Apex Dashboard torna seu fluxo de trabalho diário no Obsidian mais fluido,
 
 ## Novidades
 
+### 3.9.13
+- **5 novos temas** — Ajustes → Tema adiciona “Iceland”, “Brutal”, “Brutal Paper”, “Brutal Paper · Magenta” e “Brutal Paper · Rose”, calibrados separadamente no claro e no escuro
+- **Contraste dos botões corrigido nos novos temas** — corrige botões ilegíveis nos cinco novos temas (família iceland/brutal): escuro sobre escuro e branco sobre amarelo. Um token de tinta (--db-btn-ink) governa 32 botões/chips/paginadores/selos, e cada tema pareia suas superfícies com o texto inverso correto no claro e no escuro
+- **Upgrade da estante WeRead** — capas bem maiores (84×120 lendo, 62×88 trilha) e os livros fluem em tantas linhas quanto a largura permitir, sem a faixa horizontal infinita
+- **Estatísticas WeRead polidas** — o lado direito do painel vira uma pilha de ladrilhos tingidos (tempo total + lidos/concluídos/dias/notas, cada um com sua barra temática) em vez de números nus
+- **Gestão de grupos no kanban** — cabeçalhos mais enxutos (linha de estatísticas, filete e “+” removidos; nome do grupo à esquerda); clique duplo no nome renomeia o grupo (reescrita em todos os cartões); um ladrilho “+ Novo grupo” no fim do quadro cria uma coluna vazia para arrastar cartões; arrastar entre colunas de grupos agora muda de fato o grupo
+- **Cartões mais largos** — largura mínima da visão de cartões 240px → 320px
+- **Diálogo sticky alinhado** — os quatro campos de caminho compartilham a mesma largura, rótulos alinhados à direita
+- **Estado de busca sobrevive à reconstrução da seção** — a busca, ordenação, agrupamento e página das seções de banco de dados (library/folder), imagens/vídeos e da visão de material passam a ser lembrados em tempo de execução: excluir ou renomear um arquivo nos resultados reconstrói a seção sem limpar o filtro (antes era preciso digitar a palavra de novo) e a página é reajustada ao intervalo válido
+- **Caminhos de salvamento por seção de notas** — os quatro ajustes antes apenas globais (pasta de notas / modelo / destino de arquivamento / arquivo de tarefas) agora são configuráveis por seção sticky (novo ⚙ no cabeçalho): salvar notas ou arquivar tarefas prefere o valor da seção, campos vazios seguem as configurações do plugin e sem nada em lugar nenhum as notas vão para a raiz do vault e o arquivamento para o arquivo padrão ou a diária de hoje
+- **Os estados de leitura do WeRead agora são precisos** — a API da estante não traz campos de progresso: tudo sem marcação de concluído exibia 未读 0 %. Os estados derivam das listas no nível da conta (lidos/concluídos), o progresso preciso é buscado só para o pequeno conjunto em leitura, o limite de requisições não descarta mais livros e o «última leitura» não absorve mais o updateTime alheio à leitura
+- **Redesenho da estante do WeRead (layout escrivaninha)** — trilhas por estado (lendo → não lido → concluído), com a linha d’água da capa como progresso; a cauda não lida vive numa trilha rolável com filtros por categoria; audiolivros (última escuta) e listas de livros ganham trilhas próprias; os totais da conta e da estante são rotulados em separado
+- **Redesenho dos cartões de projeto (cartão panorâmico)** — o cartão completo ganha três seções colapsáveis (marcos / tarefas / arquivos relacionados): as tarefas marcam e adicionam direto no cartão (gravadas no corpo da nota) e os arquivos se agrupam por tipo; a antiga grade de campos e a faixa monetária mudaram para o modal do projeto
+- **Arquivos relacionados em qualquer formato** — corrige Word e outros não-Markdown que não podiam ser vinculados (ganhavam sufixo “.md” e apareciam como missing); a resolução aceita qualquer extensão, a varredura usa a pasta real do cartão, e docx/xlsx/pptx abrem pelo app padrão do sistema no desktop enquanto pdf/imagens/vídeos abrem no Obsidian
+- **Cabeçalhos de coluna kanban aprimorados** — cada cabeçalho de grupo mostra tarefas abertas/concluídas e contagem de arquivos com uma linha de progresso e um “+” para criar cartões; cartões compactos ganham uma linha de selos de tarefas/marcos/arquivos
+- **WeRead Skill 1.0.6** — um aviso de atualização que chega junto com dados válidos não interrompe mais a renderização (antes errava e repetia), e a versão fixa sobe para 1.0.6
+
 ### 3.9.12
 - **Playlist musical rolável + limpeza VIP em um clique** — além de ~10 faixas o painel rola internamente (antes o excedente era cortado em silêncio); sem login, um botão "Remover somente VIP" remove de um clique o que não dá para tocar e informa a quantidade
 - **A biblioteca de materiais lembra a ordenação** — critério, direção e modo de agrupamento persistem por dispositivo; reabrir a visão não os reseta mais

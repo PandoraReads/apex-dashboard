@@ -183,6 +183,23 @@ If Apex Dashboard makes your daily Obsidian workflow smoother, consider buying m
 
 ## What's New
 
+### 3.9.13
+- **5 new themes** — Settings → Style theme adds “Iceland”, “Brutal”, “Brutal Paper”, “Brutal Paper · Magenta” and “Brutal Paper · Rose”, each calibrated separately for light and dark
+- **New-theme button contrast fixed** — fixes the unreadable buttons across the five new themes (iceland / brutal family): some buttons painted dark-on-dark or white-on-yellow. A single button-ink token (--db-btn-ink) now drives 32 buttons/chips/pagers/badges, and every theme pairs its solid surfaces with the proper inverse text in both light and dark
+- **WeRead shelf upgrade** — noticeably bigger covers (84×120 reading, 62×88 lane) and books now flow onto as many shelf rows as the section is wide instead of one endless horizontal strip
+- **WeRead stats polished** — the stats panel’s right side is now a stack of tinted tiles (total time + 读过/读完/阅读/笔记), each with a themed tick bar, replacing the bare number column
+- **PM kanban group management** — slimmer column heads (stats row, hairline and “+” removed; group name left-aligned); double-click a group name to rename it (rewrites every member card); a “+ New group” tile at the board end parks an empty column you can drag cards into; dragging a card between group columns now actually rewrites its group
+- **Wider project cards** — the card view’s minimum width grows 240px → 320px
+- **Sticky config dialog aligned** — the four path fields share one uniform width with right-aligned labels
+- **Search state survives section rebuilds** — the search query, sort, group and page of the database (library/folder), images/videos sections and the material view are now remembered at runtime: deleting or renaming a file from search results rebuilds the section without wiping the filter (previously the keyword had to be typed again), and the page is remembered with clamping back into range
+- **Per-sticky-section save paths** — the four path settings that previously lived only in plugin settings (memo save folder / memo template / task archive destination / task archive file) are now configurable per sticky section (new ⚙ gear in the section header): saving a memo or archiving tasks prefers the section’s own values, empty fields follow the plugin settings, and with nothing set anywhere memos land in the vault root and archives use the default file or today’s daily note
+- **WeRead reading states are accurate** — the shelf API carries no progress fields, so everything without a finished flag showed 未读 0%; states now derive from the account-level read/finished sets (/readdata/detail), precise progress is fetched only for the small reading subset, rate limiting no longer drops unprocessed books, and last-read time no longer absorbs the shelf’s non-reading updateTime
+- **WeRead shelf redesign (desk layout)** — lanes by state (reading → unread → finished) with the cover’s water level as the reading progress; the unread tail lives on one scrollable shelf with category filters; audiobooks (last listened) and booklists get their own lanes; account-lifetime and on-shelf counters are labelled apart
+- **Project cards redesign (overview card)** — the full card gains three collapsible sections (milestones / todos / related files): todos toggle and quick-add straight on the card (written back to the note body), files group by type; the old invoice grid and money strip moved into the board modal
+- **Related files accept every format** — fixes Word and other non-Markdown files failing to link (they were suffixed “.md” and rendered missing); link resolution accepts any extension, folder discovery uses the card’s real folder, docx/xlsx/pptx open via the OS default app on desktop while pdf/images/media open inside Obsidian
+- **Kanban column heads upgraded** — each group head shows the group’s open/done todos and file count with a completion hairline plus a “+” to create cards; compact kanban cards carry a todo/milestone/file badge row
+- **WeRead skill 1.0.6** — an upgrade notice arriving alongside valid data no longer aborts the render (it used to throw and retry), and the pinned skill version moves to 1.0.6
+
 ### 3.9.12
 - **Music playlist scrolls + one-click VIP cleanup** — the playlist panel now scrolls past ~10 tracks (longer lists were silently clipped to the panel height); while signed out, a "Remove VIP-only" button in the footer strips every unplayable track in one click and reports the count
 - **Material library remembers sorting** — sort key, direction and group mode persist per device; reopening the view no longer resets them to defaults
