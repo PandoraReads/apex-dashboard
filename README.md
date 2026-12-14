@@ -6,7 +6,7 @@
 
 ![Apex Dashboard](screenshot1.png)
 
-**Language**: **English** | [简体中文](docs/README_zh.md) | [繁體中文](README_zh-TW.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Español](README_es.md) | [Français](README_fr.md) | [Deutsch](README_de.md) | [Português (Brasil)](README_pt-BR.md) | [Русский](README_ru.md) | [ไทย](README_th.md)
+**Language**: **English** | [简体中文](docs/README_zh.md) | [繁體中文](docs/README_zh-TW.md) | [日本語](docs/README_ja.md) | [한국어](docs/README_ko.md) | [Español](docs/README_es.md) | [Français](docs/README_fr.md) | [Deutsch](docs/README_de.md) | [Português (Brasil)](docs/README_pt-BR.md) | [Русский](docs/README_ru.md) | [ไทย](docs/README_th.md)
 
 ## Features
 
@@ -69,7 +69,7 @@ If you use WeRead or TickTick, add their sections to browse your bookshelf, impo
 
 Bring images, videos, PDFs, EPUB books, HTML pages, Excalidraw drawings, and Canvas boards together. Find them by type, folder, or tag; favorite frequently used items, or tag, move, and archive in batches. When viewing images and videos, you can also find the notes that reference them.
 
-![Material library: browse books, images, and documents, with file-type filters](../assets/material-library.png)
+![Material library: browse books, images, and documents, with file-type filters](assets/material-library.png)
 
 **Get started:** Search the command palette for **Apex Dashboard: Open material library**, or click the material library icon in Obsidian’s left ribbon. Choose the folders to display in the library settings. Drag images or videos from your computer to import them. To display them directly on the dashboard, add an **Images** or **Videos** section.
 
@@ -120,8 +120,8 @@ Combine sections freely, move cards around, and reorder tasks and note links. Co
 
 ## Themes
 
-![Themes Preview](../screenshot2.png)
-![Themes Preview](../screenshot3.png)
+![Themes Preview](screenshot2.png)
+![Themes Preview](screenshot3.png)
 
 13 handcrafted themes, each with distinct visual identity:
 
@@ -178,7 +178,7 @@ All themes support both Obsidian light and dark modes.
 If Apex Dashboard makes your daily Obsidian workflow smoother, consider buying me a coffee to support continued development.
 
 <p align="center">
-  <img src="../buy-me-a-coffee.png" alt="Buy Me a Coffee" width="640">
+  <img src="buy-me-a-coffee.png" alt="Buy Me a Coffee" width="640">
 </p>
 
 ## What's New
