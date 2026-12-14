@@ -2744,10 +2744,10 @@ const translations: Record<Language, Record<string, string>> = {
 		'settings.styleAqua': '胶囊',
 		'settings.styleMono': '朱砂',
 		'settings.styleIceland': '冰岛',
-		'settings.styleBrutal': '新粗野樱桃',
-		'settings.styleBrutalPaper': '新粗野纸白',
-		'settings.styleBrutalPaperMagenta': '新粗野洋红',
-		'settings.styleBrutalRose': '新粗野淡粉',
+		'settings.styleBrutal': '樱桃',
+		'settings.styleBrutalPaper': '纸白',
+		'settings.styleBrutalPaperMagenta': '洋红',
+		'settings.styleBrutalRose': '淡粉',
 
 		// Appearance Studio（外观定制）
 		'themeStudio.title': '外观',
@@ -5141,10 +5141,10 @@ const translations: Record<Language, Record<string, string>> = {
 		'settings.styleAqua': '膠囊',
 		'settings.styleMono': '硃砂',
 		'settings.styleIceland': '冰島',
-		'settings.styleBrutal': '新粗野櫻桃',
-		'settings.styleBrutalPaper': '新粗野紙白',
-		'settings.styleBrutalPaperMagenta': '新粗野洋紅',
-		'settings.styleBrutalRose': '新粗野淡粉',
+		'settings.styleBrutal': '櫻桃',
+		'settings.styleBrutalPaper': '紙白',
+		'settings.styleBrutalPaperMagenta': '洋紅',
+		'settings.styleBrutalRose': '淡粉',
 
 		// Appearance Studio（外观定制）
 		'themeStudio.title': '外觀',
