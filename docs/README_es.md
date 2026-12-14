@@ -188,6 +188,10 @@ Si Apex Dashboard hace más fluido tu flujo de trabajo diario en Obsidian, consi
 - **Ajuste de la estantería WeRead** — todos los libros muestran barra + porcentaje bajo la portada (sin empezar = 0 %, terminado = 100 %); el buscador pierde su fondo gris nativo
 - **Todos los puntos de lint del review resueltos** — aserciones innecesarias, imports/variables sin usar, escapes de regex sobrantes, el directorio .obsidian hardcoded (ahora Vault#configDir), promesas flotantes, querySelectorAll obsoleto, require de Electron tipado y una llave extra en styles.css
 
+### 3.9.14
+- **Error de llaves en styles.css corregido** — dos llaves de cierre sobrantes en el bloque de tarjetas invalidaban las reglas de diseño posteriores (el problema del área de trabajo en una sola columna); corregido con una auditoría de balanceo de llaves
+- **Renombrado de temas** — los nombres en chino de la familia Brutal se simplifican a 桜/紙白/洋紅/淡粉; los ids de tema y las selecciones guardadas no se ven afectadas
+
 ### 3.9.13
 - **5 temas nuevos** — Ajustes → Tema añade “Iceland”, “Brutal”, “Brutal Paper”, “Brutal Paper · Magenta” y “Brutal Paper · Rose”, calibrados por separado en claro y oscuro
 - **Contraste de botones corregido en los nuevos temas** — arregla los botones ilegibles en los cinco temas nuevos (familia iceland/brutal): oscuro sobre oscuro y blanco sobre amarillo. Un token de tinta (--db-btn-ink) gobierna 32 botones/chips/paginadores/insignias, y cada tema empareja sus superficies con el texto inverso correcto en claro y oscuro

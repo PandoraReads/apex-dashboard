@@ -188,6 +188,10 @@ Si Apex Dashboard rend votre quotidien Obsidian plus fluide, pensez à m'offrir 
 - **Étagère WeRead ajustée** — chaque livre affiche une barre + un pourcentage sous la couverture (non commencé = 0 %, terminé = 100 %) ; le champ de recherche perd son fond gris natif
 - **Tous les points de lint du review résolus** — assertions inutiles, imports/variables non utilisés, échappements regex superflus, dossier .obsidian codé en dur (désormais Vault#configDir), promesses non attendues, querySelectorAll déprécié, require Electron typé, accolade superflue dans styles.css
 
+### 3.9.14
+- **Erreur d’accolades dans styles.css corrigée** — deux accolades fermantes parasites dans le bloc des tuiles invalidaient les règles de mise en page suivantes (le problème du tableau de bord en une colonne) ; corrigé avec un audit d’équilibre des accolades
+- **Renommage des thèmes** — les noms chinois de la famille Brutal simplifiés en 桜/紙白/洋紅/淡粉 ; les ids de thème et les sélections enregistrées ne sont pas affectés
+
 ### 3.9.13
 - **5 nouveaux thèmes** — Réglages → Thème ajoute « Iceland », « Brutal », « Brutal Paper », « Brutal Paper · Magenta » et « Brutal Paper · Rose », calibrés séparément en clair et en sombre
 - **Contraste des boutons corrigé dans les nouveaux thèmes** — répare les boutons illisibles des cinq nouveaux thèmes (famille iceland/brutal) : sombre-sur-sombre et blanc-sur-jaune. Un jeton d’encre (--db-btn-ink) pilote 32 boutons/chips/pagineurs/badges, chaque thème associe ses surfaces à la bonne couleur inverse, clair comme sombre
