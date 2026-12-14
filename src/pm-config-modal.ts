@@ -270,7 +270,7 @@ export class PmConfigModal extends Modal {
 				// and toggle listeners would otherwise revert each other's edit.
 				this.fields[index] = { ...this.fields[index]!, enabled: toggle.checked };
 			});
-			const keyLabel = row.createDiv({
+			row.createDiv({
 				cls: 'dashboard-pmsec-cfg-field-key',
 				text: custom ? key : pmFieldDefaultLabel(key),
 				attr: { title: key },

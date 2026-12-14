@@ -255,7 +255,7 @@ async function renderShelfDesk(content: HTMLElement, w: WereadWidget, books: Wer
 		if (state.filter === 'all' || state.filter === 'finished') lanes.push(() => renderFinishedLane(desk, finished.filter(match)));
 		if (state.filter === 'all' || state.filter === 'audio') lanes.push(() => renderAudioLane(desk, audio.filter(match)));
 		for (const lane of lanes) lane();
-		if (state.filter === 'all' && booklistsCache.length > 0) renderBooklistsLane(desk, w, booklistsCache, books);
+		if (state.filter === 'all' && booklistsCache.length > 0) void renderBooklistsLane(desk, w, booklistsCache, books);
 
 		if (lanes.length === 0) renderHint(desk, t('weread.empty'), '');
 	};

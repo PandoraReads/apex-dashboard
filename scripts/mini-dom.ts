@@ -230,7 +230,13 @@ export class El {
 		return elMatches(this, selector);
 	}
 
-	/** querySelector/querySelectorAll over the same restricted selectors. */
+	/** Class-name lookup over the same restricted selectors (mirrors the
+ *  production getElementsByClassName path). */
+	getElementsByClassName(className: string): El[] {
+		return this.querySelectorAll('.' + className);
+	}
+
+/** querySelector/querySelectorAll over the same restricted selectors. */
 	querySelectorAll(selector: string): El[] {
 		const out: El[] = [];
 		const walk = (el: El): void => {

@@ -17,12 +17,16 @@ import { t } from './i18n';
 export type OpenedVia = 'popover' | 'workspace' | 'system' | 'unsupported';
 
 /** Electron shell bridge, resolved lazily so the node stub in tests stays inert. */
+interface ElectronShellModule {
+	shell?: { openPath(path: string): Promise<string> };
+}
+type ElectronRequire = (id: string) => ElectronShellModule;
+
 function electronShell(): { openPath(path: string): Promise<string> } | null {
 	try {
-		const req = (window as { require?: NodeRequire }).require;
+		const req = (window as { require?: ElectronRequire }).require;
 		if (!req) return null;
-		const { shell } = req('electron') as { shell?: { openPath(path: string): Promise<string> } };
-		return shell ?? null;
+		return req('electron').shell ?? null;
 	} catch {
 		return null;
 	}

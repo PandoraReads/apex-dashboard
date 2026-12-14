@@ -56,13 +56,16 @@ const MODAL_THEME_VARS: readonly string[] = [
 export function activeDashboardRoot(doc: Document = activeDocument): HTMLElement | null {
 	// Plain-object test stubs expose only querySelector — degrade to the
 	// single-root path there (real documents always have querySelectorAll).
-	const roots = typeof doc.querySelectorAll === 'function'
-		? Array.from(doc.querySelectorAll<HTMLElement>('.apex-dashboard-root'))
+	// getElementsByClassName: Document#querySelectorAll is deprecated by the
+	// obsidian lint rules, and this lookup needs no selector engine. Plain
+	// querySelector stays as the test-stub fallback.
+	const roots: HTMLElement[] = typeof doc.getElementsByClassName === 'function'
+		? (Array.from(doc.getElementsByClassName('apex-dashboard-root')) as HTMLElement[])
 		: [doc.querySelector<HTMLElement>('.apex-dashboard-root')].filter((el): el is HTMLElement => el !== null);
 	if (roots.length <= 1) return roots[0] ?? null;
 	// Node test bundles have no DOM globals — the focus probe is renderer-only.
 	const focusTarget = doc.activeElement;
-	if (focusTarget && typeof HTMLElement !== 'undefined' && focusTarget instanceof HTMLElement) {
+	if (focusTarget && typeof HTMLElement !== 'undefined' && focusTarget.instanceOf(HTMLElement)) {
 		const focused = roots.find(root => root === focusTarget || root.contains(focusTarget));
 		if (focused) return focused;
 	}

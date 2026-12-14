@@ -1959,7 +1959,6 @@ function isDefaultPmFields(fields: readonly PmFieldSetting[]): boolean {
 		field.key === defaults[index]!.key && !field.label && field.enabled !== false);
 }
 
-const PM_FIELD_KEY_RE = /^[A-Za-z0-9_\-]{1,40}$/;
 
 /** Parse the `fields` schema block: built-in keys as-is, other keys gated by
  *  the safe single-line key shape and the reserved-key blacklist (a hand-

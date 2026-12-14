@@ -4,10 +4,10 @@ import type { DashboardColumn } from './types';
 import { t } from './i18n';
 import { captureScrollStates, restoreScrollStates } from './scroll-preserve';
 import {
-	collectPmProjects, orderPmProjects, pmField, pmGroupName, pmIncome, pmCycleText, pmKeyDate, isKeyDateOverdue,
-	pmStageColor, sortPmProjects, pmFieldEnabled, pmFieldLabelOr, pmFaceFields, pmRawField,
+	collectPmProjects, orderPmProjects, pmField, pmGroupName,
+	pmStageColor, sortPmProjects, pmFieldEnabled,
 	pmLinkedFiles, parseProjectBody, projectFolderFilesCached, insertProjectTask,
-	type PmBuiltInField, type PmProject,
+	type PmProject,
 } from './pm-model';
 import { createToolbarDropdown, type ToolbarDropdownItem } from './toolbar-dropdown';
 import {
@@ -127,11 +127,11 @@ export function renderPmSection(
 					if (!target) return;
 					let tries = 0;
 					const locate = (): void => {
-						const rows = Array.from(content.querySelectorAll('.dashboard-gantt-project-name')) as HTMLElement[];
+						const rows = Array.from(content.querySelectorAll<HTMLElement>('.dashboard-gantt-project-name'));
 						const row = rows.find(el => el.textContent === target.file.basename) ?? null;
 						if (!row && tries++ < 12) { window.setTimeout(locate, 150); return; }
 						if (!row) return;
-						const card = row.closest('.dashboard-gantt-project') as HTMLElement | null;
+						const card = row.closest<HTMLElement>('.dashboard-gantt-project');
 						card?.classList.add('is-located');
 						if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ block: 'center' });
 						window.setTimeout(() => card?.classList.remove('is-located'), 2000);
@@ -838,9 +838,8 @@ function renderCardSections(card: HTMLElement, project: PmProject, app: App): vo
 		attr: { type: 'text', placeholder: t('pm.cardQuickAdd'), 'aria-label': t('pm.addTodo') },
 	});
 	addInput.addEventListener('keydown', (ev) => {
-		const e = ev as KeyboardEvent;
-		if (e.key !== 'Enter' || e.isComposing) return;
-		e.preventDefault();
+		if (ev.key !== 'Enter' || ev.isComposing) return;
+		ev.preventDefault();
 		const text = addInput.value.trim();
 		if (!text) return;
 		addInput.value = '';
@@ -911,7 +910,6 @@ function renderCompactBadges(
 	app: App,
 	cfg: NonNullable<DashboardColumn['pmConfig']>,
 ): void {
-	const fm = project.frontmatter;
 	const openTodos = project.todos.total - project.todos.done;
 	const msLeft = project.milestones.total - project.milestones.done;
 	const fileCount = cardFileEntries(app, project).length;

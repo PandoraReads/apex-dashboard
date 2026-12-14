@@ -61,7 +61,7 @@ export function parseSkillVersionHint(upgradeInfo: unknown): string | null {
 	} else if (upgradeInfo && typeof upgradeInfo === 'object') {
 		const obj = upgradeInfo as Record<string, unknown>;
 		for (const key of ['version', 'skill_version', 'latest_version', 'target_version']) {
-			if (typeof obj[key] === 'string') exact.push(obj[key] as string);
+			if (typeof obj[key] === 'string') exact.push(obj[key]);
 		}
 		const msg = obj['message'];
 		if (typeof msg === 'string') prose.push(msg);

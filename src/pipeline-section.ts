@@ -32,6 +32,7 @@ import { PipelineDueModal } from './pipeline-due-modal';
 import { showPromptDialog } from './prompt-dialog';
 import { showConfirmDialog } from './confirm-dialog';
 import { startGuardedDrag } from './drag-guard';
+import { asText } from './pm-model';
 import { renderPipelineListView } from './pipeline-list-view';
 import { renderPipelineCardsView } from './pipeline-cards-view';
 
@@ -102,7 +103,6 @@ export function renderPipelineSection(
 	}
 
 	const fullModel = collectPipelineItems(app, cfg);
-	const allItems = [...fullModel.byStage.values()].flat();
 
 	// Stage filter first (2026-11-16: 阶段 sits at the bar's far left, ahead
 	// of platform/project), then the value dimensions. Both narrow the model
@@ -170,7 +170,7 @@ function applySearch(model: { byStage: Map<string, PipelineItem[]> }, columnName
 	const byStage = new Map<string, PipelineItem[]>();
 	for (const [key, items] of model.byStage) {
 		byStage.set(key, items.filter(item => {
-			const title = String(item.frontmatter['标题'] ?? '').trim();
+			const title = String(asText(item.frontmatter['标题'])).trim();
 			return item.file.basename.toLowerCase().includes(term) || title.toLowerCase().includes(term);
 		}));
 	}

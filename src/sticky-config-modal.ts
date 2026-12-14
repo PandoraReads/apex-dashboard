@@ -1,4 +1,4 @@
-import { App, Modal, setIcon, TFolder } from 'obsidian';
+import { App, Modal, setIcon } from 'obsidian';
 import { t } from './i18n';
 import { applyModalTheme } from './modal-theme';
 import { normalizeStickyConfig } from './sticky-model';

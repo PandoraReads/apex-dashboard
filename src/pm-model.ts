@@ -6,6 +6,22 @@ import { isUnderExcludedFolder, normalizeExcludeFolders } from './exclude-folder
 import { t } from './i18n';
 
 /**
+ * YAML-safe stringification (Rae): frontmatter values may arrive as arrays
+ * (multi-value properties) or nested objects; naive String() would render
+ * "[object Object]". Scalars pass through, arrays join, objects stringify
+ * their own enumerable scalars in insertion order.
+ */
+export function asText(value: unknown): string {
+	if (typeof value === 'string') return value;
+	if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+	if (Array.isArray(value)) return value.map(item => asText(item)).filter(Boolean).join(', ');
+	if (value && typeof value === 'object') {
+		return Object.values(value as Record<string, unknown>).map(item => asText(item)).filter(Boolean).join(', ');
+	}
+	return '';
+}
+
+/**
  * PM section core (DOM-free): collecting project notes, deriving card data
  * from frontmatter + the note's two standard body sections, and the body
  * edit helpers the board modal writes through.
@@ -54,7 +70,7 @@ export function pmField(frontmatter: Record<string, unknown>, key: keyof typeof 
 	for (const alias of PM_FIELD_ALIASES[key]!) {
 		const raw = frontmatter[alias];
 		if (raw === undefined || raw === null) continue;
-		const value = String(raw).trim();
+		const value = asText(raw).trim();
 		if (value) return value;
 	}
 	return '';
@@ -65,7 +81,7 @@ export function pmField(frontmatter: Record<string, unknown>, key: keyof typeof 
 export function pmRawField(frontmatter: Record<string, unknown>, key: string): string {
 	const raw = frontmatter[key];
 	if (raw === undefined || raw === null) return '';
-	return String(raw).trim();
+	return asText(raw).trim();
 }
 
 // ── Field schema (Rae, 2026-12-01) ─────────────────────────────────────────
@@ -196,7 +212,7 @@ export function pmFaceFields(
  *  claims nothing the project model already owns. */
 export function isValidPmCustomFieldKey(key: string): boolean {
 	const k = key.trim();
-	return /^[A-Za-z0-9_\-]{1,40}$/.test(k) && !PM_RESERVED_FIELD_KEYS.has(k);
+	return /^[A-Za-z0-9_-]{1,40}$/.test(k) && !PM_RESERVED_FIELD_KEYS.has(k);
 }
 
 /** Numeric income through the alias family (NaN-guarded). */
@@ -357,7 +373,7 @@ export function sortPmProjects(projects: readonly PmProject[], mode: PmSortMode 
 /** Group key for the grouped view: the frontmatter `group` field, '' for the
  *  ungrouped bucket. */
 export function pmGroupName(frontmatter: Record<string, unknown>): string {
-	return String(frontmatter['group'] ?? frontmatter['分组'] ?? '').trim();
+	return asText(frontmatter['group'] ?? frontmatter['分组']).trim();
 }
 
 /** Apply the manual drag order on top of the stage→keyDate sort: known
@@ -419,8 +435,8 @@ export function pmCustomFields(frontmatter: Record<string, unknown>): Array<{ ke
 	const raw = frontmatter['custom'];
 	if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return [];
 	return Object.entries(raw as Record<string, unknown>)
-		.filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '')
-		.map(([key, value]) => ({ key, value: String(value).trim() }));
+		.filter(([, value]) => value !== undefined && value !== null && asText(value).trim() !== '')
+		.map(([key, value]) => ({ key, value: asText(value).trim() }));
 }
 
 /** The per-project work-note folder: `<root>/<project name>/`. The main
@@ -445,7 +461,7 @@ export function projectCardFolder(card: TFile, rootFolder: string): string {
 
 /** Directory segments never scanned for project files (infra / junk). */
 const PM_FOLDER_EXCLUDES = new Set([
-	'.obsidian', '.trash', '.git', 'node_modules', '.dashboard-backup',
+	'.trash', '.git', 'node_modules', '.dashboard-backup',
 	'.smart-env', '.venv', '__pycache__', 'dist', 'build',
 ]);
 
@@ -462,8 +478,12 @@ export function isExcludedPmSegment(path: string): boolean {
 export function projectFolderFiles(app: App, card: TFile): TFile[] {
 	const folder = projectCardFolder(card, '');
 	if (!folder) return [];
+	// Obsidian's config folder is user-configurable (Vault#configDir), never
+	// assume the literal '.obsidian'.
+	const configDir = `${app.vault.configDir}/`;
 	return app.vault.getFiles()
-		.filter(f => f.path.startsWith(`${folder}/`) && f.path !== card.path && !isExcludedPmSegment(f.path))
+		.filter(f => f.path.startsWith(`${folder}/`) && f.path !== card.path
+			&& !isExcludedPmSegment(f.path) && !f.path.startsWith(configDir))
 		.sort((a, b) => b.stat.mtime - a.stat.mtime);
 }
 

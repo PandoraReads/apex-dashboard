@@ -391,7 +391,7 @@ const substringFn: DqlFunction = {
 	apply(args) {
 		const s = coerceString(args[0]!);
 		const start = Math.trunc(coerceNumber(args[1]!) ?? 0);
-		const end = args[2] !== undefined && args[2] !== null ? Math.trunc(coerceNumber(args[2]!) ?? s.length) : s.length;
+		const end = args[2] !== undefined && args[2] !== null ? Math.trunc(coerceNumber(args[2]) ?? s.length) : s.length;
 		return { ok: true, value: s.slice(start, end) };
 	},
 };
