@@ -8,6 +8,42 @@
 
 **语言 / Language**: [English](docs/README_EN.md) | 简体中文 | [繁體中文](docs/README_zh-TW.md) | [日本語](docs/README_ja.md) | [한국어](docs/README_ko.md) | [Español](docs/README_es.md) | [Français](docs/README_fr.md) | [Deutsch](docs/README_de.md) | [Português (Brasil)](docs/README_pt-BR.md) | [Русский](docs/README_ru.md) | [ไทย](docs/README_th.md)
 
+---
+
+## English
+
+**Apex Dashboard** is a one-page workspace for Obsidian. Capture ideas as memos, manage todos, organize your vault with folders and database views, track projects with milestones and related files, plan your day in a calendar, read feeds, and manage materials — all in one good-looking page.
+
+### Installation
+
+**From Obsidian Community Plugins**
+
+1. Open **Settings → Community plugins**
+2. Browse and search for “Apex Dashboard”
+3. Click **Install**, then **Enable**
+
+**Manual installation**
+
+1. Download `main.js`, `manifest.json` and `styles.css` from the latest [GitHub release](https://github.com/PandoraReads/apex-dashboard/releases)
+2. Put them into `<vault>/.obsidian/plugins/apex-dashboard/`
+3. Enable “Apex Dashboard” in **Settings → Community plugins**
+
+**Via BRAT**
+
+1. Install and enable the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin
+2. Run **BRAT: Add a beta plugin for testing** and enter `PandoraReads/apex-dashboard`
+
+### Usage
+
+1. Open the dashboard via the ribbon icon (home icon) or the command palette: `Apex Dashboard: Open dashboard`
+2. Click **+ 添加分区** (add section) to pick a section type — memos & todos, folder or database views, project management, calendar, dataview queries, web/ RSS readers, materials and more
+3. Everything you type is saved straight into your dashboard note as plain text — it is your data, in your vault
+
+**Full documentation:** [English](docs/README_EN.md) · 简体中文见下方 · [繁體中文](docs/README_zh-TW.md) · [日本語](docs/README_ja.md) · [한국어](docs/README_ko.md) · [Español](docs/README_es.md) · [Français](docs/README_fr.md) · [Deutsch](docs/README_de.md) · [Português (Brasil)](docs/README_pt-BR.md) · [Русский](docs/README_ru.md) · [ไทย](docs/README_th.md)
+
+---
+
+
 ## 两种视图可选
 
 ![Apex Dashboard](screenshot1.png)
